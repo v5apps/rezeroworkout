@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Re:제로부터 시작하는 이세계 맨몸수련</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -885,6 +885,23 @@ body.rz-shake{animation:rzShk .09s infinite}
   font-size:12px;line-height:1.45;color:var(--silver);
 }
 
+
+/* 페이지 확대·축소 방지 (스크롤은 유지) */
+html,body{touch-action:pan-x pan-y}
+/* ===== 관리자 모드 ===== */
+.adm-row{display:flex;gap:8px;margin-top:10px}
+.adm-row button{flex:1;padding:10px 6px;border-radius:10px;border:1px dashed var(--ice);background:rgba(124,224,255,0.08);color:var(--ice);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.adm-on .node.edited::after{content:'편집';position:absolute;left:4px;bottom:2px;font-size:8.5px;font-weight:800;color:var(--ice);opacity:.9}
+.adm-lbl{display:block;font-size:12px;color:var(--mut);margin:10px 0 0}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-grid .inp{margin-top:4px}
+.adm-chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;color:var(--tx)}
+.adm-chk input{width:18px;height:18px;flex-shrink:0}
+.lst .btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.lst .btn.ghost.sm{margin-top:10px}
+#admmsg{font-size:12px;min-height:16px;margin-top:10px;color:var(--ok)}
+textarea.inp{min-height:84px;resize:vertical;font-size:12px}
+#acode{border-style:dashed}
 </style>
 </head>
 <body>
@@ -968,7 +985,33 @@ body.rz-shake{animation:rzShk .09s infinite}
 
 <div class="pop" id="expop"><div class="lst"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6m-6 4h6m-6 4h4"/></svg></span> 이세계 수련 서고</h3><div id="exlist"></div><button class="btn" id="exclose">닫기</button></div></div>
 
-<div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="email" placeholder="이메일" autocomplete="email"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="기사단명 / 닉네임 (최대 12자)" maxlength="12" style="display:none"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
+<div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="email" placeholder="이메일" autocomplete="email"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="기사단명 / 닉네임 (최대 12자)" maxlength="12" style="display:none"><input class="inp" id="acode" type="password" placeholder="관리자 코드 (관리자만 입력)" autocomplete="off"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
+
+<div class="pop" id="adminpop"><div class="lst">
+<h3>관리자 패널</h3>
+<h4>단계 이동</h4>
+<div class="adm-grid"><input class="inp" id="admjump" type="number" min="1" max="800" placeholder="단계 번호 (1~800)"><button class="btn sm" id="admgo" style="margin-top:4px">이동</button></div>
+<h4 id="admedtitle">현재 단계 편집</h4>
+<label class="adm-lbl" for="admn">종목명</label><input class="inp" id="admn" list="admnames" maxlength="30" style="margin-top:4px"><datalist id="admnames"></datalist>
+<div class="adm-grid"><div><label class="adm-lbl" for="admv">목표 수치</label><input class="inp" id="admv" type="number" min="1" max="9999"></div><div><label class="adm-lbl" for="admu">단위</label><select class="inp" id="admu"><option value="회">회</option><option value="초">초</option></select></div></div>
+<label class="adm-chk"><input type="checkbox" id="admeach"> 한쪽씩 (각)</label>
+<label class="adm-lbl" for="admboss">보스전 여부</label><select class="inp" id="admboss" style="margin-top:4px"><option value="">자동 (보스 주기 따름)</option><option value="1">항상 보스전</option><option value="0">보스전 아님</option></select>
+<div class="adm-grid"><button class="btn sm" id="admsave">이 단계 저장</button><button class="btn ghost sm" id="admreset1">원래대로</button></div>
+<h4>진행 관리</h4>
+<button class="btn ghost sm" id="admclrto">1단계 ~ 현재 단계 모두 완료</button>
+<button class="btn ghost sm" id="admuncl">현재 단계 이후 완료 해제</button>
+<button class="btn ghost sm" id="admresetall">전체 진행 초기화</button>
+<h4>설정</h4>
+<div class="adm-grid"><div><label class="adm-lbl" for="admbe">보스 주기 (N단계마다)</label><input class="inp" id="admbe" type="number" min="1" max="800"></div><div><label class="adm-lbl" for="admbm">보스 마나 배수</label><input class="inp" id="admbm" type="number" min="1" max="20"></div></div>
+<label class="adm-chk"><input type="checkbox" id="admbyp"> 관리자는 잠금 무시 (아무 단계나 완료 가능)</label>
+<button class="btn sm" id="admsetsave">설정 저장</button>
+<h4>백업 / 복원</h4>
+<textarea class="inp" id="admjson" placeholder="내보내기를 누르면 설정이 여기에 나타납니다. 복원하려면 붙여넣고 불러오기를 누르세요."></textarea>
+<div class="adm-grid"><button class="btn ghost sm" id="admexp">내보내기</button><button class="btn ghost sm" id="admimp">불러오기</button></div>
+<div id="admmsg"></div>
+<button class="btn ghost" id="admoff">관리자 모드 종료</button>
+<button class="btn ghost" id="admclose" style="margin-top:6px">닫기</button>
+</div></div>
 
 <div class="pop" id="rkpop"><div class="lst"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z"/></svg></span> 루그니카 왕선 마나 랭킹</h3><div id="rkme" class="rk-me"></div><div id="rklist"></div><button class="btn" id="rkclose">닫기</button></div></div>
 
@@ -1133,14 +1176,49 @@ const TIERS=[
 ];
 const PAGE=20;
 const flat=STAGES.map((ms,id)=>({id,ti:Math.floor(id/PER_TIER),boss:(id+1)%BOSS_EVERY===0,ms}));
+
+// ===== 관리자 설정 (단계 편집·설정은 이 기기에 저장) =====
+const CFG_KEY='calisthenicsQuestAdminCfg',ADMIN_KEY='calisthenicsQuestAdminOn';
+const ADMIN_HASH='6d7f11517a97c4ffba8330da2626c6bba32cea9b84af22a5a6837f18b31d69f3';
+const DEF_CFG=()=>({ov:{},bossEvery:BOSS_EVERY,bossMult:3,bypass:true});
+function cleanCfg(c){
+  const out=DEF_CFG();
+  if(!c||typeof c!=='object')return out;
+  const be=parseInt(c.bossEvery,10);if(be>=1&&be<=TOTAL)out.bossEvery=be;
+  const bm=parseInt(c.bossMult,10);if(bm>=1&&bm<=20)out.bossMult=bm;
+  if(typeof c.bypass==='boolean')out.bypass=c.bypass;
+  const ov=(c.ov&&typeof c.ov==='object')?c.ov:{};
+  for(const k in ov){
+    const id=Number(k),o=ov[k];
+    if(!Number.isInteger(id)||id<0||id>=TOTAL||!o||typeof o!=='object')continue;
+    const n=String(o.n==null?'':o.n).trim().slice(0,30),v=Math.round(Number(o.v));
+    if(!n||!(v>=1&&v<=9999))continue;
+    const e={n,v,u:o.u==='초'?'초':'회',each:!!o.each};
+    if(typeof o.boss==='boolean')e.boss=o.boss;
+    out.ov[id]=e;
+  }
+  return out;
+}
+let CFG=DEF_CFG();
+try{CFG=cleanCfg(JSON.parse(localStorage.getItem(CFG_KEY)||'null'))}catch(e){}
+let ADMIN=false;
+function applyCfg(){
+  flat.forEach(s=>{
+    const o=CFG.ov[s.id];
+    // STAGES 항목은 여러 단계가 같은 객체를 공유하므로 복사본으로만 덮어쓴다
+    s.ms=o?Object.assign({},STAGES[s.id],{n:o.n,v:o.v,u:o.u,each:o.each}):STAGES[s.id];
+    s.boss=(o&&typeof o.boss==='boolean')?o.boss:(s.id+1)%CFG.bossEvery===0;
+  });
+}
+applyCfg();
 const total=flat.length;
 
 const KEY='calisthenicsQuestV4';
 let S=JSON.parse(localStorage.getItem(KEY)||'null')||{cleared:{}};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const unlocked=id=>id===0||!!S.cleared[id-1];
+const unlocked=id=>id===0||!!S.cleared[id-1]||(ADMIN&&CFG.bypass);
 const clearedCount=()=>Object.keys(S.cleared).length;
-const auraOf=s=>Math.round(10+s.ms.d*2)*(s.boss?3:1);
+const auraOf=s=>Math.round(10+s.ms.d*2)*(s.boss?CFG.bossMult:1);
 const totalAura=()=>Object.keys(S.cleared).reduce((a,id)=>a+auraOf(flat[id]),0);
 const fmt=x=>`${x.v}${x.u}${x.each?' (각)':''}`;
 
@@ -1189,7 +1267,7 @@ function renderGrid(){
     const un=unlocked(s.id);
     const isClr=!!S.cleared[s.id];
     const d=document.createElement('div');
-    d.className='node'+(isClr?' cleared':'')+(s.id===curStage?' cur':'')+(!un?' locked':'')+(s.boss?' boss':'');
+    d.className='node'+(isClr?' cleared':'')+(s.id===curStage?' cur':'')+(!un?' locked':'')+(s.boss?' boss':'')+(CFG.ov[s.id]?' edited':'');
     const clearMark = isClr ? `<span class="cleared-pip">${SVG.star}</span>` : '';
     const bossMark = s.boss ? `<span class="boss-pip" title="대죄주교 보스전">${icon(SVG.boss, '12px')}</span>` : '';
     const noContent = un ? `${s.id+1}` : `${icon(SVG.lock, '10px')}<span>${s.id+1}</span>`;
@@ -1230,7 +1308,8 @@ function renderPanel(){
     </div>
     <div class="goal">${x.v}<span>${x.u}${x.each?' (한쪽씩)':''}</span></div>
     <div class="next">${nx?`다음 루프 시련: ${nx.ms.n} ${fmt(nx.ms)}`:'최종 운명의 시련'}</div>
-    <button class="btn" id="clr" ${(done||!un)?'disabled':''}>${btnIcon}<span>${btnText}</span></button>`;
+    <button class="btn" id="clr" ${(done||!un)?'disabled':''}>${btnIcon}<span>${btnText}</span></button>${ADMIN?admRowHtml(s,done):''}`;
+  bindAdminRow(s);
   document.getElementById('clr').onclick=()=>{
     if(S.cleared[s.id])return;
     S.cleared[s.id]=Date.now();save();syncCloud();
@@ -1422,10 +1501,11 @@ function drawAcct(){
   const a=document.getElementById('acct');
   if(!sb){a.innerHTML=`<span class="acct-left">${icon(SVG.user, '15px')}<span>이세계 방랑자 (서버 미연결)</span></span>`;return}
   if(user){
-    a.innerHTML=`<span class="acct-left">${icon(SVG.sword, '15px')}<span>기사 <b style="color:var(--ice)">${esc(nick)}</b></span></span><button id="lo">로그아웃</button>`;
+    a.innerHTML=`<span class="acct-left">${icon(SVG.sword, '15px')}<span>기사 <b style="color:var(--ice)">${esc(nick)}</b>${ADMIN?' · <b style="color:var(--gold)">관리자</b>':''}</span></span>${ADMIN?'<button id="adm">관리자 패널</button>':''}<button id="lo">로그아웃</button>`;
+    if(ADMIN)document.getElementById('adm').onclick=openAdmin;
     document.getElementById('lo').onclick=async()=>{
       if(!confirm('로그아웃할까요? 이 기기의 기록은 초기화되며 계정에 저장된 기록은 유지됩니다.'))return;
-      await sb.auth.signOut();user=null;nick='';S={cleared:{}};save();
+      await sb.auth.signOut();user=null;nick='';setAdmin(false);S={cleared:{}};save();
       curStage=0;curTier=0;curPage=0;drawAcct();render();
     };
   }else{
@@ -1443,8 +1523,11 @@ async function syncCloud(){
   }catch(e){}
 }
 
-async function onLogin(u){
+async function onLogin(u,adm){
   user=u;
+  // 로그인 창에서 넘어온 값이 있으면 그대로, 세션 복원이면 이 기기에 저장된 관리자 상태를 확인
+  let stored=false;try{stored=localStorage.getItem(ADMIN_KEY)===ADMIN_HASH}catch(e){}
+  setAdmin(adm===undefined?stored:!!adm);
   nick=(u.user_metadata&&u.user_metadata.nickname)||(u.email||'user').split('@')[0];
   try{
     const {data:p}=await sb.from('cq_progress').select('cleared').eq('user_id',u.id).maybeSingle();
@@ -1468,12 +1551,19 @@ function openAuth(m){
   document.getElementById('anick').style.display=up?'block':'none';
   document.getElementById('apw').autocomplete=up?'new-password':'current-password';
   document.getElementById('amsg').textContent='';
+  document.getElementById('acode').value='';
   document.getElementById('authpop').classList.add('show');
 }
 async function authSubmit(){
   const msg=document.getElementById('amsg');msg.style.color='#ff7a9e';msg.textContent='';
   const email=document.getElementById('aemail').value.trim(),pw=document.getElementById('apw').value;
   if(!email||pw.length<6){msg.textContent='이메일과 6자 이상의 비밀번호를 입력하세요.';return}
+  const code=document.getElementById('acode').value.trim();
+  let adm=false;
+  if(code){
+    if(!checkAdminCode(code)){msg.textContent='관리자 코드가 올바르지 않습니다.';return}
+    adm=true;
+  }
   const btn=document.getElementById('asub');btn.disabled=true;
   try{
     if(authMode==='up'){
@@ -1483,7 +1573,7 @@ async function authSubmit(){
       if(ex){msg.textContent='이미 사용 중인 닉네임입니다.';return}
       const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nickname:nk}}});
       if(error){msg.textContent=error.message;return}
-      if(data.session){document.getElementById('authpop').classList.remove('show');await onLogin(data.user)}
+      if(data.session){document.getElementById('authpop').classList.remove('show');await onLogin(data.user,adm)}
       else{msg.style.color='var(--ok)';msg.textContent='가입 완료! 이메일 인증 후 로그인하세요.'}
     }else{
       const {data,error}=await sb.auth.signInWithPassword({email,password:pw});
@@ -1499,7 +1589,7 @@ async function authSubmit(){
         return;
       }
       document.getElementById('authpop').classList.remove('show');
-      await onLogin(data.user);
+      await onLogin(data.user,adm);
     }
   }catch(e){msg.textContent='오류가 발생했습니다. 네트워크를 확인하세요.'}
   finally{btn.disabled=false}
@@ -1554,6 +1644,146 @@ async function rkOpen(){
   const pop=document.getElementById('expop');
   document.getElementById('exbtn').onclick=()=>pop.classList.add('show');
   document.getElementById('exclose').onclick=()=>pop.classList.remove('show');
+  pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
+})();
+
+// ===== 페이지 확대·축소 제한 (iOS 핀치, 더블탭, Ctrl+휠, Ctrl +/-) =====
+(function(){
+  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))e.preventDefault();lt=n},{passive:false});
+  window.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+  window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','_','0'].includes(e.key))e.preventDefault()});
+})();
+
+// ===== 관리자 모드 (SHA-256 해시로 코드 확인) =====
+function sha256hex(str){
+  const b=Array.from(new TextEncoder().encode(str));
+  const bits=b.length*8;
+  b.push(0x80);while(b.length%64!==56)b.push(0);
+  const hi=Math.floor(bits/4294967296),lo=bits>>>0;
+  b.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  const K=[],H=[];
+  for(let n=2,c=0;c<64;n++){
+    let pr=true;for(let i=2;i*i<=n;i++)if(n%i===0){pr=false;break}
+    if(pr){if(c<8)H.push(Math.floor((Math.pow(n,1/2)%1)*4294967296)|0);K.push(Math.floor((Math.pow(n,1/3)%1)*4294967296)|0);c++}
+  }
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<b.length;o+=64){
+    const w=new Array(64);
+    for(let i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+    for(let i=16;i<64;i++){
+      const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3);
+      const s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[i]+w[i])|0;
+      const S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&bb)^(a&c)^(bb&c);
+      const t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+const checkAdminCode=code=>sha256hex('cq-admin:'+code)===ADMIN_HASH;
+function setAdmin(on){
+  ADMIN=!!on;
+  try{if(ADMIN)localStorage.setItem(ADMIN_KEY,ADMIN_HASH);else localStorage.removeItem(ADMIN_KEY)}catch(e){}
+  document.body.classList.toggle('adm-on',ADMIN);
+}
+const admEl=id=>document.getElementById(id);
+const saveCfg=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG))}catch(e){}};
+function admMsg(t,bad){const m=admEl('admmsg');m.style.color=bad?'#ff7a9e':'var(--ok)';m.textContent=t}
+function admRowHtml(s,done){
+  return `<div class="adm-row"><button id="admedit">이 단계 편집</button><button id="admtog">${done?'완료 해제':'강제 완료'}</button></div>`;
+}
+function bindAdminRow(s){
+  if(!ADMIN)return;
+  const e=admEl('admedit'),t=admEl('admtog');
+  if(e)e.onclick=openAdmin;
+  if(t)t.onclick=()=>{
+    if(S.cleared[s.id])delete S.cleared[s.id];else S.cleared[s.id]=Date.now();
+    save();syncCloud();render();
+  };
+}
+function fillAdmin(){
+  const s=flat[curStage],x=s.ms,o=CFG.ov[s.id];
+  admEl('admedtitle').textContent=`제 ${s.id+1} 단계 편집`;
+  admEl('admn').value=x.n;admEl('admv').value=x.v;admEl('admu').value=x.u;admEl('admeach').checked=!!x.each;
+  admEl('admboss').value=(o&&typeof o.boss==='boolean')?(o.boss?'1':'0'):'';
+  admEl('admbe').value=CFG.bossEvery;admEl('admbm').value=CFG.bossMult;admEl('admbyp').checked=CFG.bypass;
+}
+function openAdmin(){
+  if(!ADMIN)return;
+  fillAdmin();admEl('admjump').value='';admEl('admjson').value='';admMsg('');
+  admEl('adminpop').classList.add('show');
+}
+function goStage(id){
+  const s=flat[id];curStage=s.id;curTier=s.ti;curPage=Math.floor((s.id%PER_TIER)/PAGE);render();
+}
+(function(){
+  const pop=admEl('adminpop');
+  admEl('admnames').innerHTML=[...new Set(TRACKS.map(t=>t[0]))].map(n=>`<option value="${n}">`).join('');
+  const changed=()=>{save();syncCloud();render();fillAdmin()};
+
+  admEl('admgo').onclick=()=>{
+    const n=parseInt(admEl('admjump').value,10);
+    if(!(n>=1&&n<=total)){admMsg(`1~${total} 사이의 번호를 입력하세요.`,1);return}
+    goStage(n-1);pop.classList.remove('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  admEl('admsave').onclick=()=>{
+    const s=flat[curStage],def=STAGES[s.id];
+    const n=admEl('admn').value.trim().slice(0,30),v=Math.round(Number(admEl('admv').value));
+    const u=admEl('admu').value==='초'?'초':'회',each=admEl('admeach').checked,bs=admEl('admboss').value;
+    if(!n){admMsg('종목명을 입력하세요.',1);return}
+    if(!(v>=1&&v<=9999)){admMsg('목표 수치는 1~9999 사이로 입력하세요.',1);return}
+    const e={n,v,u,each};if(bs==='1')e.boss=true;else if(bs==='0')e.boss=false;
+    if(n===def.n&&v===def.v&&u===def.u&&each===!!def.each&&e.boss===undefined)delete CFG.ov[s.id];
+    else CFG.ov[s.id]=e;
+    saveCfg();applyCfg();render();fillAdmin();admMsg(`제 ${s.id+1} 단계를 저장했습니다.`);
+  };
+  admEl('admreset1').onclick=()=>{
+    delete CFG.ov[curStage];saveCfg();applyCfg();render();fillAdmin();admMsg('원래 값으로 되돌렸습니다.');
+  };
+  admEl('admclrto').onclick=()=>{
+    if(!confirm(`1단계부터 ${curStage+1}단계까지 모두 완료 처리할까요?`))return;
+    const now=Date.now();for(let i=0;i<=curStage;i++)if(!S.cleared[i])S.cleared[i]=now;
+    changed();admMsg(`1~${curStage+1}단계를 완료 처리했습니다.`);
+  };
+  admEl('admuncl').onclick=()=>{
+    if(!confirm(`${curStage+1}단계 이후의 완료 기록을 모두 지울까요?`))return;
+    Object.keys(S.cleared).forEach(k=>{if(Number(k)>=curStage)delete S.cleared[k]});
+    changed();admMsg('완료 기록을 지웠습니다.');
+  };
+  admEl('admresetall').onclick=()=>{
+    if(!confirm('전체 진행 기록을 초기화할까요? 되돌릴 수 없습니다.'))return;
+    S.cleared={};changed();goStage(0);admMsg('전체 진행을 초기화했습니다.');
+  };
+  admEl('admsetsave').onclick=()=>{
+    const be=parseInt(admEl('admbe').value,10),bm=parseInt(admEl('admbm').value,10);
+    if(!(be>=1&&be<=total)){admMsg(`보스 주기는 1~${total} 사이로 입력하세요.`,1);return}
+    if(!(bm>=1&&bm<=20)){admMsg('보스 마나 배수는 1~20 사이로 입력하세요.',1);return}
+    CFG.bossEvery=be;CFG.bossMult=bm;CFG.bypass=admEl('admbyp').checked;
+    saveCfg();applyCfg();render();fillAdmin();admMsg('설정을 저장했습니다.');
+  };
+  admEl('admexp').onclick=()=>{
+    const t=JSON.stringify(CFG);admEl('admjson').value=t;
+    try{navigator.clipboard.writeText(t).then(()=>admMsg('내보냈습니다. (클립보드에도 복사됨)'),()=>admMsg('내보냈습니다. 아래 글자를 복사해 보관하세요.'))}
+    catch(e){admMsg('내보냈습니다. 아래 글자를 복사해 보관하세요.')}
+  };
+  admEl('admimp').onclick=()=>{
+    let c;try{c=JSON.parse(admEl('admjson').value)}catch(e){admMsg('형식이 올바르지 않습니다.',1);return}
+    if(!c||typeof c!=='object'){admMsg('형식이 올바르지 않습니다.',1);return}
+    CFG=cleanCfg(c);saveCfg();applyCfg();render();fillAdmin();admMsg(`불러왔습니다. (편집된 단계 ${Object.keys(CFG.ov).length}개)`);
+  };
+  admEl('admoff').onclick=()=>{setAdmin(false);pop.classList.remove('show');drawAcct();render()};
+  admEl('admclose').onclick=()=>pop.classList.remove('show');
   pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
 })();
 
