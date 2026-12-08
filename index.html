@@ -506,8 +506,8 @@ h1{
 }
 /* 모바일 가로 화면(높이 작고 너비 넓음)에서 5열 4행으로 한 화면에 20개 꽉 채움 */
 @media (orientation: landscape) and (max-height: 520px){
-  .grid{grid-template-columns:repeat(5, 1fr);gap:6px}
-  .node{min-height:58px;padding:5px 3px}
+  .grid{grid-template-columns:repeat(5, 1fr);gap:6px;grid-auto-rows:minmax(68px,auto)}
+  .node{min-height:68px;padding:5px 3px}
 }
 /* 태블릿·PC 와이드 화면에서 셀 크기 및 간격 비례 확장 */
 @media (min-width: 1080px){
@@ -1038,7 +1038,7 @@ h1{white-space:nowrap;font-size:clamp(9px,calc((100cqw - 48px) / 18.5),22px)}
   .grid{max-height:none;min-height:0;grid-auto-rows:clamp(70px,13vh,112px)}
 }
 @media (orientation: landscape) and (min-width: 640px) and (max-height: 520px){
-  .grid{grid-auto-rows:58px}
+  .grid{grid-auto-rows:68px}
 }
 /* ===== 창·탭 등장 애니메이션 ===== */
 @keyframes popFade{from{opacity:0}to{opacity:1}}
@@ -1082,13 +1082,15 @@ textarea.inp{min-height:84px;resize:vertical;font-size:12px}
 #admres button:active,#admres button.on{background:rgba(124,224,255,.18)}
 #admres .none{padding:10px 12px;color:var(--mut);font-size:12.5px}
 #admimpbox .er{color:#ff7a9e;font-size:11.5px}
-#adminpop h3{position:relative}
-.adm-plus{position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:9px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,#2b2248,#1b1530);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}
+#adminpop h3,#expop h3{position:relative}
+.adm-plus{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:9px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,#2b2248,#1b1530);color:var(--gold);align-items:center;justify-content:center;line-height:0;cursor:pointer;padding:0;font-family:inherit}
+.adm-on .adm-plus{display:flex}
 #admtoast{position:fixed;left:50%;top:max(16px,var(--safe-t));transform:translateX(-50%);z-index:60;max-width:90vw;padding:10px 16px;border-radius:12px;background:#1a1430;border:1.5px solid var(--gold);color:var(--ok);font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.7);display:none;text-align:center}
 #admtoast.bad{color:#ff7a9e;border-color:#ff7a9e}
 .tab .tl{display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}
 .tab .tl .tn,.tab .tl .tr{display:block;white-space:nowrap}
 .tab .tl .tr{font-size:.92em;opacity:.85}
+@media (orientation: landscape) and (max-width:760px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}.tab{min-width:0;padding-left:2px;padding-right:2px;gap:2px}.tab>.ico{display:none}.tab .tl .tn,.tab .tl .tr{overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -1213,27 +1215,25 @@ img,svg{-webkit-user-drag:none}
 </div>
 
 <div class="pop" id="exdet" style="z-index:21"><div class="lst"><h3 id="exdtitle"></h3><div id="exdbody"></div><button class="btn" id="exdclose" style="margin-top:14px">뒤로</button></div></div>
-<div class="pop" id="expop"><div class="lst"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6m-6 4h6m-6 4h4"/></svg></span> 이세계 수련 서고</h3><div id="exlist"></div><button class="btn" id="exclose">닫기</button></div></div>
+<div class="pop" id="expop"><div class="lst"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6m-6 4h6m-6 4h4"/></svg></span> 이세계 수련 서고<button class="adm-plus" id="exadd" title="운동 종목 추가" aria-label="운동 종목 추가"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></h3><div id="exlist"></div><button class="btn" id="exclose">닫기</button></div></div>
 
 <div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="text" placeholder="아이디 (영문·숫자·_ 4~20자)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="기사단명 / 닉네임 (최대 12자)" maxlength="12" style="display:none"><input class="inp" id="acode" type="password" placeholder="관리자 코드 (관리자만 입력)" autocomplete="off"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
 
 <div id="admtoast"></div>
+<div class="pop" id="addpop"><div class="lst"><h3>새 운동 종목 추가</h3>
+<input class="inp" id="admaddn" maxlength="20" placeholder="종목 이름"><input class="inp" id="admaddd" maxlength="60" placeholder="한 줄 설명 (선택, 60자까지)">
+<div class="adm-grid" style="align-items:end"><div><label class="adm-lbl" for="admaddu">단위</label><select class="inp" id="admaddu" style="margin-top:4px"><option value="회">회</option><option value="초">초</option></select></div><div><label class="adm-lbl" for="admaddfam">계열</label><select class="inp" id="admaddfam" style="margin-top:4px"><option value="0">푸쉬 계열</option><option value="1">풀 계열</option><option value="2">딥스</option><option value="3">코어</option><option value="4">하체</option><option value="5">레버·핸드스탠드</option></select></div></div>
+<div class="adm-grid"><button class="btn sm" id="admaddok">추가</button><button class="btn ghost sm" id="admaddcancel">닫기</button></div>
+</div></div>
+
 <div class="pop" id="adminpop"><div class="lst">
-<h3>관리자 패널<button class="adm-plus" id="admplus" title="운동 종목 추가" aria-label="운동 종목 추가">+</button></h3>
+<h3>관리자 패널</h3>
 <div id="admscope" style="font-size:12px;text-align:center;margin:-4px 0 6px"></div>
 <h4>항목 이동</h4>
 <div class="adm-grid"><input class="inp" id="admjump" type="number" min="1" max="800" placeholder="단계 번호 (1~800)"><button class="btn sm" id="admgo" style="margin-top:4px">이동</button></div>
 <h4>총 단계 수</h4>
 <div class="adm-grid"><input class="inp" id="admtotal" type="number" min="1" max="2000" placeholder="총 단계 수 (1~2000)"><button class="btn sm" id="admtotalok" style="margin-top:4px">적용</button></div>
-<div class="adm-help" style="padding:4px 2px 0">8개 구간으로 나뉘어요. 나누어떨어지지 않으면 앞 구간들은 같은 개수, 마지막 구간(검성 · 라인하르트)이 나머지를 가져요. 기본 난이도도 전체 개수에 맞춰 다시 배치돼요. (직접 수정한 단계는 유지)</div>
 <h4 id="admedtitle">종목과 개수</h4>
-<div id="admaddbox" style="display:none">
-<h4>새 운동 종목 추가</h4>
-<input class="inp" id="admaddn" maxlength="20" placeholder="종목 이름">
-<div class="adm-grid"><div><label class="adm-lbl" for="admaddu">단위</label><select class="inp" id="admaddu"><option value="회">회</option><option value="초">초</option></select></div><div><label class="adm-lbl" for="admaddm">최대 개수</label><input class="inp" id="admaddm" type="number" min="1" max="999" value="30"></div></div>
-<label class="adm-lbl" for="admaddfam">계열</label><select class="inp" id="admaddfam" style="margin-top:4px"><option value="0">푸쉬 계열</option><option value="1">풀 계열</option><option value="2">딥스</option><option value="3">코어</option><option value="4">하체</option><option value="5">레버·핸드스탠드</option></select>
-<div class="adm-grid"><button class="btn sm" id="admaddok">추가</button><button class="btn ghost sm" id="admaddcancel">취소</button></div>
-</div>
 <label class="adm-lbl" for="admn">운동 종목</label><input class="inp" id="admsearch" type="search" placeholder="종목 검색 (예: 푸쉬업)" autocomplete="off" style="margin-top:4px"><div id="admres" style="display:none"></div><select class="inp" id="admn" style="margin-top:6px"></select>
 <label class="adm-lbl" for="admv">개수</label><input class="inp" id="admv" type="number" inputmode="numeric" min="1" max="9999" style="margin-top:4px">
 <button class="btn ghost sm" id="admdel" style="display:none">선택한 추가 종목 삭제</button>
@@ -1464,7 +1464,7 @@ function cleanCfg(c){
       if(!o||typeof o!=='object'||out.custom.length>=50)continue;
       const n=String(o.n==null?'':o.n).trim().slice(0,20),mx=Math.round(Number(o.max));
       if(!n||seen.has(n)||!(mx>=1&&mx<=999))continue;
-      seen.add(n);out.custom.push({n,u:o.u==='초'?'초':'회',each:!!o.each,max:mx,fam:(Number.isInteger(o.fam)&&o.fam>=0&&o.fam<6)?o.fam:famGuessIdx(n)});
+      seen.add(n);out.custom.push({n,u:o.u==='초'?'초':'회',each:!!o.each,max:mx,fam:(Number.isInteger(o.fam)&&o.fam>=0&&o.fam<6)?o.fam:famGuessIdx(n),d:String(o.d==null?'':o.d).trim().slice(0,60)});
     }
   }
   const ov=(c.ov&&typeof c.ov==='object')?c.ov:{};
@@ -1541,8 +1541,7 @@ function render(){
   const cp=per[ci],tc=TIERS[ci].color,xp=document.getElementById('xp');
   // 시련 바: 현재 구간 기준으로 채움 (구간이 바뀌면 바도 새로, 구간 색으로)
   xp.style.width=(cp.size?cp.c/cp.size*100:0)+'%';
-  xp.style.background=`linear-gradient(90deg, rgba(255,255,255,.15), ${tc})`;
-  xp.style.boxShadow=`0 0 12px ${tc}`;
+  xp.style.background='';xp.style.boxShadow='';
   document.getElementById('hudsmall').innerHTML=`<span></span><span>${n===total?'운명 완전 정복':`달성률 ${(n/total*100).toFixed(1)}%`}</span>`;
 
   const tabs=document.getElementById('tabs');tabs.innerHTML='';
@@ -2186,16 +2185,61 @@ async function fetchExt(name){
   if(res){res.ts=Date.now();cache[name]=res;saveExt(cache);}
   return res;
 }
+const GROUP_INFO=[
+ ['pushup','가슴·어깨·삼두로 미는 푸쉬 운동이야.'],
+ ['pullup','봉에 매달려 끌어당기는 풀 운동이야.'],
+ ['dips','팔을 굽혔다 펴며 밀어 올리는 딥스 운동이야.'],
+ ['plank','몸통을 단단히 고정하는 코어 운동이야.'],
+ ['squat','허벅지와 엉덩이를 쓰는 하체 운동이야.'],
+ ['lever','몸을 수평으로 버티는 고난도 운동이야.']
+];
+// 자주 추가되는 종목별 짧은 설명 (이름에 포함되면 사용)
+const EXTRA_DESC=[
+ [/다이아몬드/,'손을 모아 마름모를 만들어 삼두를 집중해서 쓰는 푸쉬업이야.'],
+ [/와이드/,'손을 넓게 짚어 가슴 바깥쪽을 더 쓰는 푸쉬업이야.'],
+ [/파이크/,'엉덩이를 높이 든 자세로 어깨를 쓰는 푸쉬업이야.'],
+ [/클랩|박수/,'폭발적으로 밀어 올려 손뼉을 치고 받는 푸쉬업이야.'],
+ [/디클라인/,'발을 높여 어깨와 윗가슴을 더 쓰는 푸쉬업이야.'],
+ [/인클라인/,'손을 높여 부담을 줄인 푸쉬업이야.'],
+ [/아처/,'한쪽 팔로 몸을 밀고 반대 팔은 펴는 푸쉬업이야.'],
+ [/원 ?암 ?푸/,'한 팔로만 하는 푸쉬업이야. 몸통 버티는 힘이 필요해.'],
+ [/네거티브/,'올라가는 건 건너뛰고 내려오는 구간만 천천히 하는 연습이야.'],
+ [/와이드.*풀업|와이드 ?그립/,'넓게 잡아 광배를 더 쓰는 풀업이야.'],
+ [/친업/,'손바닥이 나를 보게 잡아 이두를 더 쓰는 풀업이야.'],
+ [/오스트레일리안|인버티드 ?로우/,'누워서 몸을 끌어당기는 로우 운동이야.'],
+ [/행잉 ?레그|레그 ?레이즈/,'매달려서 다리를 들어 올리는 복근 운동이야.'],
+ [/니 ?업|니업/,'매달려 무릎을 가슴까지 끌어올리는 복근 운동이야.'],
+ [/사이드 ?플랭크/,'옆으로 누워 몸을 일직선으로 버티는 옆구리 운동이야.'],
+ [/마운틴/,'플랭크 자세에서 무릎을 번갈아 당기는 유산소 코어 운동이야.'],
+ [/버피/,'앉기, 푸쉬업, 점프를 이어서 하는 전신 운동이야.'],
+ [/불가리안/,'뒷발을 올리고 한 다리로 앉았다 일어나는 하체 운동이야.'],
+ [/피스톨/,'한 다리로 깊게 앉았다 일어나는 스쿼트야.'],
+ [/점프 ?스쿼트/,'앉았다가 폭발적으로 뛰어오르는 스쿼트야.'],
+ [/런지/,'한 발을 앞으로 내딛고 앉았다 일어나는 하체 운동이야.'],
+ [/카프|종아리/,'발끝으로 올라서 종아리를 쓰는 운동이야.'],
+ [/브릿지/,'누워 엉덩이를 들어 올려 둔근과 허리를 쓰는 운동이야.'],
+ [/슈퍼맨/,'엎드려 팔다리를 동시에 들어 등 아래쪽을 쓰는 운동이야.'],
+ [/V-?up|브이 ?업/i,'누운 채 팔다리를 V자로 모으는 복근 운동이야.'],
+ [/크런치/,'상체를 말아 올려 복근 윗부분을 쓰는 운동이야.'],
+ [/트라이셉|삼두/,'삼두를 집중해서 쓰는 운동이야.'],
+ [/데드 ?행|데드 ?행/,'봉에 매달려 버티는 악력 운동이야.']
+];
+function extraDesc(name){for(const e of EXTRA_DESC)if(e[0].test(name))return e[1];return ''}
 function guessFam(name){
-  for(const g of FAM_GUESS)if(g[0].test(name))return g;
-  return null;
+  const cu=CFG.custom.find(x=>x.n===name);
+  const own=(cu&&cu.d)||extraDesc(name);
+  if(cu&&Number.isInteger(cu.fam)&&cu.fam>=0&&cu.fam<GROUP_INFO.length){
+    const gi=GROUP_INFO[cu.fam];return [null,gi[0],own||gi[1]];
+  }
+  for(const g of FAM_GUESS)if(g[0].test(name))return [g[0],g[1],own||g[2]];
+  return own?[null,'generic',own]:null;
 }
 // 상세 팝업
 async function openExDetail(name){
   const pop=document.getElementById('exdet'),body=document.getElementById('exdbody');
   const t=TRACKS.find(x=>x[0]===name),cu=CFG.custom.find(x=>x.n===name);
   const unit=t?t[1]:(cu?cu.u:'회'),each=t?!!t[2]:(cu?!!cu.each:false);
-  const range=t?`${t[5][0]}~${t[5][t[5].length-1]}${unit}`:(cu?`1~${cu.max}${unit}`:'');
+  const range=t?`${t[5][0]}~${t[5][t[5].length-1]}${unit}`:'';
   const info=EXINFO[name];
   const chips='';
   document.getElementById('exdtitle').textContent=name;
@@ -2208,20 +2252,11 @@ async function openExDetail(name){
   const g=guessFam(name);
   const q=encodeURIComponent(name+' 운동 자세');
   const links=`<div class="exlinks"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">영상 검색</a><a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">이미지 검색</a></div>`;
-  body.innerHTML=`<div class="figbox" id="exdimg">${figSvg(g?g[1]:'generic',{})}</div>${chips}<p class="exdesc" id="exdtxt">${g?esc(g[2]):'잠깐만, 자료를 찾아볼게…'}</p><div id="exdext" class="exext">외부 자료 불러오는 중…</div>${links}`;
+  body.innerHTML=`<div class="figbox" id="exdimg">${figSvg(g?g[1]:'generic',{})}</div>${chips}<p class="exdesc" id="exdtxt">${g?esc(g[2]):'직접 추가한 종목이네? 후후, 마음에 들어.'}</p><div id="exdext" class="exext"></div>${links}`;
   pop.classList.add('show');
-  const mine=name;
-  const r=await fetchExt(name);
-  if(!pop.classList.contains('show')||document.getElementById('exdtitle').textContent!==mine)return;
-  const box=document.getElementById('exdext');if(!box)return;
-  if(r){
-    if(r.img){const bx=document.getElementById('exdimg'),old=bx.innerHTML;bx.innerHTML=`<img src="${esc(r.img)}" alt="${esc(r.title)}" referrerpolicy="no-referrer">`;bx.firstChild.onerror=()=>{bx.innerHTML=old}}
-    document.getElementById('exdtxt').textContent=r.text;
-    box.innerHTML=`출처: ${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">위키백과 · ${esc(r.title)}</a>`:'위키백과'}`;
-  }else{
-    box.textContent='외부에서 자료를 못 찾았어. 아래 검색으로 직접 확인해 봐~';
-    if(!g)document.getElementById('exdtxt').textContent='직접 추가한 종목이네? 후후, 마음에 들어.';
-  }
+  const box=document.getElementById('exdext');
+  if(box)box.textContent='직접 추가한 종목이야. 정확한 자세는 아래 검색으로 확인해 봐~';
+  if(!g)document.getElementById('exdtxt').textContent='직접 추가한 종목이네? 후후, 마음에 들어.';
 }
 
 (function(){
@@ -2236,7 +2271,7 @@ async function openExDetail(name){
 
     document.getElementById('exlist').innerHTML=h;
   }
-  renderEx();
+  window.renderEx=renderEx;renderEx();
   const pop=document.getElementById('expop');
   document.getElementById('exbtn').onclick=()=>{renderEx();pop.classList.add('show')};
   document.getElementById('exlist').onclick=e=>{const row=e.target.closest('.row.tap');if(row)openExDetail(row.dataset.n)};
@@ -2399,7 +2434,7 @@ function fillCounts(want){
 }
 function openAdmin(){
   if(!ADMIN)return;
-  fillAdmin();updScope();admEl('admtotal').value=total;admEl('admjump').max=total;admEl('admjump').placeholder=`단계 번호 (1~${total})`;document.querySelectorAll('.admtot').forEach(e=>e.textContent=total);admEl('admsearch').value='';admEl('admres').style.display='none';admEl('admimpbox').style.display='none';admEl('admaddbox').style.display='none';admEl('admjump').value='';admMsg('');
+  fillAdmin();updScope();admEl('admtotal').value=total;admEl('admjump').max=total;admEl('admjump').placeholder=`단계 번호 (1~${total})`;document.querySelectorAll('.admtot').forEach(e=>e.textContent=total);admEl('admsearch').value='';admEl('admres').style.display='none';admEl('admimpbox').style.display='none';admEl('admjump').value='';admMsg('');
   admEl('adminpop').classList.add('show');
 }
 function goStage(id){
@@ -2532,22 +2567,24 @@ function downloadTemplate(){
     srch.value='';res.style.display='none';res.innerHTML='';
     admMsg('');
   };
-  admEl('admplus').onclick=()=>{
-    const bx=admEl('admaddbox');bx.style.display=bx.style.display==='none'?'block':'none';
-    if(bx.style.display==='block'){admEl('admaddn').value='';admEl('admaddn').focus()}
+  admEl('exadd').onclick=()=>{
+    if(!ADMIN)return;
+    admEl('admaddn').value='';admEl('admaddd').value='';
+    admEl('addpop').classList.add('show');admEl('admaddn').focus();
   };
-  admEl('admaddcancel').onclick=()=>{admEl('admaddbox').style.display='none'};
+  admEl('admaddcancel').onclick=()=>{admEl('addpop').classList.remove('show')};
+  admEl('addpop').onclick=e=>{if(e.target===admEl('addpop'))admEl('addpop').classList.remove('show')};
   admEl('admaddok').onclick=async()=>{
-    const n=admEl('admaddn').value.trim().slice(0,20),mx=Math.round(Number(admEl('admaddm').value));
+    const n=admEl('admaddn').value.trim().slice(0,20),mx=999;
     if(!n){admMsg('종목 이름을 입력하세요.',1);return}
-    if(!(mx>=1&&mx<=999)){admMsg('최대 개수는 1~999 사이로 입력하세요.',1);return}
     if(trackList().some(t=>t.n===n)){admMsg('이미 있는 종목입니다.',1);return}
     if(CFG.custom.length>=50){admMsg('추가 종목은 최대 50개입니다.',1);return}
-    CFG.custom.push({n,u:admEl('admaddu').value==='초'?'초':'회',each:false,max:mx,fam:parseInt(admEl('admaddfam').value,10)});
+    CFG.custom.push({n,u:admEl('admaddu').value==='초'?'초':'회',each:false,max:mx,fam:parseInt(admEl('admaddfam').value,10),d:admEl('admaddd').value.trim().slice(0,60)});
     const r=await saveCfg();
     fillAdmin(trackList().length-1);
-    admEl('admaddbox').style.display='none';
-    admMsg(`'${n}' 종목을 추가했습니다. 개수를 고르고 저장하세요.${scopeTxt(r)}`);
+    admEl('addpop').classList.remove('show');
+    if(window.renderEx)window.renderEx();
+    admMsg(`'${n}' 종목을 추가했습니다.${scopeTxt(r)}`);
   };
   admEl('admdel').onclick=async()=>{
     const i=parseInt(admEl('admn').value,10),t=trackList()[i];
