@@ -1091,6 +1091,17 @@ textarea.inp{min-height:84px;resize:vertical;font-size:12px}
 .tab .tl .tn,.tab .tl .tr{display:block;white-space:nowrap}
 .tab .tl .tr{font-size:.92em;opacity:.85}
 @media (orientation: landscape) and (max-width:760px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}.tab{min-width:0;padding-left:2px;padding-right:2px;gap:2px}.tab>.ico{display:none}.tab .tl .tn,.tab .tl .tr{overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+#cfpop{z-index:30}
+/* 레벨 칸 목록 스크롤바 색 */
+#grid{scrollbar-color:rgba(94,75,139,.75) transparent}
+#grid::-webkit-scrollbar{width:6px}
+#grid::-webkit-scrollbar-thumb{background:rgba(94,75,139,.75);border-radius:6px}
+#grid::-webkit-scrollbar-track{background:transparent}
+@keyframes popOut{from{opacity:1}to{opacity:0}}
+@keyframes popDrop{from{opacity:1;transform:none}to{opacity:0;transform:translateY(18px) scale(.95)}}
+.pop.closing{display:flex;pointer-events:none;animation:popOut .22s ease-in forwards}
+.pop.closing>.lst{animation:popDrop .22s ease-in forwards}
+@media (prefers-reduced-motion: reduce){.pop.closing,.pop.closing>.lst{animation:none}}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -1217,8 +1228,9 @@ img,svg{-webkit-user-drag:none}
 <div class="pop" id="exdet" style="z-index:21"><div class="lst"><h3 id="exdtitle"></h3><div id="exdbody"></div><button class="btn" id="exdclose" style="margin-top:14px">뒤로</button></div></div>
 <div class="pop" id="expop"><div class="lst"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6m-6 4h6m-6 4h4"/></svg></span> 이세계 수련 서고<button class="adm-plus" id="exadd" title="운동 종목 추가" aria-label="운동 종목 추가"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></h3><div id="exlist"></div><button class="btn" id="exclose">닫기</button></div></div>
 
-<div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="text" placeholder="아이디 (영문·숫자·_ 4~20자)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="기사단명 / 닉네임 (최대 12자)" maxlength="12" style="display:none"><input class="inp" id="acode" type="password" placeholder="관리자 코드 (관리자만 입력)" autocomplete="off"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
+<div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="text" placeholder="아이디 (영문·숫자·_ 4~20자)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="닉네임 (최대 6자)" maxlength="6" style="display:none"><input class="inp" id="acode" type="password" placeholder="관리자 코드 (관리자만 입력)" autocomplete="off"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
 
+<div class="pop" id="cfpop"><div class="lst" style="text-align:center"><h3 id="cftitle">확인</h3><p id="cfmsg" style="margin:4px 4px 16px;font-size:14px;line-height:1.6;color:var(--tx)"></p><div class="adm-grid"><button class="btn sm" id="cfok">확인</button><button class="btn ghost sm" id="cfno">취소</button></div></div></div>
 <div id="admtoast"></div>
 <div class="pop" id="addpop"><div class="lst"><h3>새 운동 종목 추가</h3>
 <input class="inp" id="admaddn" maxlength="20" placeholder="종목 이름"><input class="inp" id="admaddd" maxlength="60" placeholder="한 줄 설명 (선택, 60자까지)">
@@ -1821,7 +1833,7 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임 (최대 12자)"><button class="btn" id="menickok">변경</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="6" placeholder="새 닉네임 (최대 6자)"><button class="btn" id="menickok">변경</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
     document.getElementById('meclose').onclick=()=>pop.classList.remove('show');
@@ -1837,14 +1849,14 @@ function drawMeAdm(){
   const b=document.getElementById('meadm');
   if(ADMIN){
     b.innerHTML='<div class="merow"><span style="flex:1;font-size:13px;color:var(--ice)">관리자 모드 켜짐</span><button class="btn" id="meout">나가기</button></div>';
-    document.getElementById('meout').onclick=()=>{setAdmin(false);drawAcct();render();drawMeAdm();meMsg('관리자 모드에서 나왔습니다.',true)};
+    document.getElementById('meout').onclick=async()=>{await dropAdminRow();setAdmin(false);drawAcct();render();drawMeAdm();meMsg('관리자 모드에서 나왔습니다.',true)};
   }else{
     b.innerHTML='<div class="merow"><input class="inp" id="mecode" type="password" placeholder="관리자 코드" autocomplete="off"><button class="btn" id="mecodeok">입력</button></div>';
     document.getElementById('mecodeok').onclick=enterAdmin;
   }
 }
 async function changeNick(){
-  const nk=document.getElementById('menick').value.trim().slice(0,12);
+  const nk=document.getElementById('menick').value.trim().slice(0,6);
   if(!nk){meMsg('닉네임을 입력하세요.');return}
   if(nk===nick){meMsg('현재 닉네임과 같습니다.');return}
   try{
@@ -1876,15 +1888,33 @@ function fitCompanion(){
   }
 }
 window.addEventListener('resize',()=>{try{fitCompanion()}catch(e){}});
+const ADM_SVG='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="rgba(255,214,120,.18)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>';
+const admIcon=()=>`<span class="rk-adm" title="관리자" style="display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--gold)">${ADM_SVG}</span>`;
+function rzConfirm(msg,title){
+  return new Promise(res=>{
+    const pop=document.getElementById('cfpop');
+    document.getElementById('cftitle').textContent=title||'확인';
+    document.getElementById('cfmsg').textContent=msg;
+    const done=v=>{pop.classList.remove('show');res(v)};
+    document.getElementById('cfok').onclick=()=>done(true);
+    document.getElementById('cfno').onclick=()=>done(false);
+    pop.onclick=e=>{if(e.target===pop)done(false)};
+    pop.classList.add('show');
+  });
+}
+async function dropAdminRow(){
+  try{if(sb&&user)await sb.from('cq_admins').delete().eq('user_id',user.id)}catch(e){}
+}
 function drawAcct(){
   const a=document.getElementById('acct');
   if(!sb){a.innerHTML=`<span class="acct-left">${icon(SVG.user, '15px')}<span>이세계 방랑자 (서버 미연결)</span></span>`;return}
   if(user){
-    a.innerHTML=`<span class="acct-left">${icon(SVG.sword, '15px')}<span>기사 <b id="nickbtn" style="color:var(--ice);cursor:pointer" title="내 정보">${esc(nick)}</b></span></span><span class="acct-btns">${ADMIN?'<button id="adm">관리자 패널</button>':''}<button id="lo">로그아웃</button></span>`;
+    a.innerHTML=`<span class="acct-left">${icon(SVG.sword, '15px')}<span><b id="nickbtn" style="color:var(--ice);cursor:pointer" title="내 정보">${esc(nick)}</b>${ADMIN?admIcon():''}</span></span><span class="acct-btns">${ADMIN?'<button id="adm">관리자 패널</button>':''}<button id="lo">로그아웃</button></span>`;
     document.getElementById('nickbtn').onclick=openMe;
     if(ADMIN)document.getElementById('adm').onclick=openAdmin;
     document.getElementById('lo').onclick=async()=>{
-      if(!confirm('로그아웃할까요? 이 기기의 기록은 초기화되며 계정에 저장된 기록은 유지됩니다.'))return;
+      if(!await rzConfirm('로그아웃할까요? 이 기기의 기록은 초기화되며 계정에 저장된 기록은 유지됩니다.','로그아웃'))return;
+      await dropAdminRow();
       await sb.auth.signOut();user=null;nick='';setAdmin(false);S={cleared:{}};save();
       curStage=0;curTier=0;curPage=0;drawAcct();render();
     };
@@ -1909,7 +1939,7 @@ async function onLogin(u,adm){
   let stored=false;try{stored=localStorage.getItem(ADMIN_KEY)===ADMIN_HASH}catch(e){}
   setAdmin(adm===undefined?stored:!!adm);
   if(ADMIN&&adm===undefined)checkCloudAdmin();
-  nick=(u.user_metadata&&u.user_metadata.nickname)||(u.email||'user').split('@')[0];
+  nick=String((u.user_metadata&&u.user_metadata.nickname)||(u.email||'user').split('@')[0]).slice(0,6);
   try{
     const {data:p}=await sb.from('cq_progress').select('cleared').eq('user_id',u.id).maybeSingle();
     const cloud=(p&&p.cleared)||{};
@@ -1953,7 +1983,7 @@ async function authSubmit(){
   const btn=document.getElementById('asub');btn.disabled=true;
   try{
     if(authMode==='up'){
-      const nk=document.getElementById('anick').value.trim().slice(0,12);
+      const nk=document.getElementById('anick').value.trim().slice(0,6);
       if(!nk){msg.textContent='닉네임을 입력하세요.';return}
       const {data:ex}=await sb.from('cq_profiles').select('nickname').eq('nickname',nk).maybeSingle();
       if(ex){msg.textContent='이미 사용 중인 닉네임입니다.';return}
@@ -2033,7 +2063,7 @@ async function rkOpen(){
     const top=data.slice(0,30);
     let adminIds=new Set();
     try{const ar=await sb.from('cq_admins').select('user_id');if(!ar.error)(ar.data||[]).forEach(a=>adminIds.add(a.user_id))}catch(e){}
-    if(user&&ADMIN&&CLOUD_ADMIN)adminIds.add(user.id);
+    if(user){if(ADMIN)adminIds.add(user.id);else adminIds.delete(user.id)}
     const rankIcon = i => i+1;
     const admBadge = id => adminIds.has(id)?'<span class="rk-adm" title="관리자"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="rgba(255,214,120,.18)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg></span>':'';
     ls.innerHTML=top.length?top.map((x,i)=>`<div class="rk-row${user&&x.user_id===user.id?' me':''}"><span class="rk-num">${rankIcon(i)}</span><span class="nm">${esc(x.nickname)}${admBadge(x.user_id)}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
@@ -2588,7 +2618,7 @@ function downloadTemplate(){
   };
   admEl('admdel').onclick=async()=>{
     const i=parseInt(admEl('admn').value,10),t=trackList()[i];
-    if(!t||!t.custom||!confirm(`'${t.n}' 종목을 목록에서 삭제할까요? (이미 적용한 단계는 그대로 유지됩니다)`))return;
+    if(!t||!t.custom||!await rzConfirm(`'${t.n}' 종목을 목록에서 삭제할까요? (이미 적용한 단계는 그대로 유지됩니다)`,'종목 삭제'))return;
     CFG.custom=CFG.custom.filter(c=>c.n!==t.n);fillAdmin();const r=await saveCfg();admMsg('삭제했습니다.'+scopeTxt(r));
   };
   admEl('admgo').onclick=()=>{
@@ -2708,6 +2738,21 @@ document.addEventListener('dragstart',function(e){e.preventDefault()});
     if(document.documentElement.classList.contains('forced-rot')){x=e.clientY;y=window.innerWidth-e.clientX}
     burst(x,y);
   },{passive:true});
+})();
+</script>
+<script id="popclose">
+(function(){
+  function watch(p){
+    var was=p.classList.contains('show'),t=null;
+    new MutationObserver(function(){
+      var now=p.classList.contains('show');
+      if(was&&!now){p.classList.add('closing');clearTimeout(t);t=setTimeout(function(){p.classList.remove('closing')},230)}
+      else if(!was&&now){clearTimeout(t);p.classList.remove('closing')}
+      was=now;
+    }).observe(p,{attributes:true,attributeFilter:['class']});
+  }
+  document.querySelectorAll('.pop').forEach(watch);
+  new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList.contains('pop'))watch(n)})})}).observe(document.body,{childList:true});
 })();
 </script>
 </body>
