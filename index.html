@@ -942,11 +942,11 @@ body.rz-shake{animation:rzShk .09s infinite}
 html,body{touch-action:pan-x pan-y}
 /* ===== 가로 모드: 여백 최소화 + 버튼/탭 재배치 ===== */
 @media (orientation: landscape) and (min-width: 640px){
-  :root{--lh:calc(100dvh - max(6px,var(--safe-t)) - max(6px,var(--safe-b)))}
-  body{padding:max(6px,var(--safe-t)) max(8px,var(--safe-r)) max(6px,var(--safe-b)) max(8px,var(--safe-l))}
+  :root{--pv:max(6px,var(--safe-t),var(--safe-b));--lh:calc(100dvh - var(--pv) - var(--pv))}
+  body{padding:var(--pv) max(8px,var(--safe-r)) var(--pv) max(8px,var(--safe-l))}
   .wrap{min-height:0}
   .layout-shell{gap:8px;grid-template-columns:clamp(290px,31vw,420px) minmax(0,1fr)}
-  .col-primary{top:max(6px,var(--safe-t));height:var(--lh);min-height:0}
+  .col-primary{top:var(--pv);height:var(--lh);min-height:0}
   .col-secondary{height:var(--lh);min-height:0}
   .hero{margin-bottom:6px;padding:8px 10px}
   .acct{margin-bottom:6px;padding:5px 9px}
@@ -1111,7 +1111,7 @@ img,svg{-webkit-user-drag:none}
       orig.push(st);css+=sw(st.textContent)+'\n';
     });
     rot=document.createElement('style');rot.id='forcerot-css';
-    rot.textContent=css+'\nhtml{position:fixed!important;top:0;left:0;width:var(--rot-h,100vh)!important;height:var(--rot-w,100vw)!important;transform-origin:0 0;transform:translateX(var(--rot-w,100vw)) rotate(90deg);overflow:hidden}';
+    rot.textContent=css+'\n:root{--safe-t:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-left,0px);--safe-l:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-bottom,0px)}\nhtml{position:fixed!important;top:0;left:0;width:var(--rot-h,100vh)!important;height:var(--rot-w,100vw)!important;transform-origin:0 0;transform:translateX(var(--rot-w,100vw)) rotate(90deg);overflow:hidden}';
     document.head.appendChild(rot);
   }
   function dims(){var d=document.documentElement.style;d.setProperty('--rot-w',window.innerWidth+'px');d.setProperty('--rot-h',window.innerHeight+'px')}
@@ -1858,7 +1858,7 @@ async function enterAdmin(){
   if(!checkAdminCode(code)){meMsg('관리자 코드가 올바르지 않습니다.');return}
   setAdmin(true);
   await claimAdmin(code);
-  drawAcct();render();drawMeAdm();meMsg('관리자 모드가 켜졌습니다.',true);
+  drawAcct();render();drawMeAdm();if(CLOUD_ADMIN)meMsg('관리자 모드가 켜졌습니다. (서버 권한 확인됨)',true);else meMsg('관리자 모드는 켜졌지만 서버 권한이 없습니다. '+LAST_CLAIM);
 }
 function fitCompanion(){
   const p=document.getElementById('panel');if(!p)return;
@@ -2330,9 +2330,16 @@ async function checkCloudAdmin(){
   }
   updScope();
 }
+let LAST_CLAIM='';
 async function claimAdmin(code){
-  try{await sb.rpc('claim_admin',{code})}catch(e){}
+  LAST_CLAIM='';
+  try{
+    const r=await sb.rpc('claim_admin',{code});
+    if(r&&r.error)LAST_CLAIM='서버 응답: '+(r.error.message||r.error.code||'오류');
+    else if(r&&r.data===false)LAST_CLAIM='서버에 저장된 관리자 코드와 다릅니다. (SQL의 코드를 확인하세요)';
+  }catch(e){LAST_CLAIM='서버에 연결하지 못했습니다.'}
   await checkCloudAdmin();
+  if(!CLOUD_ADMIN&&!LAST_CLAIM)LAST_CLAIM='관리자 등록은 됐지만 서버에서 확인되지 않습니다. (cq_admins 읽기 권한 확인)';
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!admEl('adminpop').classList.contains('show'))loadCloudCfg()});
 let admTimer=null;
