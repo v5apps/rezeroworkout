@@ -674,6 +674,7 @@ h1{
 .rk-row{display:flex;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(94,75,139,0.35);font-size:13.5px}
 .rk-row .rk-num{width:32px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold)}
 .rk-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-row .rk-adm{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--gold)}
 .rk-row .au{font-weight:800;color:var(--ice)}
 .rk-row .st{color:var(--mut);font-size:11px;width:62px;text-align:right}
 .rk-row.me{background:rgba(124,224,255,0.14);border:1px solid rgba(124,224,255,0.35);border-radius:8px}
@@ -942,12 +943,14 @@ body.rz-shake{animation:rzShk .09s infinite}
 html,body{touch-action:pan-x pan-y}
 /* ===== 가로 모드: 여백 최소화 + 버튼/탭 재배치 ===== */
 @media (orientation: landscape) and (min-width: 640px){
-  :root{--pv:max(6px,var(--safe-t),var(--safe-b));--lh:calc(100dvh - var(--pv) - var(--pv))}
-  body{padding:var(--pv) max(8px,var(--safe-r)) var(--pv) max(8px,var(--safe-l))}
-  .wrap{min-height:0}
+  :root{--pv:max(6px,var(--safe-t),var(--safe-b));--lh:100%}
+  html{height:100%;min-height:0}
+  body{padding:var(--pv) max(8px,var(--safe-r)) var(--pv) max(8px,var(--safe-l));height:100%;min-height:0;overflow:hidden}
+  .wrap{min-height:0;height:100%}
+  .layout-shell{height:100%;min-height:0;align-items:stretch}
   .layout-shell{gap:8px;grid-template-columns:clamp(290px,31vw,420px) minmax(0,1fr)}
-  .col-primary{top:var(--pv);height:var(--lh);min-height:0}
-  .col-secondary{height:var(--lh);min-height:0}
+  .col-primary{top:var(--pv);height:100%;min-height:0}
+  .col-secondary{height:100%;min-height:0}
   .hero{margin-bottom:6px;padding:8px 10px}
   .acct{margin-bottom:6px;padding:5px 9px}
   .hud{margin-bottom:6px;padding:9px 12px}
@@ -1083,6 +1086,9 @@ textarea.inp{min-height:84px;resize:vertical;font-size:12px}
 .adm-plus{position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:9px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,#2b2248,#1b1530);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}
 #admtoast{position:fixed;left:50%;top:max(16px,var(--safe-t));transform:translateX(-50%);z-index:60;max-width:90vw;padding:10px 16px;border-radius:12px;background:#1a1430;border:1.5px solid var(--gold);color:var(--ok);font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.7);display:none;text-align:center}
 #admtoast.bad{color:#ff7a9e;border-color:#ff7a9e}
+.tab .tl{display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}
+.tab .tl .tn,.tab .tl .tr{display:block;white-space:nowrap}
+.tab .tl .tr{font-size:.92em;opacity:.85}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -2026,8 +2032,12 @@ async function rkOpen(){
     const myIdx=user?data.findIndex(x=>x.user_id===user.id):-1;
     if(myIdx>=30)me.innerHTML+=`<span class="rk-myrank">내 순위 : <b style="color:var(--ice)">${myIdx+1}</b></span>`;
     const top=data.slice(0,30);
-    const rankIcon = i => i===0 ? icon(SVG.medal1,'17px') : i===1 ? icon(SVG.medal2,'16px') : i===2 ? icon(SVG.medal3,'16px') : (i+1);
-    ls.innerHTML=top.length?top.map((x,i)=>`<div class="rk-row${user&&x.user_id===user.id?' me':''}"><span class="rk-num">${rankIcon(i)}</span><span class="nm">${esc(x.nickname)}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
+    let adminIds=new Set();
+    try{const ar=await sb.from('cq_admins').select('user_id');if(!ar.error)(ar.data||[]).forEach(a=>adminIds.add(a.user_id))}catch(e){}
+    if(user&&ADMIN&&CLOUD_ADMIN)adminIds.add(user.id);
+    const rankIcon = i => i+1;
+    const admBadge = id => adminIds.has(id)?'<span class="rk-adm" title="관리자"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="rgba(255,214,120,.18)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg></span>':'';
+    ls.innerHTML=top.length?top.map((x,i)=>`<div class="rk-row${user&&x.user_id===user.id?' me':''}"><span class="rk-num">${rankIcon(i)}</span><span class="nm">${esc(x.nickname)}${admBadge(x.user_id)}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
   }catch(e){
     ls.innerHTML='<div style="color:#ff7a9e;font-size:13px">랭킹을 불러오지 못했습니다.</div><button class="btn ghost sm" id="rkretry">다시 시도</button>';
     document.getElementById('rkretry').onclick=rkOpen;
@@ -2311,10 +2321,19 @@ async function loadCloudCfg(){
     lastGridTier=-1;render();
   }catch(e){}
 }
+let LAST_CLAIM='';
 function updScope(){
   const e=document.getElementById('admscope');if(!e)return;
-  e.textContent=CLOUD_ADMIN?'서버 권한 확인됨 · 저장하면 모든 사용자에게 적용돼요':'서버 권한 없음 · 이 기기에만 저장돼요';
   e.style.color=CLOUD_ADMIN?'var(--ok)':'#ff7a9e';
+  if(CLOUD_ADMIN){e.textContent='서버 권한 확인됨 · 저장하면 모든 사용자에게 적용돼요';return}
+  const why=!user?'로그인이 필요해요.':(LAST_CLAIM||'');
+  e.innerHTML='서버 권한 없음 · 이 기기에만 저장돼요'+(why?'<br><span style="font-size:11.5px">'+esc(why)+'</span>':'')+(user?'<br><button type="button" id="admretry" style="margin-top:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--gold-dim);background:#241c3f;color:var(--gold);font-size:12px;font-family:inherit">관리자 코드로 서버 권한 다시 받기</button>':'');
+  const b=document.getElementById('admretry');
+  if(b)b.onclick=async()=>{
+    const c=prompt('관리자 코드를 입력하세요');if(c===null)return;
+    b.disabled=true;b.textContent='확인 중…';
+    await claimAdmin(c.trim());updScope();
+  };
 }
 async function checkCloudAdmin(){
   CLOUD_ADMIN=false;
@@ -2322,6 +2341,7 @@ async function checkCloudAdmin(){
     try{
       const r=await sb.from('cq_admins').select('user_id').eq('user_id',user.id).maybeSingle();
       CLOUD_ADMIN=!!(r&&r.data);
+      if(r&&r.error)LAST_CLAIM='서버 응답: '+(r.error.message||r.error.code||'오류');
       if(CLOUD_ADMIN){
         const c=await sb.from('cq_config').select('data').eq('id',1).maybeSingle();
         if(c&&!c.error&&!c.data&&(Object.keys(CFG.ov).length||CFG.custom.length))await saveCfg();
@@ -2330,7 +2350,6 @@ async function checkCloudAdmin(){
   }
   updScope();
 }
-let LAST_CLAIM='';
 async function claimAdmin(code){
   LAST_CLAIM='';
   try{
