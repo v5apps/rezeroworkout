@@ -888,6 +888,92 @@ body.rz-shake{animation:rzShk .09s infinite}
 
 /* 페이지 확대·축소 방지 (스크롤은 유지) */
 html,body{touch-action:pan-x pan-y}
+/* ===== 가로 모드: 여백 최소화 + 버튼/탭 재배치 ===== */
+@media (orientation: landscape) and (min-width: 640px){
+  :root{--lh:calc(100dvh - max(6px,var(--safe-t)) - max(6px,var(--safe-b)))}
+  body{padding:max(6px,var(--safe-t)) max(8px,var(--safe-r)) max(6px,var(--safe-b)) max(8px,var(--safe-l))}
+  .wrap{min-height:0}
+  .layout-shell{gap:8px;grid-template-columns:clamp(290px,31vw,420px) minmax(0,1fr)}
+  .col-primary{top:max(6px,var(--safe-t));height:var(--lh);min-height:0}
+  .col-secondary{height:var(--lh);min-height:0}
+  .hero{margin-bottom:6px;padding:8px 10px}
+  .acct{margin-bottom:6px;padding:5px 9px}
+  .hud{margin-bottom:6px;padding:9px 12px}
+  .col-primary .panel{padding:12px;min-height:0;overflow:auto}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:6px;padding-bottom:0;overflow:visible}
+  .tab{padding:6px 4px;font-size:11.5px;border-radius:10px;gap:4px;justify-content:center;text-align:center;line-height:1.15}
+  .pages{gap:5px;margin-bottom:6px;padding-bottom:0}
+  .pg{flex:1 1 0;padding:5px 4px}
+  .grid{flex:1;min-height:0;gap:6px}
+  .node{min-height:0;padding:4px 3px}
+  .bottom-actions{margin-top:6px;gap:8px}
+  .bottom-actions .btn{padding:10px;font-size:14px}
+}
+/* 가로 모드(태블릿·PC): 돌파 패널 글자를 키우고 패널 높이를 알맞게 채움 */
+@media (orientation: landscape) and (min-width: 640px) and (min-height: 521px){
+  .col-primary .panel{justify-content:space-evenly;padding:16px 16px}
+  .panel .stg{font-size:clamp(13px,1.7vh,15px);padding:6px 14px}
+  .panel .big{font-size:clamp(28px,4.6vh,42px);margin:0}
+  .companion-card{margin:0;padding:12px 14px;gap:14px}
+  .companion-portrait{width:clamp(64px,9vh,84px);height:clamp(82px,11.5vh,108px)}
+  .companion-role{font-size:clamp(11.5px,1.5vh,13px)}
+  .companion-line{font-size:clamp(14px,2vh,17px)}
+  .panel .goal{font-size:clamp(56px,10vh,92px)}
+  .panel .goal span{font-size:clamp(20px,3vh,28px)}
+  .panel .next{margin-top:0;font-size:clamp(13px,1.8vh,15.5px)}
+  .col-primary .panel .btn{margin-top:0;padding:clamp(14px,2.2vh,20px);font-size:clamp(16px,2.2vh,19px)}
+  .adm-row{margin-top:0}
+  .adm-row button{padding:clamp(10px,1.6vh,14px) 6px;font-size:clamp(13px,1.8vh,15px)}
+}
+/* 세로 모드: 레벨(등급·마나·진행) 항목을 돌파 패널 아래로 */
+@media (orientation: portrait) and (max-width: 899px){
+  .col-primary .panel{order:1}
+  .col-primary .hud{order:2;margin:12px 0 0}
+}
+
+/* 가로 모드 휴대폰(높이 작음): 장식 줄이고 한 화면에 맞춤 */
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px){
+  .hero .sub,.hero-en,.companion-card,.hero-app-icon,.corner-ornament,.panel .next{display:none}
+  .crest{width:38px;height:38px}
+  h1{font-size:14px}
+  .hero{padding:6px 10px;margin-bottom:5px}
+  .acct{margin-bottom:5px}
+  .hud{margin-bottom:5px}
+  .col-primary .panel{justify-content:flex-start;padding:8px 10px}
+  .panel .stg{font-size:10.5px;padding:3px 9px}
+  .adm-row button{padding:7px 4px;font-size:12px}
+  .hud{padding:7px 10px}
+  .panel .big{margin:4px 0 2px;font-size:19px}
+  .panel .goal{font-size:30px}
+  .panel .next{margin-top:4px}
+  .tab{font-size:10.5px;padding:4px 2px}
+  .col-primary .btn{margin-top:6px;padding:7px;font-size:12px}
+  .panel .goal{font-size:26px}
+  .hud .small{margin-top:3px}
+  .adm-row{margin-top:5px}
+}
+
+/* 제목 한 줄 고정: 영역 너비에 맞춰 글자 크기 자동 축소 */
+.hero-title-row{container-type:inline-size;min-width:0}
+h1{white-space:nowrap;font-size:clamp(9px,calc((100cqw - 48px) / 18.5),22px)}
+.hero-title-row h1{min-width:0}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px){h1{font-size:clamp(9px,calc(100cqw / 18.5),14px)}}
+/* 단계 100개: 레벨 탭 영역 안에서만 스크롤 */
+.grid{position:relative;overflow-y:auto;overflow-x:hidden;grid-auto-rows:minmax(78px,auto);max-height:58dvh;padding:8px 7px 6px 1px;scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (orientation: landscape) and (min-width: 640px){
+  .grid{max-height:none;min-height:0;grid-auto-rows:clamp(70px,13vh,112px)}
+}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px){
+  .grid{grid-auto-rows:58px}
+}
+/* ===== 창·탭 등장 애니메이션 ===== */
+@keyframes popFade{from{opacity:0}to{opacity:1}}
+@keyframes popRise{from{opacity:0;transform:translateY(26px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes nodeIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.pop.show{animation:popFade .22s ease-out}
+.pop.show>.lst{animation:popRise .34s cubic-bezier(.22,1,.36,1)}
+.node.in{animation:nodeIn .36s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion: reduce){.pop.show,.pop.show>.lst,.node.in{animation:none}}
 /* ===== 관리자 모드 ===== */
 .adm-row{display:flex;gap:8px;margin-top:10px}
 .adm-row button{flex:1;padding:10px 6px;border-radius:10px;border:1px dashed var(--ice);background:rgba(124,224,255,0.08);color:var(--ice);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
@@ -902,6 +988,8 @@ html,body{touch-action:pan-x pan-y}
 #admmsg{font-size:12px;min-height:16px;margin-top:10px;color:var(--ok)}
 textarea.inp{min-height:84px;resize:vertical;font-size:12px}
 #acode{border-style:dashed}
+#admtoast{position:fixed;left:50%;top:max(16px,var(--safe-t));transform:translateX(-50%);z-index:60;max-width:90vw;padding:10px 16px;border-radius:12px;background:#1a1430;border:1.5px solid var(--gold);color:var(--ok);font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.7);display:none;text-align:center}
+#admtoast.bad{color:#ff7a9e;border-color:#ff7a9e}
 </style>
 </head>
 <body>
@@ -939,8 +1027,7 @@ textarea.inp{min-height:84px;resize:vertical;font-size:12px}
     <!-- 우측 / 하단 스테이지 & 랭킹 영역 -->
     <div class="col-secondary">
       <div class="tabs" id="tabs"></div>
-      <div class="pages" id="pages"></div>
-      <div class="grid" id="grid"></div>
+            <div class="grid" id="grid"></div>
 
       <div class="bottom-actions">
         <button class="btn" id="rkbtn" style="margin-top:0">
@@ -987,29 +1074,16 @@ textarea.inp{min-height:84px;resize:vertical;font-size:12px}
 
 <div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="email" placeholder="이메일" autocomplete="email"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="기사단명 / 닉네임 (최대 12자)" maxlength="12" style="display:none"><input class="inp" id="acode" type="password" placeholder="관리자 코드 (관리자만 입력)" autocomplete="off"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
 
+<div id="admtoast"></div>
 <div class="pop" id="adminpop"><div class="lst">
 <h3>관리자 패널</h3>
-<h4>단계 이동</h4>
+<h4>항목 이동</h4>
 <div class="adm-grid"><input class="inp" id="admjump" type="number" min="1" max="800" placeholder="단계 번호 (1~800)"><button class="btn sm" id="admgo" style="margin-top:4px">이동</button></div>
-<h4 id="admedtitle">현재 단계 편집</h4>
-<label class="adm-lbl" for="admn">종목명</label><input class="inp" id="admn" list="admnames" maxlength="30" style="margin-top:4px"><datalist id="admnames"></datalist>
-<div class="adm-grid"><div><label class="adm-lbl" for="admv">목표 수치</label><input class="inp" id="admv" type="number" min="1" max="9999"></div><div><label class="adm-lbl" for="admu">단위</label><select class="inp" id="admu"><option value="회">회</option><option value="초">초</option></select></div></div>
-<label class="adm-chk"><input type="checkbox" id="admeach"> 한쪽씩 (각)</label>
-<label class="adm-lbl" for="admboss">보스전 여부</label><select class="inp" id="admboss" style="margin-top:4px"><option value="">자동 (보스 주기 따름)</option><option value="1">항상 보스전</option><option value="0">보스전 아님</option></select>
-<div class="adm-grid"><button class="btn sm" id="admsave">이 단계 저장</button><button class="btn ghost sm" id="admreset1">원래대로</button></div>
-<h4>진행 관리</h4>
-<button class="btn ghost sm" id="admclrto">1단계 ~ 현재 단계 모두 완료</button>
-<button class="btn ghost sm" id="admuncl">현재 단계 이후 완료 해제</button>
-<button class="btn ghost sm" id="admresetall">전체 진행 초기화</button>
-<h4>설정</h4>
-<div class="adm-grid"><div><label class="adm-lbl" for="admbe">보스 주기 (N단계마다)</label><input class="inp" id="admbe" type="number" min="1" max="800"></div><div><label class="adm-lbl" for="admbm">보스 마나 배수</label><input class="inp" id="admbm" type="number" min="1" max="20"></div></div>
-<label class="adm-chk"><input type="checkbox" id="admbyp"> 관리자는 잠금 무시 (아무 단계나 완료 가능)</label>
-<button class="btn sm" id="admsetsave">설정 저장</button>
-<h4>백업 / 복원</h4>
-<textarea class="inp" id="admjson" placeholder="내보내기를 누르면 설정이 여기에 나타납니다. 복원하려면 붙여넣고 불러오기를 누르세요."></textarea>
-<div class="adm-grid"><button class="btn ghost sm" id="admexp">내보내기</button><button class="btn ghost sm" id="admimp">불러오기</button></div>
+<h4 id="admedtitle">종목과 개수</h4>
+<label class="adm-lbl" for="admn">운동 종목</label><select class="inp" id="admn" style="margin-top:4px"></select>
+<label class="adm-lbl" for="admv">개수</label><select class="inp" id="admv" style="margin-top:4px"></select>
+<div class="adm-grid"><button class="btn sm" id="admsave">저장</button><button class="btn ghost sm" id="admreset1">원래대로</button></div>
 <div id="admmsg"></div>
-<button class="btn ghost" id="admoff">관리자 모드 종료</button>
 <button class="btn ghost" id="admclose" style="margin-top:6px">닫기</button>
 </div></div>
 
@@ -1247,23 +1321,18 @@ function render(){
   renderPanel();
 }
 
+let lastGridTier=-1;
 function renderGrid(){
   document.querySelectorAll('.tab').forEach((el,i)=>{
     el.classList.toggle('on',i===curTier);
     el.style.background=i===curTier?TIERS[i].color:'';
   });
-  const pg=document.getElementById('pages');pg.innerHTML='';
-  for(let k=0;k<PER_TIER/PAGE;k++){
-    const lo=curTier*PER_TIER+k*PAGE+1,hi=lo+PAGE-1;
-    const d=document.createElement('div');
-    d.className='pg'+(k===curPage?' on':'');
-    d.textContent=`${lo}~${hi}`;
-    d.onclick=()=>{curPage=k;renderGrid()};
-    pg.appendChild(d);
-  }
-  const grid=document.getElementById('grid');grid.innerHTML='';
-  const from=curTier*PER_TIER+curPage*PAGE;
-  flat.slice(from,from+PAGE).forEach(s=>{
+  const grid=document.getElementById('grid');
+  const swap=lastGridTier!==curTier;
+  const keep=swap?0:grid.scrollTop;
+  grid.innerHTML='';
+  const from=curTier*PER_TIER;
+  flat.slice(from,from+PER_TIER).forEach((s,k)=>{
     const un=unlocked(s.id);
     const isClr=!!S.cleared[s.id];
     const d=document.createElement('div');
@@ -1280,8 +1349,17 @@ function renderGrid(){
         window.scrollTo({top:0,behavior:'smooth'});
       }
     };
+    if(swap){d.classList.add('in');d.style.animationDelay=Math.min(k,30)*12+'ms'}
     grid.appendChild(d);
   });
+  // 100개는 이 영역 안에서만 스크롤: 위치 유지, 현재 단계가 안 보이면 가운데로
+  lastGridTier=curTier;
+  grid.scrollTop=keep;
+  const cn=grid.querySelector('.node.cur');
+  if(cn){
+    const top=cn.offsetTop,bot=top+cn.offsetHeight;
+    if(top<grid.scrollTop||bot>grid.scrollTop+grid.clientHeight)grid.scrollTop=Math.max(0,top-(grid.clientHeight-cn.offsetHeight)/2);
+  }
 }
 
 function renderPanel(){
@@ -1651,7 +1729,6 @@ async function rkOpen(){
 (function(){
   ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
   document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-  let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))e.preventDefault();lt=n},{passive:false});
   window.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
   window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','_','0'].includes(e.key))e.preventDefault()});
 })();
@@ -1698,29 +1775,41 @@ function setAdmin(on){
 }
 const admEl=id=>document.getElementById(id);
 const saveCfg=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG))}catch(e){}};
-function admMsg(t,bad){const m=admEl('admmsg');m.style.color=bad?'#ff7a9e':'var(--ok)';m.textContent=t}
+let admTimer=null;
+function admMsg(t,bad){
+  const m=admEl('admmsg');m.style.color=bad?'#ff7a9e':'var(--ok)';m.textContent=t;
+  const k=admEl('admtoast');
+  if(!t){k.style.display='none';return}
+  k.textContent=t;k.classList.toggle('bad',!!bad);k.style.display='block';
+  clearTimeout(admTimer);admTimer=setTimeout(()=>{k.style.display='none'},bad?3500:2500);
+}
+const admDone=t=>{admEl('adminpop').classList.remove('show');admMsg(t)};
 function admRowHtml(s,done){
-  return `<div class="adm-row"><button id="admedit">이 단계 편집</button><button id="admtog">${done?'완료 해제':'강제 완료'}</button></div>`;
+  return `<div class="adm-row"><button id="admedit">이 단계 편집</button></div>`;
 }
 function bindAdminRow(s){
   if(!ADMIN)return;
-  const e=admEl('admedit'),t=admEl('admtog');
+  const e=admEl('admedit');
   if(e)e.onclick=openAdmin;
-  if(t)t.onclick=()=>{
-    if(S.cleared[s.id])delete S.cleared[s.id];else S.cleared[s.id]=Date.now();
-    save();syncCloud();render();
-  };
 }
 function fillAdmin(){
-  const s=flat[curStage],x=s.ms,o=CFG.ov[s.id];
-  admEl('admedtitle').textContent=`제 ${s.id+1} 단계 편집`;
-  admEl('admn').value=x.n;admEl('admv').value=x.v;admEl('admu').value=x.u;admEl('admeach').checked=!!x.each;
-  admEl('admboss').value=(o&&typeof o.boss==='boolean')?(o.boss?'1':'0'):'';
-  admEl('admbe').value=CFG.bossEvery;admEl('admbm').value=CFG.bossMult;admEl('admbyp').checked=CFG.bypass;
+  const s=flat[curStage],x=s.ms;
+  admEl('admedtitle').textContent=`제 ${s.id+1} 단계 · 종목과 개수`;
+  const sel=admEl('admn'),idx=TRACKS.findIndex(t=>t[0]===x.n);
+  sel.innerHTML=(idx<0?`<option value="-1">${esc(x.n)} (현재)</option>`:'')+TRACKS.map((t,i)=>`<option value="${i}">${t[0]}${t[2]?' (각)':''} · ${t[1]}</option>`).join('');
+  sel.value=String(idx);
+  fillCounts(x.v);
+}
+function fillCounts(want){
+  const i=parseInt(admEl('admn').value,10),t=TRACKS[i],sel=admEl('admv'),x=flat[curStage].ms;
+  const vals=t?t[5]:[x.v],u=t?t[1]:x.u;
+  const cur=vals.reduce((a,b)=>Math.abs(b-want)<Math.abs(a-want)?b:a,vals[0]);
+  sel.innerHTML=vals.map(v=>`<option value="${v}">${v}${u}</option>`).join('');
+  sel.value=String(cur);
 }
 function openAdmin(){
   if(!ADMIN)return;
-  fillAdmin();admEl('admjump').value='';admEl('admjson').value='';admMsg('');
+  fillAdmin();admEl('admjump').value='';admMsg('');
   admEl('adminpop').classList.add('show');
 }
 function goStage(id){
@@ -1728,9 +1817,7 @@ function goStage(id){
 }
 (function(){
   const pop=admEl('adminpop');
-  admEl('admnames').innerHTML=[...new Set(TRACKS.map(t=>t[0]))].map(n=>`<option value="${n}">`).join('');
-  const changed=()=>{save();syncCloud();render();fillAdmin()};
-
+  admEl('admn').onchange=()=>fillCounts(parseInt(admEl('admv').value,10));
   admEl('admgo').onclick=()=>{
     const n=parseInt(admEl('admjump').value,10);
     if(!(n>=1&&n<=total)){admMsg(`1~${total} 사이의 번호를 입력하세요.`,1);return}
@@ -1738,51 +1825,18 @@ function goStage(id){
     window.scrollTo({top:0,behavior:'smooth'});
   };
   admEl('admsave').onclick=()=>{
-    const s=flat[curStage],def=STAGES[s.id];
-    const n=admEl('admn').value.trim().slice(0,30),v=Math.round(Number(admEl('admv').value));
-    const u=admEl('admu').value==='초'?'초':'회',each=admEl('admeach').checked,bs=admEl('admboss').value;
-    if(!n){admMsg('종목명을 입력하세요.',1);return}
-    if(!(v>=1&&v<=9999)){admMsg('목표 수치는 1~9999 사이로 입력하세요.',1);return}
-    const e={n,v,u,each};if(bs==='1')e.boss=true;else if(bs==='0')e.boss=false;
-    if(n===def.n&&v===def.v&&u===def.u&&each===!!def.each&&e.boss===undefined)delete CFG.ov[s.id];
+    const s=flat[curStage],def=STAGES[s.id],i=parseInt(admEl('admn').value,10),v=parseInt(admEl('admv').value,10);
+    const t=TRACKS[i],old=CFG.ov[s.id]||{},cur=s.ms;
+    if(!(v>=1))return;
+    const e={n:t?t[0]:cur.n,v,u:t?t[1]:cur.u,each:t?!!t[2]:!!cur.each};
+    if(typeof old.boss==='boolean')e.boss=old.boss;
+    if(e.n===def.n&&e.v===def.v&&e.u===def.u&&e.each===!!def.each&&e.boss===undefined)delete CFG.ov[s.id];
     else CFG.ov[s.id]=e;
-    saveCfg();applyCfg();render();fillAdmin();admMsg(`제 ${s.id+1} 단계를 저장했습니다.`);
+    saveCfg();applyCfg();render();admDone(`제 ${s.id+1} 단계 저장됨: ${e.n} ${e.v}${e.u}${e.each?' (각)':''}`);
   };
   admEl('admreset1').onclick=()=>{
-    delete CFG.ov[curStage];saveCfg();applyCfg();render();fillAdmin();admMsg('원래 값으로 되돌렸습니다.');
+    delete CFG.ov[curStage];saveCfg();applyCfg();render();admDone('원래 값으로 되돌렸습니다.');
   };
-  admEl('admclrto').onclick=()=>{
-    if(!confirm(`1단계부터 ${curStage+1}단계까지 모두 완료 처리할까요?`))return;
-    const now=Date.now();for(let i=0;i<=curStage;i++)if(!S.cleared[i])S.cleared[i]=now;
-    changed();admMsg(`1~${curStage+1}단계를 완료 처리했습니다.`);
-  };
-  admEl('admuncl').onclick=()=>{
-    if(!confirm(`${curStage+1}단계 이후의 완료 기록을 모두 지울까요?`))return;
-    Object.keys(S.cleared).forEach(k=>{if(Number(k)>=curStage)delete S.cleared[k]});
-    changed();admMsg('완료 기록을 지웠습니다.');
-  };
-  admEl('admresetall').onclick=()=>{
-    if(!confirm('전체 진행 기록을 초기화할까요? 되돌릴 수 없습니다.'))return;
-    S.cleared={};changed();goStage(0);admMsg('전체 진행을 초기화했습니다.');
-  };
-  admEl('admsetsave').onclick=()=>{
-    const be=parseInt(admEl('admbe').value,10),bm=parseInt(admEl('admbm').value,10);
-    if(!(be>=1&&be<=total)){admMsg(`보스 주기는 1~${total} 사이로 입력하세요.`,1);return}
-    if(!(bm>=1&&bm<=20)){admMsg('보스 마나 배수는 1~20 사이로 입력하세요.',1);return}
-    CFG.bossEvery=be;CFG.bossMult=bm;CFG.bypass=admEl('admbyp').checked;
-    saveCfg();applyCfg();render();fillAdmin();admMsg('설정을 저장했습니다.');
-  };
-  admEl('admexp').onclick=()=>{
-    const t=JSON.stringify(CFG);admEl('admjson').value=t;
-    try{navigator.clipboard.writeText(t).then(()=>admMsg('내보냈습니다. (클립보드에도 복사됨)'),()=>admMsg('내보냈습니다. 아래 글자를 복사해 보관하세요.'))}
-    catch(e){admMsg('내보냈습니다. 아래 글자를 복사해 보관하세요.')}
-  };
-  admEl('admimp').onclick=()=>{
-    let c;try{c=JSON.parse(admEl('admjson').value)}catch(e){admMsg('형식이 올바르지 않습니다.',1);return}
-    if(!c||typeof c!=='object'){admMsg('형식이 올바르지 않습니다.',1);return}
-    CFG=cleanCfg(c);saveCfg();applyCfg();render();fillAdmin();admMsg(`불러왔습니다. (편집된 단계 ${Object.keys(CFG.ov).length}개)`);
-  };
-  admEl('admoff').onclick=()=>{setAdmin(false);pop.classList.remove('show');drawAcct();render()};
   admEl('admclose').onclick=()=>pop.classList.remove('show');
   pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
 })();
