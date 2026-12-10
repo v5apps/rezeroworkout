@@ -1081,6 +1081,14 @@ textarea.inp{min-height:84px;resize:vertical;font-size:12px}
 #admres button:last-child{border-bottom:0}
 #admres button:active,#admres button.on{background:rgba(124,224,255,.18)}
 #admres .none{padding:10px 12px;color:var(--mut);font-size:12.5px}
+#admres .nethd{padding:8px 12px 4px;color:var(--mut);font-size:11.5px;border-top:1px solid rgba(255,255,255,.1)}
+#addhint{margin-top:6px;font-size:12.5px;line-height:1.55}
+#addhint .hintbad{color:#ff9aa8;background:rgba(255,80,110,.1);border:1px solid rgba(255,80,110,.4);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+#addhint .hinttx{color:var(--mut);margin-bottom:6px}
+#addhint .sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#addhint .sugchip{padding:6px 11px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(124,224,255,.1);color:var(--txt,#fff);font:inherit;font-size:12.5px;cursor:pointer}
+#addhint .sugchip:active{background:rgba(124,224,255,.28)}
+#addhint .sugchip.have{opacity:.5;cursor:default;border-style:dashed}
 #admimpbox .er{color:#ff7a9e;font-size:11.5px}
 #adminpop h3,#expop h3{position:relative}
 .adm-plus{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:9px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,#2b2248,#1b1530);color:var(--gold);align-items:center;justify-content:center;line-height:0;cursor:pointer;padding:0;font-family:inherit}
@@ -1233,7 +1241,7 @@ img,svg{-webkit-user-drag:none}
 <div class="pop" id="cfpop"><div class="lst" style="text-align:center"><h3 id="cftitle">확인</h3><p id="cfmsg" style="margin:4px 4px 16px;font-size:14px;line-height:1.6;color:var(--tx)"></p><div class="adm-grid"><button class="btn sm" id="cfok">확인</button><button class="btn ghost sm" id="cfno">취소</button></div></div></div>
 <div id="admtoast"></div>
 <div class="pop" id="addpop"><div class="lst"><h3>새 운동 종목 추가</h3>
-<input class="inp" id="admaddn" maxlength="20" placeholder="종목 이름"><input class="inp" id="admaddd" maxlength="60" placeholder="한 줄 설명 (선택, 60자까지)">
+<input class="inp" id="admaddn" maxlength="20" placeholder="종목 이름" autocomplete="off"><div id="addhint"></div><input class="inp" id="admaddd" maxlength="60" placeholder="한 줄 설명 (선택, 60자까지)">
 <div class="adm-grid" style="align-items:end"><div><label class="adm-lbl" for="admaddu">단위</label><select class="inp" id="admaddu" style="margin-top:4px"><option value="회">회</option><option value="초">초</option></select></div><div><label class="adm-lbl" for="admaddfam">계열</label><select class="inp" id="admaddfam" style="margin-top:4px"><option value="0">푸쉬 계열</option><option value="1">풀 계열</option><option value="2">딥스</option><option value="3">코어</option><option value="4">하체</option><option value="5">레버·핸드스탠드</option></select></div></div>
 <div class="adm-grid"><button class="btn sm" id="admaddok">추가</button><button class="btn ghost sm" id="admaddcancel">닫기</button></div>
 </div></div>
@@ -2112,6 +2120,17 @@ const FIGS={
   leverstr:{head:[44,68],body:[[60,66],[130,68],[204,60]],near:[[[130,68],[200,80]]],far:[[[60,66],[70,22]]],props:'<line x1="38" y1="22" x2="96" y2="22" class="bar"/>'},
   flag:{head:[100,40],body:[[96,52],[214,52]],near:[[[96,52],[88,26]],[[96,52],[88,70]]],far:[],props:'<line x1="88" y1="6" x2="88" y2="128" class="bar"/>'},
   planche:{head:[76,82],body:[[90,86],[212,92]],near:[[[90,86],[90,128]]],far:[[[90,86],[98,128]]]},
+  incline:{head:[55,58],body:[[70,66],[204,124]],near:[[[70,66],[70,100]]],far:[],props:'<rect x="48" y="100" width="46" height="28" rx="3" class="pr"/>'},
+  pike:{head:[56,102],body:[[70,88],[132,34],[198,124]],near:[[[70,88],[80,128]]],far:[]},
+  row:{head:[66,76],body:[[84,80],[206,118]],near:[[[84,80],[92,54]]],far:[[[84,80],[100,54]]],props:'<line x1="60" y1="54" x2="130" y2="54" class="bar"/>'},
+  lunge:{head:[122,28],body:[[120,46],[118,84]],near:[[[118,84],[152,88],[152,126]],[[120,46],[134,70]]],far:[[[118,84],[94,110],[70,124]]]},
+  calf:{head:[120,24],body:[[120,38],[120,78],[120,120]],near:[[[120,38],[110,70]]],far:[[[120,38],[130,70]]],props:'<path d="M170 112v-34m-6 8 6-8 6 8" class="ar"/>'},
+  bridge:{head:[44,120],body:[[60,118],[112,92],[158,74],[178,126]],near:[[[60,118],[104,124]]],far:[]},
+  crunch:{head:[88,70],body:[[98,82],[130,112],[170,84],[190,126]],near:[[[98,82],[114,70]]],far:[]},
+  vup:{head:[86,56],body:[[96,68],[130,114],[186,56]],near:[[[96,68],[150,68]]],far:[]},
+  superman:{head:[80,92],body:[[76,104],[130,118],[198,100]],near:[[[76,104],[34,100]]],far:[]},
+  wallsit:{head:[112,34],body:[[112,52],[112,92],[152,92],[152,126]],near:[[[112,52],[134,72]]],far:[],props:'<line x1="102" y1="4" x2="102" y2="128" class="bar"/>'},
+  mtn:{head:[55,80],body:[[70,86],[198,116]],near:[[[70,86],[70,124]],[[150,102],[114,104],[108,124]]],far:[]},
   generic:{head:[120,30],body:[[120,42],[120,84],[110,126]],near:[[[120,42],[100,70]]],far:[[[120,42],[140,70]]]}
 };
 function figSvg(key,opt){
@@ -2264,6 +2283,98 @@ function guessFam(name){
   for(const g of FAM_GUESS)if(g[0].test(name))return [g[0],g[1],own||g[2]];
   return own?[null,'generic',own]:null;
 }
+// ===== 종목 이름 비교 (띄어쓰기·단어 순서·표기 차이 무시) + 인터넷에서 비슷한 종목 찾기 =====
+const NAME_SYN=[[/pushups?/g,'푸쉬업'],[/pullups?/g,'풀업'],[/chinups?/g,'친업'],[/엎드려팔굽혀펴기|팔굽혀펴기|팔굽혀|푸시업/g,'푸쉬업'],[/턱걸이/g,'풀업'],[/프런트/g,'프론트'],[/핸드스텐드/g,'핸드스탠드'],[/레그라이즈/g,'레그레이즈'],[/플랭끄/g,'플랭크'],[/스쿠와트|스콰트/g,'스쿼트']];
+// 소문자 + 모든 공백·기호 제거 + 표기 통일
+const nameKey=t=>{let k=String(t).toLowerCase().replace(/[\s·.,\-_~()\[\]\/\\]+/g,'');NAME_SYN.forEach(r=>{k=k.replace(r[0],r[1])});return k};
+// 글자를 정렬한 키: 띄어쓰기와 단어 순서가 달라도 같은 값이 나온다
+const sortKey=t=>nameKey(t).split('').sort().join('');
+function nameSim(a,b){
+  const x=nameKey(a),y=nameKey(b);if(!x||!y)return 0;
+  if(x===y||sortKey(x)===sortKey(y))return 1;
+  if(x.length>=2&&y.length>=2&&(x.includes(y)||y.includes(x)))return .85;
+  const bg=s=>{const m={};for(let i=0;i<s.length-1;i++){const g=s.slice(i,i+2);m[g]=(m[g]||0)+1}return m};
+  const A=bg(x),B=bg(y);let hit=0,na=0,nb=0;
+  for(const g in A){na+=A[g];if(B[g])hit+=Math.min(A[g],B[g])}
+  for(const g in B)nb+=B[g];
+  return na+nb?2*hit/(na+nb):0;
+}
+// 이미 있는 종목인지: same=같은 종목(띄어쓰기·순서·표기만 다름), similar=비슷한 기존 종목
+function matchNames(q){
+  const k=nameKey(q),sk=sortKey(q),sim=[];let same=null;
+  if(!k)return {same:null,similar:[]};
+  for(const t of trackList()){
+    if(nameKey(t.n)===k||sortKey(t.n)===sk){if(!same)same=t;continue}
+    const sc=nameSim(q,t.n);if(sc>=.5)sim.push({t,sc});
+  }
+  sim.sort((a,b)=>b.sc-a.sc);
+  return {same,similar:sim.slice(0,4).map(o=>o.t)};
+}
+// 인터넷(위키백과)에서 입력한 이름과 비슷한 운동 이름 몇 개 가져오기. 인터넷이 안 되면 기본 목록으로 대신한다
+const COMMON_EX=['푸쉬업','와이드 푸쉬업','다이아몬드 푸쉬업','파이크 푸쉬업','클랩 푸쉬업','인클라인 푸쉬업','디클라인 푸쉬업','아처 푸쉬업','스파이더맨 푸쉬업','힌두 푸쉬업','핸드스탠드 푸쉬업','플란체 푸쉬업','풀업','친업','와이드 풀업','스캐풀라 풀업','오스트레일리안 로우','인버티드 로우','벤치 딥스','행잉 레그레이즈','니업','토투바','데드 행','플랭크','사이드 플랭크','마운틴 클라이머','버피','V업','크런치','L싯','드래곤 플래그','백레버','프론트레버','점프 스쿼트','불가리안 스플릿 스쿼트','피스톨 스쿼트','런지','워킹 런지','카프 레이즈','글루트 브릿지','슈퍼맨'];
+const SUG_CACHE={};
+async function netSuggest(q){
+  const key=nameKey(q);if(key.length<2)return [];
+  if(SUG_CACHE[key])return SUG_CACHE[key];
+  const get=async params=>{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),6000);
+    try{const r=await fetch('https://ko.wikipedia.org/w/api.php?format=json&origin=*&'+params,{signal:ctl.signal});return r.ok?await r.json():null}
+    catch(e){return null}finally{clearTimeout(tm)}
+  };
+  const q0=q.trim(),enc=encodeURIComponent;
+  const [a,b,c]=await Promise.all([
+    get('action=opensearch&limit=8&search='+enc(q0)),
+    get('action=query&list=search&srlimit=10&srsearch='+enc(q0+' 운동')),
+    get('action=query&list=search&srlimit=8&srsearch='+enc(q0+' 맨몸운동'))
+  ]);
+  const wiki=[],ex=/운동|업$|풀|푸쉬|푸시|스쿼트|런지|플랭크|레버|딥|크런치|레이즈|스탠드|칼리스테닉|체조|점프|로우|행$/;
+  if(a&&Array.isArray(a[1]))a[1].forEach(t=>wiki.push({t,pre:1}));
+  [b,c].forEach(j=>{if(j&&j.query&&j.query.search)j.query.search.forEach(o=>wiki.push({t:o.title,pre:0}))});
+  const seen=new Set([key]),out=[];
+  const add=(t,sc)=>{
+    if(!t||t.length>20||/[:(]|동음이의|분류|목록/.test(t))return;
+    const k=nameKey(t);if(!k||seen.has(k)||sortKey(t)===sortKey(q0))return;
+    seen.add(k);out.push({n:t,sc});
+  };
+  wiki.forEach(o=>{const sc=nameSim(q0,o.t);if(o.pre||sc>=.3||ex.test(o.t))add(o.t,sc+(o.pre?.2:0))});
+  COMMON_EX.forEach(t=>{const sc=nameSim(q0,t);if(sc>=.35)add(t,sc-.05)});
+  out.sort((x,y)=>y.sc-x.sc);
+  const res=out.slice(0,6).map(o=>o.n);
+  if(res.length)SUG_CACHE[key]=res;
+  return res;
+}
+// ===== 추가 종목 그림 자동 생성: 이름의 단어를 읽어 자세를 고르고, 없으면 비슷한 기존 종목·계열 그림을 쓴다 =====
+const AUTOFIG_RULES=[
+ [/핸드스탠드|물구나무|hspu/,'handstand',n=>/벽/.test(n)?{wall:1}:{}],
+ [/플란체/,'planche'],[/플래그/,'flag'],
+ [/원레그/,'leverone'],[/스트래들/,'leverstr'],[/텍|터크|tuck/,'levertuck'],[/레버/,'lever'],
+ [/머슬업/,'muscleup'],[/로우/,'row'],
+ [/파이크|힌두|v푸쉬/,'pike'],
+ [/푸쉬/,null,n=>/무릎/.test(n)?['kneepush',{}]:/디클라인/.test(n)?['declpush',{}]:/인클라인|벽푸쉬|벤치푸쉬/.test(n)?['incline',{}]:/원암|한팔|아처/.test(n)?['pushup',{one:1}]:['pushup',{}]],
+ [/풀업|친업|턱걸이/,null,n=>/아처|러시안|한팔|원암/.test(n)?['pullup',{one:1}]:['pullup',{}]],
+ [/니업|니레이즈/,'kneeraise'],[/토투|토레이즈/,'toebar'],[/레그레이즈/,'legraise'],
+ [/행잉|데드행|매달/,'hang'],[/l싯|lsit|엘싯/,'lsit'],
+ [/벤치딥|벤치/,'benchdips'],[/l.*딥/,'lsitdips'],[/딥/,'dips'],
+ [/사이드플랭크/,'sideplank'],[/마운틴/,'mtn'],[/플랭크/,'plank'],
+ [/크런치|싯업|윗몸/,'crunch'],[/v업|브이업|잭나이프/,'vup'],[/슈퍼맨|할로우|백익스텐션/,'superman'],
+ [/브릿지|힙쓰러스트|글루트/,'bridge'],[/월싯|벽앉기|wallsit/,'wallsit'],
+ [/피스톨/,'pistol'],[/불가리안|스플릿/,'split'],[/런지/,'lunge'],[/카프|종아리|힐레이즈/,'calf'],
+ [/점프|버피|박스|잭/,'jumpsquat'],[/노르딕|햄스트링/,'nordic'],[/스쿼트|하체|데드리프트|굿모닝/,'squat']
+];
+function autoFig(name,fam){
+  const n=nameKey(name);
+  for(const r of AUTOFIG_RULES){
+    if(!r[0].test(n))continue;
+    if(r[2]){const o=r[2](n);return Array.isArray(o)?{key:o[0],opt:o[1]}:{key:r[1],opt:o}}
+    return {key:r[1],opt:{}};
+  }
+  let best=null,bs=.6;
+  for(const k in EXINFO){const sc=nameSim(name,k);if(sc>=bs){bs=sc;best=k}}
+  if(best)return {key:EXINFO[best][0],opt:EXINFO[best][1]};
+  const famKeys=['pushup','pullup','dips','plank','squat','levertuck'];
+  const fi=Number.isInteger(fam)&&fam>=0&&fam<famKeys.length?fam:famGuessIdx(name);
+  return {key:fi>=0?famKeys[fi]:'generic',opt:{}};
+}
 // 상세 팝업
 async function openExDetail(name){
   const pop=document.getElementById('exdet'),body=document.getElementById('exdbody');
@@ -2282,10 +2393,16 @@ async function openExDetail(name){
   const g=guessFam(name);
   const q=encodeURIComponent(name+' 운동 자세');
   const links=`<div class="exlinks"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">영상 검색</a><a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">이미지 검색</a></div>`;
-  body.innerHTML=`<div class="figbox" id="exdimg">${figSvg(g?g[1]:'generic',{})}</div>${chips}<p class="exdesc" id="exdtxt">${g?esc(g[2]):'직접 추가한 종목이네? 후후, 마음에 들어.'}</p><div id="exdext" class="exext"></div>${links}`;
+  const af=autoFig(name,cu?cu.fam:undefined);
+  body.innerHTML=`<div class="figbox" id="exdimg">${figSvg(af.key,af.opt)}</div>${chips}<p class="exdesc" id="exdtxt">${g?esc(g[2]):'직접 추가한 종목이네? 후후, 마음에 들어.'}</p><div id="exdext" class="exext"></div>${links}`;
   pop.classList.add('show');
   const box=document.getElementById('exdext');
-  if(box)box.textContent='직접 추가한 종목이야. 정확한 자세는 아래 검색으로 확인해 봐~';
+  if(box)box.textContent='이름을 보고 자동으로 그린 자세야. 정확한 자세는 아래 검색으로 확인해 봐~';
+  fetchExt(name).then(r=>{
+    const b2=document.getElementById('exdext');
+    if(!r||!b2||document.getElementById('exdtitle').textContent!==name)return;
+    b2.innerHTML=(r.img?`<div class="figbox" style="margin:8px 0"><img src="${esc(r.img)}" alt="${esc(r.title)}" loading="lazy"></div>`:'')+`<p style="margin:6px 0">${esc(r.text)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener">위키백과 · ${esc(r.title)}</a>`;
+  }).catch(()=>{});
   if(!g)document.getElementById('exdtxt').textContent='직접 추가한 종목이네? 후후, 마음에 들어.';
 }
 
@@ -2510,9 +2627,11 @@ function buildImport(rows){
     if(!m)return err('단계 번호를 읽을 수 없어요');
     let a=+m[1],b=m[2]?+m[2]:a;if(a>b)[a,b]=[b,a];
     if(a<1||b>total)return err(`단계는 1~${total} 사이여야 해요`);
-    const name=g('name').slice(0,20);if(!name)return err('종목이 비었어요');
+    let name=g('name').slice(0,20);if(!name)return err('종목이 비었어요');
     const v=Math.round(Number(g('count')));if(!(v>=1&&v<=9999))return err('개수는 1~9999 사이여야 해요');
-    const kt=known.get(name),ut=g('unit');
+    let kt=known.get(name);
+    if(!kt){const mm=matchNames(name).same;if(mm){kt=mm;name=mm.n}else{const dp=Object.keys(out.newEx).find(k=>sortKey(k)===sortKey(name));if(dp)name=dp}}
+    const ut=g('unit');
     let u;
     if(ut==='')u=kt?kt.u:'회';else if(/^(초|sec|s)$/i.test(ut))u='초';else if(/^(회|rep|reps|r)$/i.test(ut))u='회';else return err('단위는 회 또는 초');
     const et=g('each');let each;
@@ -2582,32 +2701,73 @@ function downloadTemplate(){
   // 종목 검색: 결과를 누르면 바로 선택
   const srch=admEl('admsearch'),res=admEl('admres');
   const norm=t=>String(t).toLowerCase().replace(/\s+/g,'');
+  let resSeq=0,resTm=0;
   const showRes=()=>{
-    const q=norm(srch.value);
+    const raw=srch.value.trim(),q=nameKey(raw);
+    clearTimeout(resTm);const my=++resSeq;
     if(!q){res.style.display='none';res.innerHTML='';return}
-    const hits=trackList().map((t,i)=>({t,i})).filter(o=>norm(o.t.n).includes(q)).slice(0,30);
+    const toks=raw.toLowerCase().split(/\s+/).filter(Boolean).map(nameKey);
+    const all=trackList().map((t,i)=>({t,i}));
+    // 띄어쓰기·단어 순서가 달라도 찾고, 비슷한 이름도 함께 보여준다
+    const hits=all.filter(o=>{const k=nameKey(o.t.n);return k.includes(q)||toks.every(x=>k.includes(x))||sortKey(o.t.n)===sortKey(raw)});
+    all.filter(o=>!hits.includes(o)).map(o=>({o,sc:nameSim(raw,o.t.n)})).filter(x=>x.sc>=.5).sort((a,b)=>b.sc-a.sc).forEach(x=>hits.push(x.o));
     res.style.display='block';
-    res.innerHTML=hits.length?hits.map(o=>`<button type="button" data-i="${o.i}">${o.t.custom?'★ ':''}${esc(o.t.n)} · ${o.t.u}</button>`).join(''):'<div class="none">검색 결과가 없어요</div>';
+    res.innerHTML=(hits.length?hits.slice(0,30).map(o=>`<button type="button" data-i="${o.i}">${o.t.custom?'★ ':''}${esc(o.t.n)} · ${o.t.u}</button>`).join(''):'<div class="none">서고에 비슷한 종목이 없어요</div>')+(q.length>=2?'<div class="nethd" id="resnet">인터넷에서 비슷한 종목 찾는 중…</div>':'');
+    if(q.length<2)return;
+    resTm=setTimeout(async()=>{
+      const r=(await netSuggest(raw)).filter(n=>!matchNames(n).same).slice(0,5);
+      if(my!==resSeq)return;
+      const box=document.getElementById('resnet');if(!box)return;
+      box.outerHTML=r.length?'<div class="nethd">인터넷에서 찾은 비슷한 종목 (누르면 추가 화면으로)</div>'+r.map(n=>`<button type="button" data-add="${esc(n)}">＋ ${esc(n)}</button>`).join(''):'<div class="nethd">인터넷에서 더 찾은 종목은 없어요</div>';
+    },450);
   };
   srch.oninput=showRes;
   res.onclick=e=>{
+    const ad=e.target.closest('button[data-add]');
+    if(ad){openAdd(ad.dataset.add);return}
     const b=e.target.closest('button[data-i]');if(!b)return;
     const sel=admEl('admn');sel.value=b.dataset.i;
     fillCounts(parseInt(admEl('admv').value,10));updDel();
     srch.value='';res.style.display='none';res.innerHTML='';
     admMsg('');
   };
-  admEl('exadd').onclick=()=>{
+  // 추가 창: 이름을 칠 때마다 이미 있는 종목인지 확인하고, 인터넷에서 비슷한 종목을 보여준다
+  const addInp=admEl('admaddn'),hintBox=admEl('addhint');
+  let hintSeq=0,hintTm=0;
+  function addHint(){
+    const n=addInp.value.trim();
+    clearTimeout(hintTm);const my=++hintSeq;
+    if(!n){hintBox.innerHTML='';return}
+    const m=matchNames(n),af=autoFig(n,parseInt(admEl('admaddfam').value,10));
+    let h=`<div class="figbox" style="max-width:230px;margin:0 auto 4px;padding:4px">${figSvg(af.key,af.opt)}</div><div class="hinttx" style="text-align:center">이름을 보고 자동으로 그린 자세 그림이에요</div>`;
+    if(m.same)h+=`<div class="hintbad">이미 있는 종목이에요 · ${m.same.custom?'★ ':''}${esc(m.same.n)}${m.same.n===n?'':'<br><small>띄어쓰기·단어 순서·표기만 다른 같은 종목으로 인식했어요</small>'}</div>`;
+    if(m.similar.length)h+=`<div class="hinttx">서고에 있는 비슷한 종목: ${m.similar.map(t=>esc(t.n)).join(' · ')}</div>`;
+    const need=nameKey(n).length>=2;
+    if(need)h+='<div class="hinttx" id="addnet">인터넷에서 비슷한 종목 찾는 중…</div>';
+    hintBox.innerHTML=h;
+    if(!need)return;
+    hintTm=setTimeout(async()=>{
+      const r=await netSuggest(n);
+      if(my!==hintSeq)return;
+      const box=document.getElementById('addnet');if(!box)return;
+      box.innerHTML=r.length?'인터넷에서 찾은 비슷한 종목 (누르면 이름이 입력돼요)<div class="sugs">'+r.map(x=>{const have=matchNames(x).same;return have?`<span class="sugchip have">${esc(x)} · 이미 있음</span>`:`<button type="button" class="sugchip" data-sug="${esc(x)}">${esc(x)}</button>`}).join('')+'</div>':'인터넷에서 비슷한 종목을 찾지 못했어요';
+    },450);
+  }
+  addInp.oninput=addHint;admEl('admaddfam').onchange=addHint;
+  hintBox.onclick=e=>{const b=e.target.closest('button[data-sug]');if(!b)return;addInp.value=b.dataset.sug;addHint();addInp.focus()};
+  const openAdd=name=>{
     if(!ADMIN)return;
-    admEl('admaddn').value='';admEl('admaddd').value='';
-    admEl('addpop').classList.add('show');admEl('admaddn').focus();
+    addInp.value=name||'';admEl('admaddd').value='';
+    admEl('addpop').classList.add('show');addHint();addInp.focus();
   };
+  admEl('exadd').onclick=()=>openAdd('');
   admEl('admaddcancel').onclick=()=>{admEl('addpop').classList.remove('show')};
   admEl('addpop').onclick=e=>{if(e.target===admEl('addpop'))admEl('addpop').classList.remove('show')};
   admEl('admaddok').onclick=async()=>{
     const n=admEl('admaddn').value.trim().slice(0,20),mx=999;
     if(!n){admMsg('종목 이름을 입력하세요.',1);return}
-    if(trackList().some(t=>t.n===n)){admMsg('이미 있는 종목입니다.',1);return}
+    const dup=matchNames(n).same;
+    if(dup){admMsg(dup.n===n?'이미 있는 종목입니다.':`이미 있는 종목이에요: '${dup.n}' (띄어쓰기·순서만 다름)`,1);addHint();return}
     if(CFG.custom.length>=50){admMsg('추가 종목은 최대 50개입니다.',1);return}
     CFG.custom.push({n,u:admEl('admaddu').value==='초'?'초':'회',each:false,max:mx,fam:parseInt(admEl('admaddfam').value,10),d:admEl('admaddd').value.trim().slice(0,60)});
     const r=await saveCfg();
