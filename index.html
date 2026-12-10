@@ -3181,11 +3181,44 @@ document.addEventListener('dragstart',function(e){e.preventDefault()});
     document.body.appendChild(root);
     setTimeout(function(){root.remove()},900);
   }
+  // 상남자 모드: 금속을 강하게 친 듯한 절제된 타격 스파크 (가산 혼합으로 빛처럼)
+  function manBurst(x,y){
+    var root=document.createElement('div');root.className='dburst';
+    root.style.transform='translate('+x+'px,'+y+'px)';
+    var add='mix-blend-mode:screen;';
+    // 1) 하얗게 달아오른 코어 (작고 부드럽게 번쩍)
+    el(root,add+'width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,235,1) 0,rgba(255,200,130,.85) 22%,rgba(255,110,30,.35) 45%,rgba(255,90,20,0) 70%)')
+      .animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1,offset:.12},{transform:'scale(1.15)',opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});
+    // 2) 렌즈 플레어 (가로로 길고 얇은 빛줄기 + 짧은 세로줄)
+    el(root,add+'width:110px;height:2px;margin:-1px 0 0 -55px;border-radius:2px;background:linear-gradient(90deg,rgba(255,150,60,0),rgba(255,236,210,.95) 50%,rgba(255,150,60,0))')
+      .animate([{transform:'scaleX(.1)',opacity:0},{transform:'scaleX(1)',opacity:1,offset:.18},{transform:'scaleX(1.25)',opacity:0}],{duration:300,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+    el(root,add+'width:2px;height:46px;margin:-23px 0 0 -1px;border-radius:2px;background:linear-gradient(rgba(255,150,60,0),rgba(255,236,210,.8) 50%,rgba(255,150,60,0))')
+      .animate([{transform:'scaleY(.1)',opacity:0},{transform:'scaleY(1)',opacity:.9,offset:.18},{transform:'scaleY(1.1)',opacity:0}],{duration:240,easing:'ease-out',fill:'forwards'});
+    // 3) 가는 충격파 링 하나
+    el(root,add+'width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid rgba(255,190,120,.9);box-shadow:0 0 10px rgba(255,110,30,.55)')
+      .animate([{transform:'scale(.25)',opacity:.95},{transform:'scale(1.9)',opacity:0}],{duration:360,easing:'cubic-bezier(.15,.8,.25,1)',fill:'forwards'});
+    // 4) 용접 불티 (얇고 빠르게 뻗어 나가다 중력으로 살짝 휘며 꺼짐)
+    var n=9,base=rnd(0,Math.PI*2);
+    for(var k=0;k<n;k++){
+      var a=base+Math.PI*2*k/n+rnd(-.3,.3),d=rnd(38,72),len=rnd(10,18),deg=a*180/Math.PI+90;
+      var dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+      el(root,add+'width:1.5px;height:'+len+'px;margin:'+(-len/2)+'px 0 0 -.75px;border-radius:1px;background:linear-gradient(rgba(255,250,240,1),rgba(255,140,40,.9) 60%,rgba(255,90,20,0));box-shadow:0 0 4px rgba(255,140,50,.8)')
+        .animate([{transform:'translate(0,0) rotate('+deg+'deg) scaleY(.2)',opacity:1},{transform:'translate('+dx*.75+'px,'+dy*.75+'px) rotate('+deg+'deg) scaleY(1)',opacity:1,offset:.45},{transform:'translate('+dx+'px,'+(dy+12)+'px) rotate('+(deg+8)+'deg) scaleY(.3)',opacity:0}],{duration:rnd(360,520),easing:'cubic-bezier(.1,.75,.35,1)',fill:'forwards'});
+    }
+    // 5) 남는 잔불 두세 점 (천천히 식으며 떨어짐)
+    for(var m=0;m<3;m++){
+      var b=rnd(0,Math.PI*2),dd=rnd(14,30),px=Math.cos(b)*dd,py=Math.sin(b)*dd;
+      el(root,add+'width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#ffd9a8;box-shadow:0 0 6px #ff7a2a')
+        .animate([{transform:'translate(0,0)',opacity:0},{transform:'translate('+px+'px,'+py+'px)',opacity:1,offset:.25},{transform:'translate('+px*1.1+'px,'+(py+18)+'px)',opacity:0}],{duration:rnd(600,800),easing:'ease-out',fill:'forwards'});
+    }
+    document.body.appendChild(root);
+    setTimeout(function(){root.remove()},900);
+  }
   document.addEventListener('pointerdown',function(e){
     if(e.pointerType==='mouse'&&e.button!==0)return;
     var x=e.clientX,y=e.clientY;
     if(document.documentElement.classList.contains('forced-rot')){x=e.clientY;y=window.innerWidth-e.clientX}
-    burst(x,y);
+    if(document.documentElement.classList.contains('man'))manBurst(x,y);else burst(x,y);
   },{passive:true});
 })();
 </script>
