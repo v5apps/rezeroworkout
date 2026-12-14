@@ -1736,13 +1736,17 @@ html.vx-ruler #vxr1,html.vx-ruler #vxr2{display:block}
 #vxlab .vxb{display:flex;gap:6px;margin-top:8px}
 #vxlab .vxb button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:transparent;color:inherit;font:inherit;font-weight:700}
 #vxread{margin-top:8px;font:10.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:var(--mut);word-break:break-all}
+@media (orientation:portrait){
+  html.salvh:not(.vx-h-svh):not(.vx-h-pct),html.salvh:not(.vx-h-svh):not(.vx-h-pct) body{height:100vh!important;height:100lvh!important;min-height:0!important}
+  html.salvh #tierpop{bottom:calc(-1 * var(--vfix,0px))!important;padding-bottom:calc(12px + var(--vfix,0px) + env(safe-area-inset-bottom,0px))!important}
+}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,svg{-webkit-user-drag:none}
 </style>
-<script id="vxboot">(function(){try{var v=JSON.parse(localStorage.getItem('cqVX')||'{}'),r=document.documentElement;Object.keys(v).forEach(function(k){if(v[k])r.classList.add('vx-'+k)})}catch(e){}})();</script>
+<script id="vxboot">(function(){try{var n=navigator;if((n.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))&&/iPhone|iPad|iPod/.test(n.userAgent||''))document.documentElement.classList.add('salvh')}catch(e){}try{var v=JSON.parse(localStorage.getItem('cqVX')||'{}'),r=document.documentElement;Object.keys(v).forEach(function(k){if(v[k])r.classList.add('vx-'+k)})}catch(e){}})();</script>
 <script id="devdet">
 (function(){var ua=navigator.userAgent||'',pl=navigator.platform||'',tp=navigator.maxTouchPoints||0,c='dev-other',m=(location.search.match(/[?&]dev=([a-z]+)/)||[])[1];
 if(m){c='dev-'+m}else if(/iPhone|iPod/.test(ua))c='dev-iphone';
@@ -6239,7 +6243,7 @@ var maxH=innerHeight,tries=0,busy=false,tm=0;
 function sa(){try{return !!(navigator.standalone||matchMedia('(display-mode:standalone)').matches)}catch(e){return false}}
 function port(){return matchMedia('(orientation:portrait)').matches}
 function typing(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)}
-function target(){var t=maxH;if(sa()&&/iPhone|iPad/.test(navigator.userAgent)){var sh=port()?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);t=Math.max(t,sh)}return t}
+function target(){return maxH}
 function short(){return innerHeight<target()-4}
 function flip(){
   if(document.documentElement.classList.contains('vx-novheal'))return;
@@ -6267,7 +6271,7 @@ var EX=[
  ['magenta','① 띠 색 테스트 (가장 먼저)','배경을 분홍색으로 칠함. 띠도 분홍이 되면 앱 안쪽 문제(코드로 해결 가능), 그대로면 iOS가 앱 바깥에 그리는 영역'],
  ['ruler','② 화면 끝 표시선','빨간 선 = 앱 화면 맨 아래, 파란 선 = 홈 바 안전영역 위'],
  ['nofixed','③ 세로 화면 html 고정(position:fixed) 끄기','iOS 26에서 화면 크기 고정 요소가 하단 틈을 만드는 버그와 관련'],
- ['h-lvh','④-a 높이 100lvh 사용',''],['h-svh','④-b 높이 100svh 사용',''],['h-vh','④-c 높이 100vh 사용',''],['h-pct','④-d 높이 100% 사용','④는 하나씩만 켜세요'],
+ ['h-lvh','④-a 높이 100lvh 사용','홈 화면 앱에는 이제 기본 적용됨'],['h-svh','④-b 높이 100svh 사용',''],['h-vh','④-c 높이 100vh 사용',''],['h-pct','④-d 높이 100% 사용','④는 하나씩만 켜세요'],
  ['noovf','⑤ overflow:hidden 끄기','화면이 조금 스크롤될 수 있음'],
  ['novheal','⑥ 키보드 후 높이 복구(vheal) 끄기',''],
  ['novfix','⑦ 아래쪽 연장 보정(vfix) 끄기',''],
