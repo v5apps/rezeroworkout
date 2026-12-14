@@ -1663,7 +1663,7 @@ html.dim-pop{background-color:color-mix(in srgb,var(--bg) 16%,#05030a)!important
 @media (orientation:portrait) and (max-width:700px){
   html #chatpop .lst{max-height:calc(var(--ih,100dvh) - max(14px,var(--safe-t)) - max(14px,var(--safe-b)))!important}
 }
-#vdiag{margin:10px 2px 2px;font-size:10px;line-height:1.5;color:var(--mut);opacity:.75;text-align:center;word-break:keep-all}
+#vdiag{display:none!important;margin:10px 2px 2px;font-size:10px;line-height:1.5;color:var(--mut);opacity:.75;text-align:center;word-break:keep-all}
 #tierbtn .arw{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.25,1)}
 #tierbtn.open .arw{transform:rotate(180deg)}
 #tierpop.noanim .ti,#tierpop.noanim.show{animation:none!important}
@@ -1715,12 +1715,34 @@ html.dev-iphone body::before,html.dev-ipad body::before,html.dev-galaxy body::be
   #tierpop.show.closing .ti{animation:none!important}
   @keyframes tierSheetOut{from{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5),0 -10px 36px rgba(0,0,0,.6)}to{transform:translateY(100%);box-shadow:0 0 0 100vmax rgba(0,0,0,0),0 -10px 36px rgba(0,0,0,0)}}
 }
+html .grid,html .layout-shell .col-secondary .grid{scrollbar-width:none!important;-ms-overflow-style:none}
+html .grid::-webkit-scrollbar,html .layout-shell .col-secondary .grid::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+@media (orientation:portrait){html.vx-nofixed{position:static!important;inset:auto!important}}
+html.vx-h-lvh,html.vx-h-lvh body{height:100lvh!important;min-height:0!important}
+html.vx-h-svh,html.vx-h-svh body{height:100svh!important;min-height:0!important}
+html.vx-h-vh,html.vx-h-vh body{height:100vh!important;min-height:0!important}
+html.vx-h-pct,html.vx-h-pct body{height:100%!important;min-height:0!important}
+html.vx-noovf,html.vx-noovf body{overflow:visible!important}
+html.vx-novfix{--vfix:0px!important}
+html.vx-magenta,html.vx-magenta body{background:#ff00c8!important;background-color:#ff00c8!important}
+#vxr1,#vxr2{position:fixed;left:0;right:0;height:3px;z-index:2147483646;pointer-events:none;display:none}
+#vxr1{bottom:0;background:#ff1a1a}#vxr2{bottom:env(safe-area-inset-bottom,0px);background:#1a6bff}
+html.vx-ruler #vxr1,html.vx-ruler #vxr2{display:block}
+#vxlab{margin:12px 0 2px;border:1px dashed var(--border);border-radius:12px;padding:8px 10px;font-size:12px}
+#vxlab summary{font-weight:800;cursor:pointer;color:var(--ice)}
+#vxlab label{display:flex;align-items:flex-start;gap:8px;margin:7px 0;line-height:1.35}
+#vxlab label input{margin-top:2px;flex:0 0 auto}
+#vxlab label small{display:block;color:var(--mut);font-size:10.5px}
+#vxlab .vxb{display:flex;gap:6px;margin-top:8px}
+#vxlab .vxb button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:transparent;color:inherit;font:inherit;font-weight:700}
+#vxread{margin-top:8px;font:10.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:var(--mut);word-break:break-all}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,svg{-webkit-user-drag:none}
 </style>
+<script id="vxboot">(function(){try{var v=JSON.parse(localStorage.getItem('cqVX')||'{}'),r=document.documentElement;Object.keys(v).forEach(function(k){if(v[k])r.classList.add('vx-'+k)})}catch(e){}})();</script>
 <script id="devdet">
 (function(){var ua=navigator.userAgent||'',pl=navigator.platform||'',tp=navigator.maxTouchPoints||0,c='dev-other',m=(location.search.match(/[?&]dev=([a-z]+)/)||[])[1];
 if(m){c='dev-'+m}else if(/iPhone|iPod/.test(ua))c='dev-iphone';
@@ -6040,7 +6062,7 @@ function px(c){var m=String(c).match(/[\d.]+/g)||[];return {r:+m[0]||0,g:+m[1]||
 function base(){if(!pr){pr=document.createElement('i');pr.style.cssText='position:fixed;left:-9px;top:-9px;width:1px;height:1px;background:var(--bg);pointer-events:none';document.body.appendChild(pr)}return px(getComputedStyle(pr).backgroundColor)}
 function mix(el){var c=px(getComputedStyle(el).backgroundColor),b=base(),a=c.a;
 return 'rgb('+Math.round(c.r*a+b.r*(1-a))+','+Math.round(c.g*a+b.g*(1-a))+','+Math.round(c.b*a+b.b*(1-a))+')'}
-function chk(){q=0;var pop=document.querySelector('.pop.show'),sh=document.querySelector('#msback.on');
+function chk(){q=0;if(r.classList.contains('vx-nodim')){r.classList.remove('dim-pop','dim-sheet');r.style.removeProperty('background-color');return}var pop=document.querySelector('.pop.show'),sh=document.querySelector('#msback.on');
 r.classList.toggle('dim-pop',!!pop);r.classList.toggle('dim-sheet',!pop&&!!sh);
 try{if(pop)r.style.setProperty('background-color',mix(pop),'important');
 else if(sh)r.style.setProperty('background-color',mix(sh),'important');
@@ -6220,6 +6242,7 @@ function typing(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a
 function target(){var t=maxH;if(sa()&&/iPhone|iPad/.test(navigator.userAgent)){var sh=port()?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);t=Math.max(t,sh)}return t}
 function short(){return innerHeight<target()-4}
 function flip(){
+  if(document.documentElement.classList.contains('vx-novheal'))return;
   if(busy||typing()||!short())return;busy=true;
   var sc=[].slice.call(document.querySelectorAll('.grid,#chlist,.lst,#rklist,.panel')).map(function(e){return [e,e.scrollTop]});
   var b=document.body,d=b.style.display;
@@ -6235,6 +6258,38 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){tri
 addEventListener('orientationchange',function(){maxH=0;setTimeout(function(){maxH=innerHeight;tries=0;later(200)},500)});
 if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(!typing())later(250)});
 addEventListener('load',function(){later(600)});later(1200);
+})();
+</script>
+<script id="vxlabjs">
+(function(){
+var R=document.documentElement;
+var EX=[
+ ['magenta','① 띠 색 테스트 (가장 먼저)','배경을 분홍색으로 칠함. 띠도 분홍이 되면 앱 안쪽 문제(코드로 해결 가능), 그대로면 iOS가 앱 바깥에 그리는 영역'],
+ ['ruler','② 화면 끝 표시선','빨간 선 = 앱 화면 맨 아래, 파란 선 = 홈 바 안전영역 위'],
+ ['nofixed','③ 세로 화면 html 고정(position:fixed) 끄기','iOS 26에서 화면 크기 고정 요소가 하단 틈을 만드는 버그와 관련'],
+ ['h-lvh','④-a 높이 100lvh 사용',''],['h-svh','④-b 높이 100svh 사용',''],['h-vh','④-c 높이 100vh 사용',''],['h-pct','④-d 높이 100% 사용','④는 하나씩만 켜세요'],
+ ['noovf','⑤ overflow:hidden 끄기','화면이 조금 스크롤될 수 있음'],
+ ['novheal','⑥ 키보드 후 높이 복구(vheal) 끄기',''],
+ ['novfix','⑦ 아래쪽 연장 보정(vfix) 끄기',''],
+ ['nodim','⑧ 팝업 시 바깥 배경색 맞춤(dimbg) 끄기','']
+];
+function get(){try{return JSON.parse(localStorage.getItem('cqVX')||'{}')}catch(e){return {}}}
+function set(v){try{localStorage.setItem('cqVX',JSON.stringify(v))}catch(e){}Object.keys(v).forEach(function(k){R.classList.toggle('vx-'+k,!!v[k])})}
+function ruler(){if(!document.getElementById('vxr1')){var a=document.createElement('i');a.id='vxr1';var b=document.createElement('i');b.id='vxr2';document.body.appendChild(a);document.body.appendChild(b)}}
+function meas(u){var t=document.createElement('i');t.style.cssText='position:fixed;left:0;top:0;width:0;pointer-events:none;height:'+u;document.body.appendChild(t);var h=t.offsetHeight;t.remove();return h}
+function read(){var o=document.getElementById('vxread');if(!o)return;var cs=getComputedStyle(R),vv=window.visualViewport,br=document.body.getBoundingClientRect(),hr=R.getBoundingClientRect(),sh=document.querySelector('.layout-shell'),sr=sh?sh.getBoundingClientRect():null;
+var st=false;try{st=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches)}catch(e){}
+var ios=(navigator.userAgent.match(/OS (\d+)_(\d+)/)||[]).slice(1).join('.');
+o.textContent='iOS '+(ios||'-')+' · 홈화면앱 '+(st?'예':'아니오')+'\nscreen '+screen.width+'×'+screen.height+' · inner '+innerWidth+'×'+innerHeight+' · outerH '+outerHeight+'\nvv '+(vv?Math.round(vv.width)+'×'+Math.round(vv.height)+' top '+Math.round(vv.offsetTop):'-')+' · docClientH '+R.clientHeight+'\nvh '+meas('100vh')+' · dvh '+meas('100dvh')+' · lvh '+meas('100lvh')+' · svh '+meas('100svh')+'\nsafe 위 '+cs.getPropertyValue('--safe-t').trim()+' 아래 '+cs.getPropertyValue('--safe-b').trim()+' · env아래 '+meas('env(safe-area-inset-bottom,0px)')+'\nhtml '+Math.round(hr.top)+'~'+Math.round(hr.bottom)+' · body '+Math.round(br.top)+'~'+Math.round(br.bottom)+(sr?' · shell '+Math.round(sr.top)+'~'+Math.round(sr.bottom):'')+'\n화면 높이 차이 '+(Math.max(screen.width,screen.height)-innerHeight)+' · 켠 실험 '+(Object.keys(get()).filter(function(k){return get()[k]}).join(',')||'없음')}
+function build(){var l=document.querySelector('#mepop .lst');if(!l)return;var d=document.getElementById('vxlab');if(d){if(d.parentNode!==l||d.nextSibling)l.appendChild(d);return}
+d=document.createElement('details');d.id='vxlab';var v=get();
+d.innerHTML='<summary>하단 영역 실험</summary><div id="vxlist"></div><div class="vxb"><button type="button" id="vxoff">모두 원래대로</button><button type="button" id="vxre">새로고침</button></div><div id="vxread"></div>';
+var L=d.querySelector('#vxlist');EX.forEach(function(e){var lb=document.createElement('label');lb.innerHTML='<input type="checkbox"><span>'+e[1]+(e[2]?'<small>'+e[2]+'</small>':'')+'</span>';var c=lb.querySelector('input');c.checked=!!v[e[0]];c.onchange=function(){var w=get();if(/^h-/.test(e[0])&&c.checked){EX.forEach(function(x){if(/^h-/.test(x[0])&&x[0]!==e[0])w[x[0]]=0});[].forEach.call(L.querySelectorAll('input'),function(i,ix){if(/^h-/.test(EX[ix][0])&&EX[ix][0]!==e[0])i.checked=false})}w[e[0]]=c.checked?1:0;set(w);ruler();setTimeout(read,60)};L.appendChild(lb)});
+d.querySelector('#vxoff').onclick=function(){var w={};EX.forEach(function(x){w[x[0]]=0});set(w);[].forEach.call(L.querySelectorAll('input'),function(i){i.checked=false});setTimeout(read,60)};
+d.querySelector('#vxre').onclick=function(){location.reload()};
+d.addEventListener('toggle',read);l.appendChild(d);read()}
+ruler();
+setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.contains('show')){build();read()}},700);
 })();
 </script>
 </body>
