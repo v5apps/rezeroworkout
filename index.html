@@ -1886,6 +1886,13 @@ html.plain .each-tg.on b{color:#8fb5ff}
 html.plain .each-chip,html.plain .node .each-mk{background:#5b6cff}
 html.plain .pf-cam{background:var(--gold);color:#fff}
 html.plain .qrow,html.plain .totc,html.plain .aadm-item{background:var(--panel2);border-color:var(--border)}
+
+/* ===== 이름 · 배지 · 방패 간격 좁게 ===== */
+.rk-row .nm .rkb{margin-left:0;margin-right:-4px}
+.rk-row .nm .rk-adm{margin-left:0}
+.pf-nm{gap:2px}
+.pf-nm .pfb{margin-left:-2px;margin-right:-5px}
+.pf-nm .rk-adm{margin-left:0!important}
 </style>
 <script>
 // ===== 커스텀 벡터 SVG 아이콘 라이브러리 =====
@@ -3484,7 +3491,10 @@ function badgeSvg(i,px,cls){
   if(i===6)back+=`<path d="M17 23C11 18 6 15 1 14C3 18 5 21 8 23C5 23.5 3 25 2 27C6 28 9 28.5 12 28.5C10 30.5 9 32.5 9 35C12.5 34 15.5 32.5 18 31Z" fill="url(#bdgR6)"/><path d="M47 23C53 18 58 15 63 14C61 18 59 21 56 23C59 23.5 61 25 62 27C58 28 55 28.5 52 28.5C54 30.5 55 32.5 55 35C51.5 34 48.5 32.5 46 31Z" fill="url(#bdgR6)"/>`;
   if(i===7)back+=`<polygon points="${bdgStar(16,29,20.5)}" fill="url(#bdgR7)" opacity=".95"/><path d="M21 12L24 3L28.5 8.5L32 1L35.5 8.5L40 3L43 12Z" fill="url(#bdgR7)" stroke="#8a560a" stroke-width=".8" stroke-linejoin="round"/><circle cx="32" cy="7.2" r="1.5" fill="#ff5d8f"/>`;
   const ico=(SVG.tiers[i]||'').replace('<svg ','<svg x="19" y="17" width="26" height="26" color="#fff" ');
-  return `<svg class="bdg ${cls||''} bdg${i}" viewBox="0 -1 64 65" width="${px}" height="${px}" aria-hidden="true">${back}<g fill="url(#bdgR${i})">${shp}</g><g fill="url(#bdgF${i})" ${sc(.84)}>${shp}</g><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" ${sc(.74)}>${shp}</g>${ico}<ellipse cx="25" cy="19" rx="8" ry="4" fill="#fff" opacity=".22" transform="rotate(-25 25 19)"/></svg>`;
+  // 작은 표시(랭킹·프로필)는 배지마다 실제 그림 폭에 맞춰 여백을 2px로 통일
+  const PADX=[13,13.8,13,12.6,9,11,1,3],tight=/rkb|pfb/.test(cls||'');
+  const mg=tight?(2-PADX[i]*px/64).toFixed(1):0,st=tight?` style="margin-left:${mg}px;margin-right:${mg}px"`:'';
+  return `<svg class="bdg ${cls||''} bdg${i}"${st} viewBox="0 -1 64 65" width="${px}" height="${px}" aria-hidden="true">${back}<g fill="url(#bdgR${i})">${shp}</g><g fill="url(#bdgF${i})" ${sc(.84)}>${shp}</g><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" ${sc(.74)}>${shp}</g>${ico}<ellipse cx="25" cy="19" rx="8" ry="4" fill="#fff" opacity=".22" transform="rotate(-25 25 19)"/></svg>`;
 }
 function tierBadges(fl,st,per,tot){
   fl=fl||flat;st=st||S;per=per||PER_TIER;tot=tot||total;
@@ -3531,7 +3541,7 @@ async function openProfile(x,idx,adm){
       const chips=RAR_NAME.map((n,i)=>i&&r[i]?`<span class="rt${i}">${n} <small>${r[i]}개</small></span>`:'').join('');
       h+=`<h4>누적 기록</h4><div class="totgrid">${card('푸쉬업 계열',(+stats.push||0).toLocaleString()+'<small>회</small>',1)}${card('풀업 계열',(+stats.pull||0).toLocaleString()+'<small>회</small>',1)}${card('버티기',fmtSec(+stats.hold||0))}</div>
         <div class="totsum">딥스 <b>${(+stats.dip||0).toLocaleString()}</b>회 · 하체 <b>${(+stats.leg||0).toLocaleString()}</b>회 · 코어 <b>${(+stats.core||0).toLocaleString()}</b>회<br>첫 돌파 종목 <b>${(+stats.firsts||0).toLocaleString()}</b>개 · 다시 깨기 <b>${(+stats.rp||0).toLocaleString()}</b>번</div>
-        <h4>배지 <small style="color:var(--mut);font-weight:700">${owned.length}/8${mine&&owned.length>1?' · 눌러서 대표 배지 바꾸기':''}</small></h4><div class="bdg-row">${BDG_COL.map((c,i)=>`<button type="button" class="bdg-slot${owned.includes(i)?' own':''}${i===pb?' rep':''}" data-b="${i}" ${mine&&owned.includes(i)?'':'disabled'} title="${esc(TIERS[i]?TIERS[i].name:'')}">${badgeSvg(i,40)}</button>`).join('')}</div>
+        ${owned.length?`<h4>배지 <small style="color:var(--mut);font-weight:700">${owned.length}/8${mine&&owned.length>1?' · 눌러서 대표 배지 바꾸기':''}</small></h4><div class="bdg-row">${owned.map(i=>`<button type="button" class="bdg-slot own${i===pb?' rep':''}" data-b="${i}" ${mine?'':'disabled'} title="${esc(TIERS[i]?TIERS[i].name:'')}">${badgeSvg(i,40)}</button>`).join('')}</div>`:(mine?'<h4>배지</h4><div class="totsum" style="margin:2px 0 4px">한 구간의 단계를 모두 깨면 배지를 받아요</div>':'')}
         <h4>완료 등급</h4><div class="rarleg">${chips||'<span style="border:0;color:var(--mut);font-weight:700">아직 다시 깬 시련이 없어요</span>'}</div>`;
     }else if(!loading)h+=`<div class="totsum" style="margin-top:8px">자세한 누적 기록은 이 사람이 새 버전에서 시련을 한 번 깨면 보여요</div>`;
     if(ADMIN&&sb&&user)h+=`<h4>관리자 · MANA 지급</h4><div class="pf-grant"><div class="pg-quick">${[1000,10000,100000].map(a=>`<button type="button" class="btn ghost sm" data-a="${a}">+${a.toLocaleString()}</button>`).join('')}</div><div class="merow"><input class="inp" id="pgamt" type="number" inputmode="numeric" placeholder="직접 입력 (빼려면 -)"><button class="btn" id="pgok">지급</button></div><div class="pf-msg" id="pgmsg"></div></div>`;
