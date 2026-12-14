@@ -1412,7 +1412,7 @@ html.plain #authpop .lst,html.plain #authpop.admview .lst{box-shadow:0 2px 10px 
   #tierpop.closing{animation:tierSheetDown .2s ease-in both;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
   #tierpop.show .ti{animation:tierItemUp .34s cubic-bezier(.2,.8,.25,1) both}
   #tierpop .ti{padding:13px 14px;font-size:14px;border-radius:14px;gap:8px}
-  #tierpop .ti small{font-size:11.5px}
+  #tierpop .ti small{font-size:.82em}
 }
 @keyframes tierSheetUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
 @keyframes tierSheetDown{from{opacity:1;transform:none}to{opacity:0;transform:translateY(100%)}}
@@ -1519,7 +1519,7 @@ html:not(.man).dev-win .lst{border-radius:14px!important}
 @media (orientation:portrait) and (max-width:700px){html:not(.man).dev-win #panel{border-radius:14px 14px 0 0!important}}
 @media (orientation:portrait){#tierpop{padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))!important}}
 /* 아이폰 홈화면 앱: 전체 화면 + 하단 알약 */
-html.dev-iphone body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(var(--safe-t) + 6px);background:linear-gradient(180deg,rgba(8,10,24,.8),rgba(8,10,24,0));pointer-events:none;z-index:70}
+html.dev-iphone body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t);background:var(--bg);pointer-events:none;z-index:70}
 @media all{
   html.pillv{--pm:clamp(12px,calc(var(--scr-r,47px) - 29px),34px)}
   html.pillv body{padding-bottom:var(--pm)!important}
@@ -1581,6 +1581,47 @@ html:not(.man).dev-iphone .node,html:not(.man).dev-iphone .tab,html:not(.man).de
 html:not(.man).dev-iphone #tierpop .ti{border-radius:20px!important}
 html:not(.man).dev-iphone .inp{border-radius:18px!important}
 html:not(.man).dev-iphone #tiersel,html:not(.man).dev-iphone #tierbtn,html:not(.man).dev-iphone #setbtn{border-radius:999px!important;corner-shape:round!important}
+html body,html.pillv body{padding-top:calc(var(--safe-t) + var(--sp))!important;padding-bottom:calc(var(--safe-b) + var(--sp))!important}
+@media (orientation:landscape) and (max-height:520px){html body,html.pillv body{padding-top:12px!important;padding-bottom:12px!important}}
+html.pillv #pillhl.drag{transition:width .2s,opacity .16s!important}
+html.pillv .layout-shell .bottom-actions .btn:active,html.pillv .layout-shell .bottom-actions .btn:focus,html.pillv .layout-shell .bottom-actions .btn:hover{background:transparent!important}
+html.pillv .layout-shell .bottom-actions .btn{outline:none!important;-webkit-tap-highlight-color:transparent;box-shadow:none!important;border:0!important}
+html.pillv #pillhl,html.man.pillv #pillhl{border:0!important}
+.chm .cavw{position:relative;grid-row:1 / span 3;grid-column:1;width:32px;height:32px;margin-top:2px}
+.chm .cavw .cav{width:100%;height:100%;margin:0}
+.chm .cavw .pdot{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--bubbg,#fff);background:#9aa3b2;transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.3,1.4,.4,1),opacity .35s,background-color .5s ease}
+.chm .cavw .pdot.show{transform:scale(1);opacity:1}
+.chm .cavw .pdot.show.on{background:#2fd17a}
+.chm .cavw .pdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid transparent;opacity:0;animation:pdPulse 1.8s ease-out infinite;transition:border-color .6s}
+.chm .cavw .pdot.show.on::after{border-color:#2fd17a}
+.chm-new{animation:chNew .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes chNew{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pdPulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+#chatpop .lst{--bubbg:var(--panel2,#fff)}
+.chm:not(.me){display:grid;grid-template-columns:32px minmax(0,auto);column-gap:8px;align-items:start;justify-content:start}
+.chm .cav{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(0,0,0,.5)),var(--c,#7a8aa8);box-shadow:0 0 0 1.5px var(--c,#7a8aa8);margin-top:2px}
+.chm .cav img{width:100%;height:100%;object-fit:cover;display:block}
+.chm:not(.me)>.cn,.chm:not(.me)>.cb,.chm:not(.me)>.ct{grid-column:2}
+html.man .chm .cav{border-radius:4px}
+.chty{height:0;overflow:hidden;opacity:0;font-size:11.5px;font-weight:700;color:var(--mut);padding:0 6px;display:flex;align-items:center;gap:6px;transition:height .25s ease,opacity .25s ease,margin .25s ease}
+.chty.show{height:18px;opacity:1;margin-top:6px}
+.chty .td{display:inline-flex;gap:3px;align-items:center}
+.chty .td u{width:5px;height:5px;border-radius:50%;background:currentColor;text-decoration:none;animation:tyDot 1.1s ease-in-out infinite}
+.chty .td u:nth-child(2){animation-delay:.15s}.chty .td u:nth-child(3){animation-delay:.3s}
+@keyframes tyDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-3px);opacity:1}}
+.chm .cavw .pdot.show.on{background:#2fd17a}
+#tierpop .ti{min-width:0;overflow:hidden}
+#tierpop .ti>span:not(.trg){flex:0 0 auto;max-width:100%}
+#tierpop .ti.nr>span:not(.trg){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (orientation:portrait){#tierpop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@media (orientation:portrait){
+#tierpop .ti{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:1px;align-items:center;white-space:nowrap}
+#tierpop .ti>svg,#tierpop .ti>.ico{grid-column:1;grid-row:1 / span 2}
+#tierpop .ti>span{grid-column:2;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+#tierpop .ti>small{grid-column:2;grid-row:2;display:block!important;font-size:.82em;opacity:.7;line-height:1.2}
+#tierpop .ti>.tabb,#tierpop .ti>svg.tabb{grid-column:3;grid-row:1 / span 2}
+#tierpop .ti>span,#tierpop .ti>small{text-align:center}
+}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -2885,13 +2926,17 @@ addEventListener('resize',()=>fitTier());addEventListener('orientationchange',()
   const btns=()=>[...bar.querySelectorAll('.btn')].filter(b=>b.offsetWidth>0);
   let down=false,sx=0,moved=false,cur=null,suppress=false,prog=false;
   const pick=x=>{const bs=btns();if(!bs.length)return null;const r=bar.getBoundingClientRect();let best=bs[0],bd=1e9;bs.forEach(b=>{const q=b.getBoundingClientRect(),d=Math.abs(x-(q.left+q.width/2));if(d<bd){bd=d;best=b}});return best};
-  const show=b=>{if(!b)return;cur=b;hl.style.width=b.offsetWidth+'px';hl.style.transform='translateX('+b.offsetLeft+'px) scale(1.04)';hl.classList.add('on')};
-  bar.addEventListener('pointerdown',e=>{if(!active())return;down=true;moved=false;sx=e.clientX;show(pick(e.clientX))});
-  bar.addEventListener('pointermove',e=>{if(!down||!active())return;if(Math.abs(e.clientX-sx)>6)moved=true;if(moved){const b=pick(e.clientX);if(b!==cur)show(b)}});
-  const end=e=>{if(!down)return;down=false;hl.classList.remove('on');hl.style.transform=hl.style.transform.replace('scale(1.04)','scale(.9)');
-    if(moved&&cur){suppress=true;setTimeout(()=>{suppress=false},350);const b=cur;setTimeout(()=>{prog=true;b.click();prog=false},0)}
+  const snap=b=>{if(!b)return;cur=b;hl.style.width=b.offsetWidth+'px';hl.style.transform='translateX('+b.offsetLeft+'px) scale(1.04)';hl.classList.add('on')};
+  const follow=x=>{const bs=btns();if(!bs.length)return;const f=bs[0],l=bs[bs.length-1],w=f.offsetWidth,r=bar.getBoundingClientRect();
+    const left=Math.max(f.offsetLeft,Math.min(l.offsetLeft+l.offsetWidth-w,x-r.left-w/2));
+    hl.style.width=w+'px';hl.style.transform='translateX('+left+'px) scale(1.04)';hl.classList.add('on');cur=pick(x)};
+  bar.addEventListener('pointerdown',e=>{if(!active())return;down=true;moved=false;sx=e.clientX;hl.classList.remove('drag');snap(pick(e.clientX))});
+  bar.addEventListener('pointermove',e=>{if(!down||!active())return;if(!moved&&Math.abs(e.clientX-sx)>6){moved=true;hl.classList.add('drag')}if(moved)follow(e.clientX)});
+  const end=e=>{if(!down)return;down=false;const b=cur,was=moved;hl.classList.remove('drag');
+    if(was&&b){snap(b);suppress=true;setTimeout(()=>{suppress=false},500);setTimeout(()=>{prog=true;b.click();prog=false},140);setTimeout(()=>hl.classList.remove('on'),260)}
+    else hl.classList.remove('on');
     cur=null;moved=false};
-  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',e=>{down=false;moved=false;cur=null;hl.classList.remove('on')});
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',e=>{down=false;moved=false;cur=null;hl.classList.remove('drag','on')});
   bar.addEventListener('click',e=>{if(suppress&&!prog){e.stopPropagation();e.preventDefault()}},true);
 })();
 function isPhoneP(){return matchMedia('(orientation:portrait) and (max-width:700px)').matches}
@@ -2934,6 +2979,12 @@ function drawTierSel(){
     });
   }catch(e){}
 }
+function tierRangeFit(){
+  const pop=document.getElementById('tierpop');if(!pop)return;
+  pop.querySelectorAll('.ti').forEach(t=>{t.style.fontSize='';t.style.gap='';t.style.paddingLeft=t.style.paddingRight='';const ic=t.querySelector('svg,.ico');if(ic){ic.style.width='';ic.style.height=''}t.classList.remove('nr');
+    const nm=t.querySelector('span');if(nm){nm.style.fontSize='';const base=parseFloat(getComputedStyle(nm).fontSize)||14;let f=base;while(nm.scrollWidth>nm.clientWidth+1&&f>base*0.6){f-=0.5;nm.style.fontSize=f+'px'}}});
+}
+addEventListener('resize',()=>setTimeout(tierRangeFit,60));
 (function(){
   const pop=document.createElement('div');pop.id='tierpop';document.body.appendChild(pop);
   const btn=document.getElementById('tierbtn');
@@ -2944,6 +2995,7 @@ function drawTierSel(){
     const r=btn.parentElement.getBoundingClientRect();
     pop.style.top=(r.bottom+4)+'px';pop.style.right=Math.max(6,innerWidth-r.right)+'px';pop.style.left='auto';
     clearTimeout(tierCloseTm);pop.classList.remove('closing');pop.classList.add('show');
+    tierRangeFit();requestAnimationFrame(tierRangeFit);setTimeout(tierRangeFit,380);
   };
   document.addEventListener('click',e=>{if(!pop.contains(e.target))tierClose()});
   document.getElementById('setbtn1').onclick=()=>{
@@ -3542,15 +3594,72 @@ function chBadge(){const b=document.getElementById('chbadge');if(!b)return;b.hid
 const CH_MODE={rz:'리제로',plain:'일반',man:'사이버펑크'};
 const chMode=()=>isMan()?'man':isPlain()?'plain':'rz';
 const chTime=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})};
+const PR={ch:null,on:new Set(),sy:false,ty:{},typing:false,tyTm:0,tyHide:0};
+function prWant(d){return PR.sy&&PR.on.has(d.dataset.uid)}
+function prDot(d){
+  const want=prWant(d),has=d.classList.contains('show');
+  clearTimeout(d._t1);clearTimeout(d._t2);
+  if(want){
+    if(!has){d.classList.add('show');d._t1=setTimeout(()=>{if(prWant(d))d.classList.add('on')},180)}
+    else d.classList.add('on');
+  }else if(has){
+    d.classList.remove('on');d._t2=setTimeout(()=>{if(!prWant(d))d.classList.remove('show')},420);
+  }
+}
+function prTy(){
+  const el=document.getElementById('chty');if(!el)return;
+  const ns=Object.keys(PR.ty).filter(u=>!user||u!==user.id).map(u=>PR.ty[u]).filter(Boolean);
+  if(ns.length){
+    el.querySelector('.tt').textContent=(ns.length>2?ns.slice(0,2).join(', ')+' 외 '+(ns.length-2)+'명':ns.join(', '))+'님이 입력 중';
+    el.classList.add('show');
+  }else el.classList.remove('show');
+}
+function prPaint(){document.querySelectorAll('.pdot[data-uid]').forEach(prDot);prTy()}
+function prSend(){if(!PR.ch||!PR.sub)return;try{if(document.hidden)PR.ch.untrack();else PR.ch.track({t:Date.now(),ty:PR.typing,nk:nick||''})}catch(e){}}
+function prTrack(){prSend()}
+function prTyping(on){
+  clearTimeout(PR.tyTm);
+  if(on)PR.tyTm=setTimeout(()=>prTyping(false),2800);
+  if(PR.typing===on)return;PR.typing=on;prSend();
+}
+function prStart(){
+  if(!sb||!user||PR.ch)return;
+  try{
+    PR.ch=sb.channel('cq-presence',{config:{presence:{key:user.id}}});
+    PR.ch.on('presence',{event:'sync'},()=>{try{
+      const st=PR.ch.presenceState();PR.on=new Set(Object.keys(st));
+      const ty={};Object.keys(st).forEach(u=>{const m=(st[u]||[]).find(x=>x&&x.ty);if(m)ty[u]=m.nk||'누군가'});PR.ty=ty;
+      PR.sy=true;prPaint()}catch(e){}})
+      .subscribe(st=>{if(st==='SUBSCRIBED'){PR.sub=true;prTrack()}});
+  }catch(e){PR.ch=null}
+}
+document.addEventListener('visibilitychange',prTrack);
+setInterval(()=>{
+  if(user&&!PR.ch)prStart();
+  else if(!user&&PR.ch){try{sb.removeChannel(PR.ch)}catch(e){}PR.ch=null;PR.sub=false;PR.on=new Set();PR.ty={};PR.sy=false;prPaint()}
+},3000);
 const CH_BAD=['시발','씨발','씨팔','시팔','씨빨','씨벌','ㅅㅂ','ㅆㅂ','ㅅㅍ','병신','븅신','ㅂㅅ','ㅄ','개새끼','개색','개세끼','새끼야','좆','존나','존니','ㅈㄴ','지랄','ㅈㄹ','미친놈','미친년','미친새','엿먹','씹새','씹창','씹년','씹할','씹빨','썅','느금','니미','니애미','네애미','애미','앰창','엠창','창녀','걸레년','섹스','한남충','김치녀','된장녀','틀딱','맘충','fuck','shit','bitch','asshole','cunt','nigger','nigga','whore','slut','bastard'];
 const chNorm=t=>String(t||'').toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g,'');
 const chBad=t=>{const n=chNorm(t);return CH_BAD.some(w=>n.includes(w))};
+const CHAV={tried:new Set(),busy:false};
+async function chAv(){
+  if(!sb||CHAV.busy)return;
+  const need=[...new Set(CH.msgs.map(m=>m.user_id).filter(u=>u&&(!user||u!==user.id)&&!AVATARS[u]&&!CHAV.tried.has(u)))].slice(0,40);
+  if(!need.length)return;CHAV.busy=true;need.forEach(u=>CHAV.tried.add(u));
+  try{const r=await withTO(sb.from('cq_profiles').select('user_id,avatar').in('user_id',need),6000);
+    if(r&&!r.error){(r.data||[]).forEach(p=>{if(avOk(p.avatar))AVATARS[p.user_id]=p.avatar});
+      document.querySelectorAll('#chlist .chm .cn[data-uid]').forEach(n=>{const u=n.dataset.uid,w=n.parentElement.querySelector('.cav');if(w&&AVATARS[u]&&!w.querySelector('img'))w.innerHTML='<img src="'+AVATARS[u]+'" alt="">'})}
+  }catch(e){}
+  CHAV.busy=false}
 function chPaint(stick){
   const l=document.getElementById('chlist');if(!l)return;
   const atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<60;
   if(!CH.msgs.length){l.innerHTML='<div class="chempty">아직 대화가 없어요.<br>첫 메시지를 보내 보세요!</div>';return}
-  l.innerHTML=CH.msgs.map(m=>`<div class="chm${user&&m.user_id===user.id?' me':''}${CH_MODE[m.mode]?' m-'+m.mode:''}"><span class="cn" data-uid="${esc(m.user_id||'')}">${esc(m.nickname||'?')}${CH_MODE[m.mode]?`<i class="${m.mode}">${CH_MODE[m.mode]}</i>`:''}</span><div class="cb${chBad(m.body)?' cens':''}">${chBad(m.body)?'자동 검열':esc(m.body)}</div><span class="ct">${chTime(m.created_at)}</span></div>`).join('');
+  const _seen=CH._seen||(CH._seen=new Set()),_first=_seen.size===0;
+  l.innerHTML=CH.msgs.map(m=>`<div class="chm${!_first&&!_seen.has(m.id)?' chm-new':''}${user&&m.user_id===user.id?' me':''}${CH_MODE[m.mode]?' m-'+m.mode:''}">${user&&m.user_id===user.id?'':'<span class="cavw">'+avHtml(m.user_id,m.nickname,0,'cav')+'<b class="pdot'+(PR.sy&&PR.on.has(m.user_id)?' show on':'')+'" data-uid="'+esc(m.user_id||'')+'"></b></span>'}<span class="cn" data-uid="${esc(m.user_id||'')}">${esc(m.nickname||'?')}${CH_MODE[m.mode]?`<i class="${m.mode}">${CH_MODE[m.mode]}</i>`:''}</span><div class="cb${chBad(m.body)?' cens':''}">${chBad(m.body)?'자동 검열':esc(m.body)}</div><span class="ct">${chTime(m.created_at)}</span></div>`).join('');
   if(stick||atEnd)l.scrollTop=l.scrollHeight;
+  CH.msgs.forEach(m=>_seen.add(m.id));
+  chAv();
   l.onclick=async e=>{const n=e.target.closest('.cn[data-uid]');if(!n||!n.dataset.uid)return;const uid=n.dataset.uid;
     try{let d=await rkFetch();const i=d.findIndex(x=>x.user_id===uid);
       if(i<0){qToast('프로필을 찾을 수 없어요');return}
@@ -3579,12 +3688,12 @@ async function chOpen(){
   let pop=document.getElementById('chatpop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='chatpop';
-    pop.innerHTML='<div class="lst"><h3>실시간 채팅</h3><div class="chlist" id="chlist"></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn" id="chgo">전송</button></div></div>';
+    pop.innerHTML='<div class="lst"><h3>실시간 채팅</h3><div class="chlist" id="chlist"></div><div class="chty" id="chty"><span class="tt"></span><i class="td"><u></u><u></u><u></u></i></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn" id="chgo">전송</button></div></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop){pop.classList.remove('show');CH.open=false}};
     const send=async()=>{
       const inp=document.getElementById('chin'),t=inp.value.trim().slice(0,200);
-      if(!t||Date.now()-CH.lastSend<800)return;CH.lastSend=Date.now();inp.value='';
+      if(!t||Date.now()-CH.lastSend<800)return;CH.lastSend=Date.now();inp.value='';prTyping(false);
       try{
         let r=await sb.from('cq_chat').insert({user_id:user.id,nickname:nick,body:t,mode:chMode()}).select('*').maybeSingle();
         if(r&&r.error)r=await sb.from('cq_chat').insert({user_id:user.id,nickname:nick,body:t}).select('*').maybeSingle();
@@ -3592,6 +3701,7 @@ async function chOpen(){
         if(r&&r.data){if(!r.data.mode)r.data.mode=chMode();chIn(r.data)}
       }catch(e){inp.value=t;const why=e&&(e.message||e.code||e.details)?String(e.message||e.code||e.details).slice(0,70):'';console.warn('chat send',e);qToast('전송하지 못했어요'+(why?' — '+why:'. 채팅 서버(cq_chat)를 확인해 주세요'))}
     };
+    document.getElementById('chin').addEventListener('input',e=>prTyping(!!e.target.value.trim()));
     document.getElementById('chgo').onclick=send;
     document.getElementById('chin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}};
   }
