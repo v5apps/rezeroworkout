@@ -1677,6 +1677,23 @@ html.dim-pop{background-color:color-mix(in srgb,var(--bg) 16%,#05030a)!important
 #nchex{font-size:11.5px;color:var(--mut)}
 .ncside .btn{padding:8px 10px;font-size:12.5px}
 html.dev-iphone body::before,html.dev-ipad body::before,html.dev-galaxy body::before,html.dev-galaxytab body::before{display:none!important;content:none!important}
+.chtyb{transform-origin:0 100%;overflow:hidden;animation:tyIn .42s cubic-bezier(.2,.9,.3,1) both}
+.chtyb.noanim{animation:none}
+.chtyb.out{animation:tyOut .26s cubic-bezier(.5,0,.75,.4) both;pointer-events:none}
+.chtyb .cb{display:inline-flex;align-items:center;padding:12px 14px;white-space:nowrap}
+.chtyb .td{display:inline-flex;gap:4px;align-items:center}
+.chtyb .td u{width:6px;height:6px;border-radius:50%;background:var(--mut);text-decoration:none;animation:tyDot 1.1s ease-in-out infinite}
+.chtyb .td u:nth-child(2){animation-delay:.15s}.chtyb .td u:nth-child(3){animation-delay:.3s}
+@keyframes tyIn{0%{max-height:0;margin-top:-7px;opacity:0;transform:translateY(10px) scale(.6)}100%{max-height:90px;margin-top:0;opacity:1;transform:none}}
+@keyframes tyOut{0%{max-height:90px;margin-top:0;opacity:1;transform:none}100%{max-height:0;margin-top:-7px;opacity:0;transform:translateY(6px) scale(.6)}}
+@media (orientation:portrait){html.fh,html.fh body{height:var(--fh)!important}}
+#chatpop h3{position:relative}
+.chcnt{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--mut);padding:4px 10px 4px 8px;border-radius:999px;background:rgba(120,130,160,.16);border:1px solid var(--border);line-height:1.2}
+.chcnt.on{background:rgba(47,209,122,.14);border-color:rgba(47,209,122,.45)}
+.chcnt i{font-style:normal}
+.chcnt b{width:7px;height:7px;border-radius:50%;background:#aab0bd}
+.chcnt.on b{background:#2fd17a;box-shadow:0 0 0 3px rgba(47,209,122,.2)}
+.chcnt.on{color:var(--tx)}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -1698,7 +1715,7 @@ document.documentElement.style.setProperty('--scr-r',r+'px')}
 if(c==='dev-iphone'||c==='dev-galaxy'||c==='dev-galaxytab'){document.documentElement.classList.add('pillv');if(c!=='dev-iphone')document.documentElement.style.setProperty('--scr-r',(c==='dev-galaxy'?'42px':'26px'))}})();
 </script>
 <script id="vfix">
-(function(){var r=document.documentElement;function f(){var d=0;try{var st=navigator.standalone||matchMedia('(display-mode:standalone)').matches;var p=matchMedia('(orientation:portrait)').matches;if(st&&p&&/iPhone|iPad/.test(navigator.userAgent)){var sh=Math.max(screen.width,screen.height),g=sh-innerHeight;if(g>12&&g<140)d=g}}catch(e){}r.style.setProperty('--vfix',d+'px');r.style.setProperty('--ih',innerHeight+'px')}
+(function(){var r=document.documentElement;function f(){var d=0,fh=0;try{var st=navigator.standalone||matchMedia('(display-mode:standalone)').matches;var p=matchMedia('(orientation:portrait)').matches;if(st&&p&&/iPhone|iPad/.test(navigator.userAgent)){var sh=Math.max(screen.width,screen.height),g=sh-innerHeight;if(g>=0&&g<140){fh=sh;if(g>12)d=g}}}catch(e){}r.style.setProperty('--vfix',d+'px');r.style.setProperty('--fh',fh+'px');r.classList.toggle('fh',!!fh);r.style.setProperty('--ih',innerHeight+'px')}
 f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)});setTimeout(f,300);setTimeout(f,1200)})();
 </script>
 <script id="forcerot">
@@ -3675,18 +3692,29 @@ function prDot(d){
     d.classList.remove('on');d._t2=setTimeout(()=>{if(!prWant(d))d.classList.remove('show')},420);
   }
 }
-function prTy(){
-  const el=document.getElementById('chty');if(!el)return;
-  const ns=Object.keys(PR.ty).filter(u=>!user||u!==user.id).map(u=>PR.ty[u]).filter(Boolean);
-  const l=document.getElementById('chlist'),was=el.classList.contains('show');
-  const atEnd=l&&l.scrollHeight-l.scrollTop-l.clientHeight<60;
-  if(ns.length){
-    el.querySelector('.tt').textContent=(ns.length>2?ns.slice(0,2).join(', ')+' 외 '+(ns.length-2)+'명':ns.join(', '))+'님이 입력 중';
-    el.classList.add('show');
-  }else el.classList.remove('show');
-  if(l&&atEnd&&was!==el.classList.contains('show')){const t0=performance.now();(function f(){l.scrollTop=l.scrollHeight;if(performance.now()-t0<360)requestAnimationFrame(f)})()}
+function prTyBuild(uid,nm){
+  const d=document.createElement('div');d.className='chm chtyb';d.dataset.uid=uid;try{const md=chMode();if(CH_MODE[md])d.classList.add('m-'+md)}catch(e){}
+  d.innerHTML='<span class="cavw" data-uid="'+esc(uid)+'">'+avHtml(uid,nm,0,'cav')+'</span><span class="cn" data-uid="'+esc(uid)+'"></span><div class="cb"><i class="td"><u></u><u></u><u></u></i></div>';
+  d.querySelector('.cn').textContent=nm;return d}
+function prTy(fresh){
+  const l=document.getElementById('chlist');if(!l)return;
+  const ids=Object.keys(PR.ty).filter(u=>(!user||u!==user.id)&&PR.ty[u]);
+  let el=l.querySelector('.chtyb');
+  const atEnd=fresh||l.scrollHeight-l.scrollTop-l.clientHeight<60;
+  let ch=false;
+  if(ids.length){
+    const u=ids[0],nm=PR.ty[u]+(ids.length>1?' 외 '+(ids.length-1)+'명':'');
+    if(el&&el.classList.contains('out')){el.remove();el=null}
+    if(el&&el.dataset.uid!==u){const n=prTyBuild(u,nm);n.classList.add('noanim');el.replaceWith(n);el=n}
+    if(!el){el=prTyBuild(u,nm);if(fresh)el.classList.add('noanim');l.appendChild(el);ch=!fresh}
+    else{const c=el.querySelector('.cn');if(c&&c.textContent!==nm)c.textContent=nm}
+  }else if(el&&!el.classList.contains('out')){
+    el.classList.add('out');ch=true;setTimeout(()=>{if(el.classList.contains('out'))el.remove()},300);
+  }
+  if(ch&&atEnd){const t0=performance.now();(function f(){l.scrollTop=l.scrollHeight;if(performance.now()-t0<460)requestAnimationFrame(f)})()}
 }
-function prPaint(){document.querySelectorAll('.pdot[data-uid]').forEach(prDot);prTy()}
+function prCnt(){const c=document.getElementById('chcnt');if(!c)return;const n=PR.sy&&PR.on?PR.on.size:0;c.querySelector('i').textContent=n+'명';c.classList.toggle('on',n>0)}
+function prPaint(){document.querySelectorAll('.pdot[data-uid]').forEach(prDot);prTy();prCnt()}
 function prSend(){if(!PR.ch||!PR.sub)return;try{const r=document.hidden?PR.ch.untrack():PR.ch.track({t:Date.now(),nk:nick||''});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function prBc(on){if(!PR.ch||!PR.sub||!user)return;try{const r=PR.ch.send({type:'broadcast',event:'ty',payload:{u:user.id,nk:nick||'',on:!!on}});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function prTrack(){prSend()}
@@ -3734,9 +3762,10 @@ async function chAv(){
 function chPaint(stick){
   const l=document.getElementById('chlist');if(!l)return;
   const atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<60;
-  if(!CH.msgs.length){l.innerHTML='<div class="chempty">아직 대화가 없어요.<br>첫 메시지를 보내 보세요!</div>';return}
+  if(!CH.msgs.length){l.innerHTML='<div class="chempty">아직 대화가 없어요.<br>첫 메시지를 보내 보세요!</div>';prTy(true);return}
   const _seen=CH._seen||(CH._seen=new Set()),_first=_seen.size===0;
   l.innerHTML=CH.msgs.map(m=>`<div class="chm${!_first&&!_seen.has(m.id)?' chm-new':''}${user&&m.user_id===user.id?' me':''}${CH_MODE[m.mode]?' m-'+m.mode:''}">${user&&m.user_id===user.id?'':'<span class="cavw" data-uid="'+esc(m.user_id||'')+'">'+avHtml(m.user_id,m.nickname,0,'cav')+'<b class="pdot'+(PR.sy&&PR.on.has(m.user_id)?' show on':'')+'" data-uid="'+esc(m.user_id||'')+'"></b></span>'}<span class="cn" data-uid="${esc(m.user_id||'')}">${esc(m.nickname||'?')}${CH_MODE[m.mode]?`<i class="${m.mode}">${CH_MODE[m.mode]}</i>`:''}</span><div class="cb${chBad(m.body)?' cens':''}">${chBad(m.body)?'자동 검열':esc(m.body)}</div><span class="ct">${chTime(m.created_at)}</span></div>`).join('');
+  prTy(true);
   if(stick||atEnd)l.scrollTop=l.scrollHeight;
   CH.msgs.forEach(m=>_seen.add(m.id));
   chAv();
@@ -3768,8 +3797,8 @@ async function chOpen(){
   let pop=document.getElementById('chatpop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='chatpop';
-    pop.innerHTML='<div class="lst"><h3>실시간 채팅</h3><div class="chlist" id="chlist"></div><div class="chty" id="chty"><span class="tt"></span><i class="td"><u></u><u></u><u></u></i></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn" id="chgo">전송</button></div></div>';
-    document.body.appendChild(pop);
+    pop.innerHTML='<div class="lst"><h3>실시간 채팅<span class="chcnt" id="chcnt"><b></b><i>0명</i></span></h3><div class="chlist" id="chlist"></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn" id="chgo">전송</button></div></div>';
+    document.body.appendChild(pop);prCnt();
     pop.onclick=e=>{if(e.target===pop){pop.classList.remove('show');CH.open=false}};
     const send=async()=>{
       const inp=document.getElementById('chin'),t=inp.value.trim().slice(0,200);
