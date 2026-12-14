@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="RE : Workout">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Re:제로 맨몸수련</title>
+<title>Re:제로부터 시작하는 이세계 맨몸수련</title>
 <script>try{var _t=localStorage.getItem("cqTheme");if(_t==="man")document.documentElement.classList.add("man");else if(_t==="plain")document.documentElement.classList.add("plain")}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1156,7 +1156,7 @@ html.man #bootload .bl-t{font-style:italic;text-shadow:2px 0 #ff2a6d,-2px 0 #00f
 #bootload .bl-s{font-size:12.5px;color:rgba(255,255,255,.65);min-height:17px}
 </style>
 <style id="layA">
-/* A안 (가로 화면): 위에 얇은 상단바 한 줄 + 아래는 좌 미션 / 우 격자 */
+/* A안 (모바일 가로 화면 전용; 패드·PC는 기존 배치): 위에 얇은 상단바 한 줄 + 아래는 좌 미션 / 우 격자 */
 .topbar{display:contents}
 .bs{display:none}
 /* 창 닫기는 바깥(배경) 눌러서만 */
@@ -1171,22 +1171,89 @@ html.man .panel::after{display:none!important}
 html.man .stg-tier,html.man .stg-parts{display:none}
 .stg-tot{font-style:inherit}
 .tabs{position:relative}
-@media (orientation: landscape) and (min-width: 640px){
+.t-s{display:none}
+#authpop .lst,html.man #authpop .lst,html.plain #authpop .lst{box-shadow:0 4px 14px rgba(0,0,0,.28)!important;filter:none!important}
+#authpop.pop,#authpop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.plain #authpop,html.plain #authpop.must{background:transparent!important}
+html.plain #authpop .lst,html.plain #authpop.admview .lst{box-shadow:0 2px 10px rgba(30,50,90,.12)!important}
+#tierbtn.notrg .trg{display:none}
+#chbtn{position:relative;flex:0 0 auto;width:auto;padding-left:16px;padding-right:16px}
+.chbadge{position:absolute;top:-6px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ff3b6b;color:#fff;font-size:10px;font-weight:900;line-height:17px;text-align:center;box-shadow:0 0 0 2px rgba(10,8,22,.9),0 0 10px rgba(255,59,107,.7);pointer-events:none}
+.chbadge[hidden]{display:none}
+#chatpop .lst{width:min(520px,94vw);max-height:min(640px,92dvh);display:flex;flex-direction:column;padding:12px 14px}
+#chatpop h3{margin:0 0 8px;text-align:center}
+.chlist{flex:1 1 auto;min-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:4px 2px;scrollbar-width:thin}
+.chempty{margin:auto;color:var(--mut);font-size:13px;text-align:center;line-height:1.5}
+.chm{max-width:82%;display:flex;flex-direction:column;gap:2px;align-self:flex-start}
+.chm .cn{font-size:11px;font-weight:800;color:var(--ice);padding-left:4px}
+.chm .cn i{font-style:normal;font-size:9.5px;font-weight:800;margin-left:5px;padding:1px 6px;border-radius:99px;border:1px solid currentColor;vertical-align:1px}
+.chm .cn i.rz{color:#c9b6ff}.chm .cn i.plain{color:#9fd0ff}.chm .cn i.man{color:#ff7ad9}
+.chm.m-rz .cn{color:#e8c670}
+.chm.m-rz .cb,.chm.me.m-rz .cb{background:linear-gradient(135deg,rgba(232,198,112,.20),rgba(120,70,190,.32));border-color:rgba(232,198,112,.6)}
+.chm.m-plain .cn{color:#8fb4ff}
+.chm.m-plain .cb,.chm.me.m-plain .cb{background:rgba(120,160,255,.22);border-color:rgba(143,180,255,.6)}
+.chm.m-man .cn{color:#ff4fd8}
+.chm.m-man .cb,.chm.me.m-man .cb{background:linear-gradient(135deg,rgba(255,43,214,.28),rgba(0,240,255,.16));border-color:rgba(255,79,216,.75)}
+.chm .cb{padding:7px 11px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--silver,#e8ecf5);font-size:13.5px;line-height:1.4;word-break:break-word;white-space:pre-wrap}
+.chm .ct{font-size:9.5px;color:var(--mut);padding:0 4px}
+.chm.me{align-self:flex-end;align-items:flex-end}
+.chm.me .cn{display:none}
+.chm.me .cb{border-radius:14px 14px 4px 14px;background:linear-gradient(135deg,rgba(124,224,255,.28),rgba(138,28,104,.35));border-color:rgba(124,224,255,.45)}
+.chsend{display:flex;gap:8px;margin-top:8px}
+.chsend .inp{flex:1 1 0;width:auto;min-width:0;margin:0}
+.chsend .btn{margin:0;flex:0 0 auto;width:auto;min-width:64px;padding:8px 14px}
+#tiersel,#setbtn{display:none}
+#tierpop{position:fixed;z-index:60;display:none;grid-template-columns:1fr 1fr;gap:5px;padding:7px;border-radius:12px;background:var(--panel);border:1px solid var(--border);box-shadow:0 14px 36px rgba(0,0,0,.65);backdrop-filter:blur(6px)}
+#tierpop.show{display:grid;transform-origin:top right;animation:tierDrop .26s cubic-bezier(.2,.8,.25,1) both}
+#tierpop.show .ti{animation:tierItem .3s cubic-bezier(.2,.8,.25,1) both}
+#tierpop.show .ti:nth-child(2n){animation-delay:.03s}
+#tierpop.show .ti:nth-child(3),#tierpop.show .ti:nth-child(4){animation-delay:.05s}
+#tierpop.show .ti:nth-child(n+5){animation-delay:.08s}
+#tierpop.show .ti:nth-child(n+7){animation-delay:.11s}
+@keyframes tierDrop{from{opacity:0;clip-path:inset(0 0 100% 0 round 12px);transform:translateY(-8px) scaleY(.92)}to{opacity:1;clip-path:inset(0 0 0 0 round 12px);transform:none}}
+@keyframes tierItem{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#tierpop .ti{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--mut);font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+#tierpop .ti small{opacity:.8;font-size:10px;font-weight:600}
+#tierpop .ti.on{color:#07090f}
+#tierpop .ti.lock{opacity:.55}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px){
+  html .layout-shell .topbar .hero .hero-txt{display:none}
+  html .layout-shell .topbar .hero,html .layout-shell .topbar .hero *,html .layout-shell .topbar .hero::before,html .layout-shell .topbar .hero::after{animation:none!important}
+  html .layout-shell .topbar #acct{display:none!important}
+  html .layout-shell .topbar #tiersel{display:flex;order:2;flex:0 0 auto;margin:0;padding:3px 6px;align-items:center;border-radius:12px}
+  html .layout-shell .topbar #setbtn{display:flex;order:3;flex:0 0 46px;width:46px;height:46px;align-self:flex-start;min-width:0;margin:0;padding:0;align-items:center;justify-content:center;border-radius:12px}
+  html .layout-shell .topbar .tbx button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;padding:3px 6px;border:0;background:transparent;color:var(--ice);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+  html .layout-shell .topbar #tierbtn{min-width:190px}
+  html .layout-shell .col-secondary .tabs{display:none!important}
+  html .layout-shell .bottom-actions #chbtn{flex:0 0 52px;width:52px;padding:8px 0;justify-content:center}
+  html .layout-shell .bottom-actions #chbtn .bl{display:none}
+  html #chatpop .lst{max-height:96dvh;padding:8px 12px}
+  html #chatpop h3{margin:0 0 4px;font-size:14px}
+  html #chatpop .chlist{min-height:0}
+  html .layout-shell .topbar #tierbtn{font-size:clamp(12px,3.9vh,17px);gap:clamp(5px,1.5vh,8px);justify-content:space-between;padding:2px clamp(6px,1.8vh,10px)}
+  html .layout-shell .topbar #tierbtn svg{width:clamp(16px,5vh,22px);height:clamp(16px,5vh,22px);flex:0 0 auto}
+  html .layout-shell .topbar #tierbtn>span:nth-of-type(1){flex:1 1 auto;text-align:left}
+  html .layout-shell .topbar #tierbtn .trg{font-size:clamp(10px,3vh,13px)!important}
+  html .layout-shell .topbar #setbtn1 svg{width:clamp(22px,7vh,30px);height:clamp(22px,7vh,30px)}
+  html #mepop .lst{max-height:94dvh;overflow-y:auto}
+  html .layout-shell .topbar .hero{order:0}
+  html .layout-shell .topbar .hud{order:1}
+  html .layout-shell .topbar .acct{order:2}
   html .layout-shell{display:grid;grid-template-columns:clamp(250px,28vw,400px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px clamp(8px,1.4vw,16px);align-items:stretch}
   html .layout-shell .col-primary{display:contents}
   html .layout-shell .topbar{grid-column:1/-1;grid-row:1;display:flex;align-items:stretch;gap:6px;min-width:0}
   html .layout-shell .col-primary .panel{grid-column:1;grid-row:2;min-height:0;margin:0;overflow:auto}
   html .layout-shell .col-secondary{grid-column:2;grid-row:2;min-height:0;height:auto}
   html .layout-shell .topbar .hero h1{font-size:15px;letter-spacing:-.2px}
-  html .layout-shell .topbar .hero{flex:0 0 auto;width:178px;min-width:0;margin:0;padding:5px 10px;gap:8px;align-items:center;border-radius:12px}
+  html .layout-shell .topbar .hero{flex:0 0 auto;width:auto;min-width:0;margin:0;padding:5px 8px;gap:0;align-items:center;justify-content:center;border-radius:12px}
   html .layout-shell .topbar .hero .hero-en,html .layout-shell .topbar .hero .sub{display:none}
   html.man .layout-shell .topbar .hero-txt::after{display:none}
   html .layout-shell .topbar .hero .crest{width:34px;height:34px}
-  html .layout-shell .topbar .hero .mode-dots{right:8px;bottom:3px}
+  html .layout-shell .topbar .hero .mode-dots{display:none}
   html .layout-shell .topbar .acct{flex:0 1 auto;margin:0;padding:4px 8px;flex-wrap:nowrap;align-items:center;border-radius:12px}
   html .layout-shell .topbar .acct .acct-btns{flex-wrap:nowrap}
   html .layout-shell .topbar .acct button{padding:4px 8px;font-size:11px}
-  html .layout-shell .topbar .hud{flex:1 1 0;min-width:0;margin:0;padding:5px 10px;display:flex;align-items:center;gap:8px;border-radius:12px}
+  html .layout-shell .topbar .hud{flex:0 1 504px;min-width:0;margin:0;padding:5px 10px;display:flex;align-items:center;gap:8px;border-radius:12px}
   html .layout-shell .topbar .hud-top{flex:0 0 auto;flex-wrap:nowrap;gap:8px}
   html .layout-shell .topbar .hud .rank{font-size:14px;white-space:nowrap}
   html .layout-shell .topbar .hud .mana-badge{font-size:12px;padding:3px 8px;white-space:nowrap}
@@ -1203,7 +1270,7 @@ html.man .stg-tier,html.man .stg-parts{display:none}
   html .layout-shell .bottom-actions{margin-top:6px;gap:6px}
   html .layout-shell .bottom-actions .btn{padding:8px 6px;font-size:13px}
 }
-@media (orientation: landscape) and (min-width: 640px) and (max-width: 900px){
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px) and (max-width: 900px){
   html .layout-shell .topbar .hud .small{display:none}
   html .layout-shell .topbar .hud .rank-badge-icon{display:none}
   html .layout-shell .topbar .hud{gap:6px;padding:5px 8px}
@@ -1251,6 +1318,9 @@ html.man .stg-tier,html.man .stg-parts{display:none}
   html.man .layout-shell #panel .companion-role{margin-bottom:1px;padding-bottom:2px}
   html .layout-shell .col-secondary .grid{grid-auto-rows:minmax(60px,auto);gap:5px;padding:6px 6px 4px 4px}
   html .layout-shell .col-secondary .node{min-height:0;padding:3px 3px 4px}
+}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px) and (max-width: 780px){
+  html .layout-shell .topbar #tierbtn{min-width:170px}
 }
 </style>
 <style id="nosel">
@@ -1320,7 +1390,7 @@ window.__cqSaved=saved})()}catch(e){}</script>
         <div class="hero-txt">
           <div class="hero-en">Re:ZERO — Calisthenics Trial</div>
           <div class="sub">죽음의 근육통을 넘어 운명의 시련을 돌파하라</div>
-          <div class="hero-title-row"><h1>Re:제로 맨몸수련</h1></div>
+          <div class="hero-title-row"><h1><span class="t-l">Re:제로부터 시작하는 이세계 맨몸수련</span><span class="t-s">Re:제로 맨몸수련</span></h1></div>
         </div>
       </div>
 
@@ -1334,6 +1404,8 @@ window.__cqSaved=saved})()}catch(e){}</script>
         <div class="bar"><i id="xp"></i></div>
         <div class="small" id="hudsmall"></div>
       </div>
+      <div class="acct tbx" id="tiersel"><button type="button" id="tierbtn" aria-label="구간 선택"></button></div>
+      <div class="acct tbx" id="setbtn"><button type="button" id="setbtn1" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
       </div>
 
       <div class="panel" id="panel"></div>
@@ -1360,6 +1432,10 @@ window.__cqSaved=saved})()}catch(e){}</script>
         <button class="btn" id="qbtn" style="margin-top:0">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
           <span class="bl">서브 퀘스트</span><span class="qbadge" id="qbadge">0/4</span>
+        </button>
+        <button class="btn" id="chbtn" style="margin-top:0" aria-label="실시간 채팅">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+          <span class="bl">채팅</span><span class="chbadge" id="chbadge" hidden>0</span>
         </button>
       </div>
     </div>
@@ -2498,7 +2574,53 @@ function render(){
 }
 
 let lastGridTier=-1,lastNodeTap={id:-1,t:0};
+function fitTier(){
+  try{
+    const b=document.getElementById('tierbtn'),h=document.querySelector('.hud');if(!b||!h)return;
+    b.classList.remove('notrg');
+    if(!matchMedia('(orientation:landscape) and (min-width:640px) and (max-height:520px)').matches&&!document.documentElement.classList.contains('forced-rot'))return;
+    if(h.getBoundingClientRect().width<360||b.scrollWidth>b.clientWidth+1)b.classList.add('notrg');
+  }catch(e){}
+}
+addEventListener('resize',()=>fitTier());addEventListener('orientationchange',()=>setTimeout(fitTier,200));
+function drawTierSel(){
+  try{
+    const b=document.getElementById('tierbtn');if(!b)return;
+    const t=TIERS[curTier];
+    b.innerHTML=`${icon(SVG.tiers[curTier%SVG.tiers.length],'15px')}<span>${t.name}</span><span class="trg" style="opacity:.75;font-size:10.5px;font-weight:700">${curTier*PER_TIER+1}~${Math.min((curTier+1)*PER_TIER,total)}</span><span style="opacity:.7">▾</span>`;
+    fitTier();
+    const pop=document.getElementById('tierpop');if(!pop)return;
+    const eb=tierBadges();
+    pop.innerHTML='';fitTier();
+    TIERS.forEach((tt,i)=>{
+      const d=document.createElement('div');
+      d.className='ti'+(i===curTier?' on':'')+(!unlocked(i*PER_TIER)?' lock':'');
+      if(i===curTier)d.style.background=tt.color;
+      d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length],'14px')}<span>${tt.name}</span><small>${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)}</small>${eb.includes(i)?badgeSvg(i,18,'tabb'):''}`;
+      d.onclick=e=>{e.stopPropagation();curTier=i;curPage=0;pop.classList.remove('show');renderGrid()};
+      pop.appendChild(d);
+    });
+  }catch(e){}
+}
+(function(){
+  const pop=document.createElement('div');pop.id='tierpop';document.body.appendChild(pop);
+  const btn=document.getElementById('tierbtn');
+  btn.onclick=e=>{
+    e.stopPropagation();
+    if(pop.classList.contains('show')){pop.classList.remove('show');return}
+    drawTierSel();
+    const r=btn.parentElement.getBoundingClientRect();
+    pop.style.top=(r.bottom+4)+'px';pop.style.right=Math.max(6,innerWidth-r.right)+'px';pop.style.left='auto';
+    pop.classList.add('show');
+  };
+  document.addEventListener('click',e=>{if(!pop.contains(e.target))pop.classList.remove('show')});
+  document.getElementById('setbtn1').onclick=()=>{
+    const li=document.getElementById('li');
+    if(typeof user!=='undefined'&&user)openMe();else if(li)li.click();
+  };
+})();
 function renderGrid(){
+  drawTierSel();
   document.querySelectorAll('.tab').forEach((el,i)=>{
     el.classList.toggle('on',i===curTier);
     el.style.background=i===curTier?TIERS[i].color:'';
@@ -3057,22 +3179,87 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="6" placeholder="새 닉네임 (최대 6자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="6" placeholder="새 닉네임 (최대 6자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4>계정</h4><div class="merow"><span id="meacct" style="flex:1;font-size:13px;color:var(--ice)"></span><button class="btn" id="melo">로그아웃</button></div><div class="merow" id="meadmrow" style="display:none"><span style="flex:1;font-size:13px;color:var(--mut)">관리자 패널</span><button class="btn" id="meadmopen">열기</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
     document.getElementById('meclose').onclick=()=>pop.classList.remove('show');
     document.getElementById('menickok').onclick=changeNick;
     document.getElementById('mereset').onclick=resetStages;
+    document.getElementById('melo').onclick=()=>{pop.classList.remove('show');const b=document.getElementById('lo');if(b)b.click()};
+    document.getElementById('meadmopen').onclick=()=>{pop.classList.remove('show');const b=document.getElementById('adm');if(b)b.click()};
     document.getElementById('meskip').onclick=()=>{LOG.skip={on:!skipOn(),t:Date.now()};saveLog();drawSkip();render();meMsg(skipOn()?'켜졌어요. 같은 구간의 아무 단계나 먼저 깰 수 있어요.':'꺼졌어요. 순서대로만 깰 수 있어요.',true)};
     
   }
   drawFree();drawSkip();
+  document.getElementById('meacct').textContent=nick||'';document.getElementById('meadmrow').style.display=ADMIN?'flex':'none';
   document.getElementById('menick').value=nick;drawNickCost();
   drawMeAdm();
   const m=document.getElementById('memsg');m.textContent='';
   pop.classList.add('show');
 }
 function drawSkip(){const b=document.getElementById('meskip');if(!b)return;const on=skipOn();b.textContent=on?'켜짐':'꺼짐';b.classList.toggle('ghost',!on)}
+// ===== 실시간 채팅 (Supabase 테이블 cq_chat + realtime) =====
+const CH={msgs:[],unread:0,ch:null,open:false,ids:new Set(),lastSend:0};
+const chSeen=()=>{try{return localStorage.getItem('cqChatSeen')||'1970-01-01T00:00:00Z'}catch(e){return '1970-01-01T00:00:00Z'}};
+const chMark=t=>{try{localStorage.setItem('cqChatSeen',t||new Date().toISOString())}catch(e){}};
+function chBadge(){const b=document.getElementById('chbadge');if(!b)return;b.hidden=!CH.unread;b.textContent=CH.unread>99?'99+':String(CH.unread)}
+const CH_MODE={rz:'리제로',plain:'일반',man:'사이버펑크'};
+const chMode=()=>isMan()?'man':isPlain()?'plain':'rz';
+const chTime=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})};
+function chPaint(stick){
+  const l=document.getElementById('chlist');if(!l)return;
+  const atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<60;
+  if(!CH.msgs.length){l.innerHTML='<div class="chempty">아직 대화가 없어요.<br>첫 메시지를 보내 보세요!</div>';return}
+  l.innerHTML=CH.msgs.map(m=>`<div class="chm${user&&m.user_id===user.id?' me':''}${CH_MODE[m.mode]?' m-'+m.mode:''}"><span class="cn">${esc(m.nickname||'?')}${CH_MODE[m.mode]?`<i class="${m.mode}">${CH_MODE[m.mode]}</i>`:''}</span><div class="cb">${esc(m.body)}</div><span class="ct">${chTime(m.created_at)}</span></div>`).join('');
+  if(stick||atEnd)l.scrollTop=l.scrollHeight;
+}
+function chIn(m){
+  if(!m||CH.ids.has(m.id))return;CH.ids.add(m.id);CH.msgs.push(m);if(CH.msgs.length>100)CH.msgs.shift();
+  if(CH.open){chPaint(false);chMark(m.created_at)}
+  else if(user&&m.user_id!==user.id){CH.unread++;chBadge()}
+}
+async function chInit(){
+  if(!sb||!user||CH.ch)return;
+  CH.ch='pending';
+  try{
+    const r=await sb.from('cq_chat').select('id',{count:'exact',head:true}).gt('created_at',chSeen()).neq('user_id',user.id);
+    if(r&&!r.error&&typeof r.count==='number'){CH.unread=r.count;chBadge()}
+  }catch(e){}
+  try{CH.ch=sb.channel('cq-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'cq_chat'},p=>chIn(p&&p.new)).subscribe()}catch(e){CH.ch=null}
+}
+setInterval(()=>{
+  if(user&&!CH.ch)chInit();
+  else if(!user&&CH.ch){try{sb.removeChannel(CH.ch)}catch(e){}CH.ch=null;CH.unread=0;CH.msgs=[];CH.ids=new Set();chBadge()}
+},3000);
+async function chOpen(){
+  if(!user){qToast('로그인하면 채팅을 쓸 수 있어요');return}
+  let pop=document.getElementById('chatpop');
+  if(!pop){
+    pop=document.createElement('div');pop.className='pop';pop.id='chatpop';
+    pop.innerHTML='<div class="lst"><h3>실시간 채팅</h3><div class="chlist" id="chlist"></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn" id="chgo">전송</button></div></div>';
+    document.body.appendChild(pop);
+    pop.onclick=e=>{if(e.target===pop){pop.classList.remove('show');CH.open=false}};
+    const send=async()=>{
+      const inp=document.getElementById('chin'),t=inp.value.trim().slice(0,200);
+      if(!t||Date.now()-CH.lastSend<800)return;CH.lastSend=Date.now();inp.value='';
+      try{
+        let r=await sb.from('cq_chat').insert({user_id:user.id,nickname:nick,body:t,mode:chMode()}).select('*').maybeSingle();
+        if(r&&r.error)r=await sb.from('cq_chat').insert({user_id:user.id,nickname:nick,body:t}).select('*').maybeSingle();
+        if(r&&r.error)throw r.error;
+        if(r&&r.data){if(!r.data.mode)r.data.mode=chMode();chIn(r.data)}
+      }catch(e){inp.value=t;qToast('전송하지 못했어요. 채팅 서버(cq_chat)를 확인해 주세요')}
+    };
+    document.getElementById('chgo').onclick=send;
+    document.getElementById('chin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}};
+  }
+  CH.open=true;pop.classList.add('show');
+  try{
+    const r=await sb.from('cq_chat').select('*').order('created_at',{ascending:false}).limit(50);
+    if(r&&!r.error&&Array.isArray(r.data)){CH.msgs=r.data.slice().reverse();CH.ids=new Set(CH.msgs.map(m=>m.id))}
+  }catch(e){}
+  CH.unread=0;chBadge();chMark();chPaint(true);
+}
+document.getElementById('chbtn').onclick=chOpen;
 function drawFree(){const b=document.getElementById('mefree');if(b)b.textContent=S.free?'켜짐':'꺼짐'}
 function meMsg(t,ok){const m=document.getElementById('memsg');m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}
 function drawMeAdm(){
@@ -4878,7 +5065,7 @@ initAuth();
 (function(){
   const CREST_M='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2214%22%20fill%3D%22%2307041a%22/%3E%3Cpath%20d%3D%22M50%208%2086%2022v28c0%2022-15%2036-36%2044C29%2086%2014%2072%2014%2050V22z%22%20fill%3D%22%23120a30%22%20stroke%3D%22%2300f0ff%22%20stroke-width%3D%224%22/%3E%3Cg%20fill%3D%22%23d9dde3%22%3E%3Crect%20x%3D%2222%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2222%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2231%22%20y%3D%2235%22%20width%3D%229%22%20height%3D%2232%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2235%22%20width%3D%229%22%20height%3D%2232%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2222%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2248%22%20width%3D%2220%22%20height%3D%226%22%20rx%3D%222%22/%3E%3C/g%3E%3Cpath%20d%3D%22M38%2078h24%22%20stroke%3D%22%23ff2bd6%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E',COACH_M='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20128%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2250%25%22%20cy%3D%2230%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff2bd6%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2307041a%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22128%22%20fill%3D%22%2307041a%22%2F%3E%3Crect%20width%3D%22100%22%20height%3D%22128%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M0%20100h100M0%20112h100M0%20124h100%22%20stroke%3D%22%2300f0ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M6%20128c2-26%2020-38%2044-38s42%2012%2044%2038z%22%20fill%3D%22%231b1442%22%2F%3E%3Cpath%20d%3D%22M38%2090l12%2016%2012-16z%22%20fill%3D%22%23c9f6ff%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2274%22%20width%3D%2216%22%20height%3D%2218%22%20fill%3D%22%23a86f60%22%2F%3E%3Cpath%20d%3D%22M31%2050c0-12%208-20%2019-20s19%208%2019%2020v10c0%2012-8%2020-19%2020s-19-8-19-20z%22%20fill%3D%22%23c98f7e%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2252%22%20width%3D%224%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%23b0786a%22%2F%3E%3Crect%20x%3D%2268%22%20y%3D%2252%22%20width%3D%224%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%23b0786a%22%2F%3E%3Cpath%20d%3D%22M33%2062c3%2014%2012%2017%2017%2017s14-3%2017-17c-3%2010-10%2012-17%2012s-14-2-17-12z%22%20fill%3D%22%238a5a62%22%20opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2248.5%22%20width%3D%2238%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%2305030d%22%20stroke%3D%22%2300f0ff%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2233%22%20y%3D%2250.5%22%20width%3D%2215%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23ff2bd6%22%2F%3E%3Crect%20x%3D%2252%22%20y%3D%2250.5%22%20width%3D%2215%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%2300f0ff%22%2F%3E%3Cpath%20d%3D%22M35%2052h6M54%2052h6%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%221.2%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%2268%22%20width%3D%2214%22%20height%3D%222.6%22%20rx%3D%221%22%20fill%3D%22%236a3a4a%22%2F%3E%3Cpath%20d%3D%22M69%2055l6%208v8%22%20stroke%3D%22%2300f0ff%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2272%22%20r%3D%221.8%22%20fill%3D%22%2300f0ff%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2240%22%20rx%3D%2231%22%20ry%3D%226%22%20fill%3D%22%230c0820%22%20stroke%3D%22%2300f0ff%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M32%2040c0-14%208-22%2018-22s18%208%2018%2022z%22%20fill%3D%22%231b1442%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2233%22%20width%3D%2236%22%20height%3D%225%22%20fill%3D%22%23fcee0a%22%2F%3E%3Cpath%20d%3D%22M30%20112l7-6%207%206M30%20119l7-6%207%206M56%20112l7-6%207%206M56%20119l7-6%207%206%22%20stroke%3D%22%23ff2bd6%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E';
   const DICT=[
-    ['Re:제로 맨몸수련','나이트시티'],['Re:ZERO — Calisthenics Trial','EDGERUNNER // IRON PROTOCOL'],
+    ['Re:제로부터 시작하는 이세계 맨몸수련','나이트시티 맨몸 프로토콜'],['Re:제로 맨몸수련','나이트시티'],['Re:ZERO — Calisthenics Trial','EDGERUNNER // IRON PROTOCOL'],
     ['죽음의 근육통을 넘어 운명의 시련을 돌파하라','크롬 없이도 강하다. 몸이 곧 무기다'],
     ['RETURN BY DEATH — SAVE POINT UPDATED','BRAINDANCE SAVED // RECORD UPDATED'],['RETURN BY DEATH — FATE OVERWRITTEN','CYBERPSYCHO // LIMIT BROKEN'],
     ['AUTHORITY AWAKENED — NEW REALM','RANK UP // NEXT LAYER UNLOCKED'],['SIN ARCHBISHOP DEFEATED — LOOP BROKEN','BOSS FLATLINED // LIMIT BROKEN'],
@@ -4903,7 +5090,7 @@ initAuth();
   // 일반 모드: 리제로와 같은 기록·기능, 말투와 디자인만 담백하게
   const CREST_P='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b9bff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232fc79a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2210%22%20y%3D%2224%22%20width%3D%227%22%20height%3D%2216%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%227%22%20height%3D%2224%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2220%22%20width%3D%227%22%20height%3D%2224%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2224%22%20width%3D%227%22%20height%3D%2216%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2229.5%22%20width%3D%2214%22%20height%3D%225%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E',COACH_P='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a3446%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231a2030%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2225%22%20r%3D%2211%22%20fill%3D%22%238fb5ff%22%2F%3E%3Cpath%20d%3D%22M12%2058c2-12%2010-18%2020-18s18%206%2020%2018%22%20fill%3D%22%234f8cff%22%2F%3E%3Cpath%20d%3D%22M24%2044l8%207%208-7%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E';
   const PDICT=[
-    ['Re:제로 맨몸수련','맨몸운동'],['Re:ZERO — Calisthenics Trial','CALISTHENICS QUEST'],
+    ['Re:제로부터 시작하는 이세계 맨몸수련','맨몸운동 퀘스트'],['Re:제로 맨몸수련','맨몸운동'],['Re:ZERO — Calisthenics Trial','CALISTHENICS QUEST'],
     ['죽음의 근육통을 넘어 운명의 시련을 돌파하라','하루 한 단계씩, 꾸준히 강해지기'],
     ['RETURN BY DEATH — SAVE POINT UPDATED','STAGE CLEAR'],['RETURN BY DEATH — FATE OVERWRITTEN','STAGE CLEAR'],
     ['AUTHORITY AWAKENED — NEW REALM','LEVEL UP'],['SIN ARCHBISHOP DEFEATED — LOOP BROKEN','BOSS CLEAR'],
@@ -5015,7 +5202,25 @@ initAuth();
     hero.classList.add('swipe');
     let sx=0,sy=0,dx=0,dy=0,on=false,lock=0;
     const pt=e=>document.documentElement.classList.contains('forced-rot')?[e.clientY,window.innerWidth-e.clientX]:[e.clientX,e.clientY];
+    const isMob=()=>document.documentElement.classList.contains('forced-rot')||matchMedia('(orientation:landscape) and (min-width:640px) and (max-height:520px)').matches;
+    let tapN=0,tapT=0,tdx=0,tdy=0,tsx=0,tsy=0;
     hero.addEventListener('pointerdown',e=>{
+      if(!isMob())return;tsx=e.clientX;tsy=e.clientY;
+    });
+    hero.addEventListener('pointerup',e=>{
+      if(!isMob()||busy)return;
+      if(Math.abs(e.clientX-tsx)>12||Math.abs(e.clientY-tsy)>12)return;
+      const n=performance.now();
+      tapN=(n-tapT<600)?tapN+1:1;tapT=n;
+      if(tapN>=3){
+        tapN=0;
+        const k=MODES.indexOf(curMode()),next=MODES[(k+1)%MODES.length];
+        try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}
+        switchTheme(next);tapNote(MODE_NAME[next]);
+      }else tapNote('모드 전환까지 '+(3-tapN)+'번');
+    });
+    hero.addEventListener('pointerdown',e=>{
+      if(isMob())return;
       if(busy||(e.pointerType==='mouse'&&e.button!==0))return;
       [sx,sy]=pt(e);dx=dy=0;on=true;lock=0;hero.style.transition='none';
       try{hero.setPointerCapture(e.pointerId)}catch(_){}
