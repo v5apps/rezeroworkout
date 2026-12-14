@@ -1316,7 +1316,7 @@ window.__cqSaved=saved})()}catch(e){}</script>
 <div class="pop" id="exdet" style="z-index:21"><div class="lst"><h3 id="exdh"><span id="exdtitle"></span><button class="adm-plus" id="exdedit" title="종목 수정" aria-label="종목 수정"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="adm-plus" id="exddel" title="종목 삭제" aria-label="종목 삭제"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></h3><div id="exdbody"></div><button class="btn" id="exdclose" style="margin-top:14px">뒤로</button></div></div>
 <div class="pop" id="expop"><div class="lst"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6m-6 4h6m-6 4h4"/></svg></span> 이세계 수련 서고<button class="adm-plus" id="exadd" title="운동 종목 추가" aria-label="운동 종목 추가"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></h3><div id="exlist"></div><button class="btn" id="exclose">닫기</button></div></div>
 
-<div class="pop" id="authpop"><div class="lst"><h3 id="atitle">기사단 등록 (로그인)</h3><input class="inp" id="aemail" type="text" placeholder="아이디 (영문·숫자·_ 4~20자)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="닉네임 (최대 6자)" maxlength="6" style="display:none"><input class="inp" id="acode" type="password" placeholder="관리자 코드 (관리자만 입력)" autocomplete="off"><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
+<div class="pop" id="authpop"><div class="lst"><button type="button" class="aadm-btn" id="aadm"><span class="aadm-ic"></span><span id="aadmtx">관리자 로그인</span></button><h3 id="atitle">기사단 등록 (로그인)</h3><div class="aneed" id="aneed">로그인해야 시작할 수 있어요</div><input class="inp" id="aemail" type="text" placeholder="아이디 (영문·숫자·_ 4~20자)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"><input class="inp" id="apw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><input class="inp" id="anick" placeholder="닉네임 (최대 6자)" maxlength="6" style="display:none"><input id="acode" type="hidden"><div id="aadmbox" style="display:none"></div><div id="amsg"></div><button class="btn" id="asub">로그인</button><button class="btn ghost" id="aswap" style="margin-top:10px">계정이 없나요? 회원가입</button><button class="btn ghost" id="aclose" style="margin-top:6px">닫기</button></div></div>
 
 <div class="pop" id="cfpop"><div class="lst" style="text-align:center"><h3 id="cftitle">확인</h3><p id="cfmsg" style="margin:4px 4px 16px;font-size:14px;line-height:1.6;color:var(--tx)"></p><div class="adm-grid"><button class="btn sm" id="cfok">확인</button><button class="btn ghost sm" id="cfno">취소</button></div></div></div>
 <div id="admtoast"></div>
@@ -1688,6 +1688,53 @@ html.man .each-tg.on{background:linear-gradient(90deg,rgba(255,79,216,.28),rgba(
 @media (prefers-reduced-motion:reduce){.adm-shield{animation:none}}
 .pf-nm .adm-shield{width:22px;height:22px}
 .each-tg.ro{cursor:default;opacity:.85}
+
+/* ===== 로그인 필수 창 ===== */
+.aneed{display:none;text-align:center;font-size:13px;font-weight:700;color:var(--ice);margin:-4px 0 10px}
+#authpop.must{background:radial-gradient(ellipse at 50% 50%,rgba(5,3,10,.55),rgba(5,3,10,.15) 70%);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.need-login .wrap{visibility:hidden}
+#authpop.must .lst{box-shadow:0 20px 60px rgba(0,0,0,.75)}
+#authpop.must .aneed{display:block}
+#authpop.must #aclose{display:none}
+
+/* ===== 문장 아이콘 꾹 눌러 모드 전환 ===== */
+.crest-wrap{position:relative;display:inline-flex;flex-shrink:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;animation:crestFloat 4s ease-in-out infinite}
+.crest-wrap .crest{animation:none!important;transition:border-width .12s linear;-webkit-user-drag:none;pointer-events:none}
+.crest-ring{position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px);pointer-events:none;overflow:visible;transform-origin:50% 50%}
+.crest-ring circle{fill:none;stroke-linecap:round}
+.crest-ring .cr-track{stroke:rgba(255,255,255,.14);opacity:0}
+.crest-ring .cr-prog{stroke:url(#crestGrad);stroke-dasharray:100;stroke-dashoffset:100;opacity:0;filter:drop-shadow(0 0 3px rgba(124,224,255,.9))}
+.crest-ring .cg1{stop-color:#ffe9a8}.crest-ring .cg2{stop-color:#7ce0ff}.crest-ring .cg3{stop-color:#b67cff}
+html.man .crest-ring .cg1{stop-color:#43e8ff}html.man .crest-ring .cg2{stop-color:#ff4fd8}html.man .crest-ring .cg3{stop-color:#ffe94a}
+html.man .crest-ring .cr-prog{filter:drop-shadow(0 0 4px rgba(255,79,216,.95))}
+.crest-wrap.holding .crest{filter:brightness(1.12)}
+html.man .crest-wrap.holding .crest{filter:drop-shadow(0 0 10px rgba(252,238,10,.95)) drop-shadow(2px 0 0 #ff2a6d) brightness(1.1)}
+.crest-wrap.done .crest-ring{animation:crestDone .6s ease-out forwards}
+@keyframes crestDone{0%{transform:scale(1.06);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.crest-wrap{animation:none}}
+
+/* ===== 로그인 창: 관리자 로그인 ===== */
+#authpop .lst{position:relative}
+.aadm-btn{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(0,0,0,.35);color:var(--gold);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;z-index:2}
+.aadm-btn:active{transform:scale(.96)}
+.aadm-ic{width:15px;height:15px;display:inline-block;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.3L28.4 5.4V14.6C28.4 22.8 23 28.6 16 30.8C9 28.6 3.6 22.8 3.6 14.6V5.4Z' fill='%23f3c64b'/%3E%3Cpath d='M16 4.2L25.6 7.4V14.7C25.6 21.2 21.4 26.1 16 28C10.6 26.1 6.4 21.2 6.4 14.7V7.4Z' fill='%231c1450'/%3E%3Cpolygon points='16,8.6 17.75,13.45 22.6,15.2 17.75,16.95 16,21.8 14.25,16.95 9.4,15.2 14.25,13.45' fill='%23bff0ff'/%3E%3C/svg%3E")}
+#authpop.admview #aemail,#authpop.admview #apw,#authpop.admview #anick,#authpop.admview #asub,#authpop.admview #aswap{display:none!important}
+#authpop.admview .lst{border-color:var(--gold);box-shadow:0 0 0 1px rgba(232,198,112,.35),0 20px 60px rgba(0,0,0,.75)}
+#authpop.admview .aadm-btn{color:var(--ice);border-color:var(--ice)}
+#aadmbox .btn{width:100%}
+.aadm-hd{font-size:12.5px;color:var(--mut);margin:2px 0 8px;text-align:center}
+.aadm-list{display:flex;flex-direction:column;gap:7px;max-height:42vh;overflow-y:auto}
+.aadm-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.aadm-item:active{transform:scale(.98)}
+.aadm-item.sel{cursor:default;border-color:var(--gold);margin-bottom:8px}
+.aadm-item.other{border-style:dashed;opacity:.85}
+.aadm-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(0,0,0,.45)),var(--gold-dim);box-shadow:0 0 0 1.5px var(--gold)}
+html.man .aadm-av{border-radius:4px}
+.aadm-nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.aadm-nm b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aadm-nm small{font-size:11.5px;color:var(--mut)}
+.aadm-ch{color:var(--gold);font-size:18px;font-weight:900}
+.aadm-none{font-size:12.5px;color:var(--mut);text-align:center;padding:10px 0}
 </style>
 <script>
 // ===== 커스텀 벡터 SVG 아이콘 라이브러리 =====
@@ -2786,6 +2833,7 @@ function rzConfirm(msg,title){
 }
 async function dropAdminRow(){
   try{if(sb&&user)await sb.from('cq_admins').delete().eq('user_id',user.id)}catch(e){}
+  try{if(sb&&user)await sb.from('cq_profiles').update({login_id:null}).eq('user_id',user.id)}catch(e){}
 }
 function drawAcct(){
   const a=document.getElementById('acct');
@@ -2798,7 +2846,7 @@ function drawAcct(){
       if(!await rzConfirm('로그아웃할까요? 이 기기의 기록은 초기화되며 계정에 저장된 기록은 유지됩니다.','로그아웃'))return;
       await dropAdminRow();
       await sb.auth.signOut();user=null;nick='';setAdmin(false);S={cleared:{}};save();clearTimeout(logTm);LOG=cleanLog(null);try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG))}catch(e){}
-      curStage=0;curTier=0;curPage=0;drawAcct();render();
+      curStage=0;curTier=0;curPage=0;drawAcct();render();requireLogin();
     };
   }else{
     a.innerHTML=`<span class="acct-left">${icon(SVG.user, '15px')}<span>게스트 (이 기기에 저장)</span></span><button id="li">기사단 로그인</button>`;
@@ -2815,6 +2863,7 @@ async function syncCloud(){
       await sb.from('cq_progress_man').upsert({user_id:user.id,done:manLocalSrc(),updated_at:now});
       await sb.from('cq_profiles_man').upsert({user_id:user.id,nickname:nick,aura:totalAura(),stage:clearedCount(),updated_at:now});
       await sb.from('cq_profiles_man').update({stats:buildStats()}).eq('user_id',user.id);
+      if(ADMIN)await sb.from('cq_profiles').update({login_id:loginIdOf(user)}).eq('user_id',user.id);
     }catch(e){}
     return;
   }
@@ -2823,6 +2872,7 @@ async function syncCloud(){
     await sb.from('cq_progress').upsert({user_id:user.id,cleared:S.cleared,updated_at:now});
     await sb.from('cq_profiles').upsert({user_id:user.id,nickname:nick,aura:totalAura(),stage:clearedCount(),updated_at:now});
     await sb.from('cq_profiles').update({stats:buildStats()}).eq('user_id',user.id);
+    if(ADMIN)await sb.from('cq_profiles').update({login_id:loginIdOf(user)}).eq('user_id',user.id);
   }catch(e){}
 }
 
@@ -2852,6 +2902,88 @@ async function onLogin(u,adm){
 }
 
 let authMode='in';
+// ===== 로그인 창 우측 상단 「관리자 로그인」: 코드 → 관리자 아이디 고르기 → 비밀번호 =====
+const loginIdOf=u=>{const e=String((u&&u.email)||'');return e.endsWith('@cq-user.com')?e.split('@')[0]:e};
+let ADMV={code:'',pick:null};
+function admViewOff(){
+  const pop=document.getElementById('authpop');pop.classList.remove('admview');
+  document.getElementById('aadmbox').style.display='none';
+  document.getElementById('aadmtx').textContent='관리자 로그인';
+  ADMV={code:'',pick:null};
+}
+function admViewOn(){
+  const pop=document.getElementById('authpop'),box=document.getElementById('aadmbox');
+  pop.classList.add('admview');authMode='in';
+  document.getElementById('atitle').textContent='관리자 로그인';
+  document.getElementById('aadmtx').textContent='일반 로그인';
+  document.getElementById('anick').style.display='none';
+  document.getElementById('amsg').textContent='';
+  ADMV={code:'',pick:null};
+  box.style.display='block';
+  box.innerHTML='<input class="inp" id="aadmcode" type="password" placeholder="관리자 코드" autocomplete="off"><button class="btn" id="aadmok">확인</button>';
+  const inp=document.getElementById('aadmcode');
+  document.getElementById('aadmok').onclick=admCodeOk;
+  inp.onkeydown=e=>{if(e.key==='Enter')admCodeOk()};
+  setTimeout(()=>inp.focus(),50);
+}
+function aMsg(t,ok){const m=document.getElementById('amsg');m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}
+async function admCodeOk(){
+  const code=document.getElementById('aadmcode').value.trim();
+  if(!code){aMsg('관리자 코드를 입력하세요.');return}
+  if(!checkAdminCode(code)){aMsg('관리자 코드가 올바르지 않습니다.');return}
+  if(!sb){aMsg('서버에 연결할 수 없어요.');return}
+  ADMV.code=code;aMsg('');
+  const box=document.getElementById('aadmbox');
+  box.innerHTML='<div class="aadm-hd">관리자 아이디를 고르세요</div><div class="aadm-list" id="aadmlist"><div class="aadm-none">관리자 목록 불러오는 중…</div></div>';
+  let list=[];
+  try{
+    const ar=await withTO(sb.from('cq_admins').select('user_id'),7000);
+    const ids=[...new Set(((ar&&ar.data)||[]).map(x=>x.user_id).filter(Boolean))];
+    let prof={};
+    if(ids.length){try{const pr=await withTO(sb.from('cq_profiles').select('*').in('user_id',ids),7000);((pr&&pr.data)||[]).forEach(p=>{prof[p.user_id]=p})}catch(e){}}
+    list=ids.map(id=>({id,nick:(prof[id]&&prof[id].nickname)||'',login:(prof[id]&&prof[id].login_id)||''}));
+  }catch(e){}
+  const el=document.getElementById('aadmlist');if(!el)return;
+  if(!list.length){el.innerHTML='<div class="aadm-none">등록된 관리자를 불러오지 못했어요</div>';}
+  else el.innerHTML=list.map((a,i)=>`<button type="button" class="aadm-item" data-i="${i}"><span class="aadm-av">${esc(Array.from(a.nick||a.login||'?')[0])}</span><span class="aadm-nm"><b>${esc(a.login||'아이디 미등록')}</b><small>${esc(a.nick||'닉네임 없음')}</small></span><span class="aadm-ch">›</span></button>`).join('');
+  el.insertAdjacentHTML('beforeend','<button type="button" class="aadm-item other" data-i="-1"><span class="aadm-av">＋</span><span class="aadm-nm"><b>다른 아이디로 로그인</b><small>목록에 없는 아이디 직접 입력</small></span><span class="aadm-ch">›</span></button>');
+  el.onclick=e=>{const b=e.target.closest('.aadm-item');if(!b)return;const i=+b.dataset.i;admPick(i<0?{id:'',nick:'',login:''}:list[i])};
+}
+function admPick(a){
+  ADMV.pick=a;
+  const box=document.getElementById('aadmbox'),known=!!a.login;
+  box.innerHTML=`${known?`<div class="aadm-item sel"><span class="aadm-av">${esc(Array.from(a.nick||a.login)[0])}</span><span class="aadm-nm"><b>${esc(a.login)}</b><small>${esc(a.nick||'')}</small></span></div>`:'<input class="inp" id="aadmid" type="text" placeholder="아이디" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40">'}
+    <input class="inp" id="aadmpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button class="btn" id="aadmsub">관리자로 로그인</button><button class="btn ghost" id="aadmback" style="margin-top:8px">다른 아이디 고르기</button>`;
+  const pw=document.getElementById('aadmpw');
+  document.getElementById('aadmsub').onclick=admSubmit;pw.onkeydown=e=>{if(e.key==='Enter')admSubmit()};
+  document.getElementById('aadmback').onclick=()=>{document.getElementById('aadmcode')||0;const c=ADMV.code;admViewOn();document.getElementById('aadmcode').value=c;admCodeOk()};
+  setTimeout(()=>(known?pw:document.getElementById('aadmid')).focus(),50);
+}
+async function admSubmit(){
+  const a=ADMV.pick;if(!a)return;
+  const id=a.login||((document.getElementById('aadmid')||{}).value||'').trim();
+  const pw=document.getElementById('aadmpw').value;
+  if(!id){aMsg('아이디를 입력하세요.');return}
+  document.getElementById('aemail').value=id;document.getElementById('apw').value=pw;document.getElementById('acode').value=ADMV.code;
+  authMode='in';
+  const b=document.getElementById('aadmsub');b.disabled=true;
+  try{await authSubmit()}finally{b.disabled=false}
+}
+(function(){
+  document.getElementById('aadm').onclick=()=>{document.getElementById('authpop').classList.contains('admview')?openAuth('in'):admViewOn()};
+})();
+
+// 게스트로는 쓸 수 없음: 로그인 전에는 닫을 수 없는 로그인 창을 가운데에 띄운다
+function requireLogin(noServer){
+  openAuth('in');
+  const pop=document.getElementById('authpop');pop.classList.add('must');document.body.classList.add('need-login');
+  if(noServer){
+    const m=document.getElementById('amsg');m.style.color='#ff7a9e';m.textContent='서버에 연결할 수 없어요. 인터넷 연결을 확인한 뒤 다시 시도하세요.';
+    const b=document.getElementById('asub');b.textContent='다시 시도';b.onclick=()=>location.reload();
+  }
+  setTimeout(()=>{try{document.getElementById('aemail').focus()}catch(e){}},60);
+}
 function openAuth(m){
   authMode=m;
   const up=m==='up';
@@ -2862,6 +2994,7 @@ function openAuth(m){
   document.getElementById('apw').autocomplete=up?'new-password':'current-password';
   document.getElementById('amsg').textContent='';
   document.getElementById('acode').value='';
+  admViewOff();
   document.getElementById('authpop').classList.add('show');
 }
 async function authSubmit(){
@@ -2888,7 +3021,7 @@ async function authSubmit(){
       if(ex){msg.textContent='이미 사용 중인 닉네임입니다.';return}
       const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nickname:nk}}});
       if(error){const m=(error.message||'').toLowerCase();msg.textContent=m.includes('already')?'이미 사용 중인 아이디입니다.':m.includes('rate')?'잠시 후 다시 시도하세요.':'가입 실패: '+error.message;return}
-      if(data.session){document.getElementById('authpop').classList.remove('show');await loginFlow({user:data.user,adm,code:adm?code:null})}
+      if(data.session){document.getElementById('authpop').classList.remove('show','must');document.body.classList.remove('need-login');await loginFlow({user:data.user,adm,code:adm?code:null})}
       else{msg.style.color='var(--ok)';msg.textContent='가입 완료! 이제 로그인하세요.'}
     }else{
       const {data,error}=await sb.auth.signInWithPassword({email,password:pw});
@@ -2903,7 +3036,7 @@ async function authSubmit(){
         }
         return;
       }
-      document.getElementById('authpop').classList.remove('show');
+      document.getElementById('authpop').classList.remove('show','must');document.body.classList.remove('need-login');
       await loginFlow({user:data.user,adm,code:adm?code:null});
     }
   }catch(e){msg.textContent='오류가 발생했습니다. 네트워크를 확인하세요.'}
@@ -2913,8 +3046,8 @@ async function authSubmit(){
   const pop=document.getElementById('authpop');
   document.getElementById('asub').onclick=authSubmit;
   document.getElementById('aswap').onclick=()=>openAuth(authMode==='in'?'up':'in');
-  document.getElementById('aclose').onclick=()=>pop.classList.remove('show');
-  pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
+  document.getElementById('aclose').onclick=()=>{if(!pop.classList.contains('must'))pop.classList.remove('show')};
+  pop.onclick=e=>{if(e.target===pop&&!pop.classList.contains('must'))pop.classList.remove('show')};
 })();
 // ===== 불러오기 창: 시작(로그인 저장됨) · 로그인 직후 · 관리자 켤 때. 단계마다 실제로 불러온다 =====
 const LDR={steps:[],t0:0,open:false,hideTm:0};
@@ -2959,6 +3092,7 @@ async function adminSteps(k,code){
   ldrSet(k,'run');
   try{await withTO(checkCloudAdmin(),7000)}catch(e){}
   if(!CLOUD_ADMIN&&!LAST_CLAIM)LAST_CLAIM='관리자 등록은 됐지만 서버에서 확인되지 않습니다. (cq_admins 읽기 권한 확인)';
+  if(CLOUD_ADMIN&&user){try{await withTO(sb.from('cq_profiles').update({login_id:loginIdOf(user)}).eq('user_id',user.id),5000)}catch(e){}}
   ldrSet(k,CLOUD_ADMIN?'ok':'bad',CLOUD_ADMIN?'관리자 권한 확인 · 서버 권한 있음':'관리자 권한 확인 · 서버 권한 없음 (이 기기에만 저장)');k++;
   ldrSet(k,'run');
   const ok=await withTO(loadCloudCfg().then(()=>true,()=>false),7000).catch(()=>false);
@@ -2982,7 +3116,7 @@ async function loginFlow(o){
   if(!u){try{const r=await withTO(sb.auth.getSession(),7000);u=r&&r.data&&r.data.session&&r.data.session.user}catch(e){}}
   if(!u){
     ldrSet(k,'bad','로그인 확인 · 저장된 로그인이 만료됐어요');for(let j=k+1;j<L.length;j++)ldrSet(j,'skip');
-    clearTimeout(guard);loadCloudCfg();drawAcct();ldrClose('게스트로 시작해요 · 다시 로그인해 주세요');return;
+    clearTimeout(guard);loadCloudCfg();drawAcct();ldrClose('저장된 로그인이 만료됐어요 · 다시 로그인해 주세요');requireLogin();return;
   }
   ldrSet(k,'ok','로그인 확인 · '+nickOf(u));k++;
   // 단계 정보: 관리자가 정해 둔 단계 구성(모든 사용자 공통)
@@ -3000,13 +3134,14 @@ async function initAuth(){
   drawAcct();
   const saved=!!window.__cqSaved;
   if(!sb){
-    if(saved){ldrOpen('boot',['서버 연결']);ldrSet(0,'bad','서버 연결 안 됨 · 이 기기 기록 사용');ldrClose('오프라인으로 시작해요')}
-    return;
+    if(saved){ldrOpen('boot',['서버 연결']);ldrSet(0,'bad','서버 연결 안 됨');ldrClose('서버에 연결할 수 없어요')}
+    requireLogin(true);return;
   }
   if(saved){await loginFlow({boot:true});return}
-  // 로그인 전: 창 없이 조용히 단계 정보만 받고 끝 (로그인하면 그때 불러오기 창)
+  // 로그인 전: 단계 정보만 조용히 받고, 가운데에 로그인 창 (로그인하면 그때 불러오기 창)
   loadCloudCfg();
-  try{const {data}=await sb.auth.getSession();if(data&&data.session)await loginFlow({boot:true,user:data.session.user})}catch(e){}
+  let sess=null;try{const {data}=await sb.auth.getSession();sess=data&&data.session}catch(e){}
+  if(sess)await loginFlow({boot:true,user:sess.user});else requireLogin();
 }
 
 
@@ -4244,16 +4379,53 @@ initAuth();
     tapEl.textContent=t;tapEl.style.display='block';
     tapTm=setTimeout(()=>{tapEl.style.display='none'},1100);
   }
-  // 좌측 상단 문장 아이콘 5번 연속 탭
-  let taps=0,last=0;
+  // 좌측 상단 문장 아이콘을 꾹 누르면 모드 전환: 누르는 동안 테두리가 두꺼워지며 원을 한 바퀴 그린다
   const crest=document.querySelector('.hero .crest');
   if(crest){
-    crest.style.cursor='pointer';
-    crest.addEventListener('click',()=>{
-      const now=Date.now();taps=(now-last<700)?taps+1:1;last=now;
-      if(taps>=5){taps=0;tapNote('');switchTheme()}
-      else if(taps>=1)tapNote(`${isMan()?'Re:제로':'사이버펑크'} 모드까지 ${5-taps}번 남았어요`);
+    const wrap=document.createElement('span');wrap.className='crest-wrap';
+    crest.parentNode.insertBefore(wrap,crest);wrap.appendChild(crest);
+    crest.setAttribute('draggable','false');
+    wrap.insertAdjacentHTML('beforeend','<svg class="crest-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="cg1"/><stop offset=".5" class="cg2"/><stop offset="1" class="cg3"/></linearGradient></defs><circle class="cr-track" cx="50" cy="50" r="45"/><circle class="cr-prog" cx="50" cy="50" r="45" pathLength="100" transform="rotate(-90 50 50)"/></svg>');
+    const ring=wrap.querySelector('.crest-ring'),track=ring.querySelector('.cr-track'),prog=ring.querySelector('.cr-prog');
+    const HOLD=1100;let p=0,dir=0,t0=0,last=0,raf=0,downAt=0,fired=false;
+    const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+    function draw(){
+      const e=ease(p);
+      prog.style.strokeDashoffset=String(100-100*p);
+      prog.style.strokeWidth=String(3+7*e);track.style.strokeWidth=String(3+7*e);
+      track.style.opacity=String(Math.min(1,p*3)*.9);prog.style.opacity=p>0?'1':'0';
+      ring.style.transform=`scale(${1+.06*e})`;
+      crest.style.borderWidth=isMan()?'':(2+3*e)+'px';
+      wrap.classList.toggle('holding',p>0);
+    }
+    function loop(now){
+      const dt=now-last;last=now;
+      p=Math.max(0,Math.min(1,p+(dir>0?dt/HOLD:-dt/260)));
+      draw();
+      if(dir>0&&p>=1&&!fired){fired=true;dir=0;complete();return}
+      if(p<=0&&dir<0){dir=0;raf=0;return}
+      raf=requestAnimationFrame(loop);
+    }
+    function run(d){dir=d;if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+    function complete(){
+      raf=0;wrap.classList.add('done');try{navigator.vibrate&&navigator.vibrate([30,40,90])}catch(e){}
+      tapNote('');switchTheme();
+      setTimeout(()=>{wrap.classList.remove('done');p=0;fired=false;draw()},700);
+    }
+    wrap.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      if(fired||busy)return;
+      try{wrap.setPointerCapture(e.pointerId)}catch(_){}
+      downAt=performance.now();run(1);
     });
+    const up=()=>{
+      if(fired||dir<=0&&p===0)return;
+      const short=performance.now()-downAt<280;
+      run(-1);
+      if(short)tapNote(`문장을 꾹 누르고 있으면 ${isMan()?'Re:제로':'사이버펑크'} 모드로 바뀌어요`);
+    };
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t=>wrap.addEventListener(t,up));
+    draw();
   }
   if(isMan())setTheme(true);
 })();
