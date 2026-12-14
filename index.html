@@ -1584,7 +1584,6 @@ html.man .inp{background:rgba(6,8,40,.9)}
 .cnt-pip{position:absolute;right:4px;bottom:3px;font-size:10px;font-weight:900;line-height:1;padding:2px 4px;border-radius:6px;background:rgba(0,0,0,.5);color:var(--gold);border:1px solid var(--gold-dim);pointer-events:none}
 .ptinfo{display:inline-block;margin-top:3px;font-size:11.5px;color:var(--gold);font-weight:800;letter-spacing:0}
 .ptinfo b{color:var(--ok)}
-.bp.now{box-shadow:0 0 0 1px var(--ice),0 0 12px rgba(124,224,255,.25);border-radius:8px}
 .tmr-time .tms{font-size:.48em;letter-spacing:0;margin-left:1px}
 .bottom-actions .btn{min-width:0;white-space:nowrap}
 .qbadge{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:900;line-height:1.5;background:rgba(0,0,0,.35);border:1px solid currentColor}
@@ -1735,6 +1734,67 @@ html.man .aadm-av{border-radius:4px}
 .aadm-nm small{font-size:11.5px;color:var(--mut)}
 .aadm-ch{color:var(--gold);font-size:18px;font-weight:900}
 .aadm-none{font-size:12.5px;color:var(--mut);text-align:center;padding:10px 0}
+
+/* ===== 랭킹 줄 정리 · 프로필 사진 · 닉네임 비용 · 홈 닉네임 ===== */
+.rk-row,html.man .rk-row{border-bottom:0!important}
+.rk-row{margin:2px 0;border-radius:8px}
+.rk-me:empty{display:none}
+.rk-av{width:1.75em;height:1.75em;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-size:13.5px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(0,0,0,.5)),var(--c);box-shadow:0 0 0 1.5px var(--c)}
+.rk-av img,.pf-av img{width:100%;height:100%;object-fit:cover;display:block}
+.rk-av{font-size:12px;width:24px;height:24px}
+html.man .rk-av{border-radius:3px}
+.pf-avw{position:relative;flex-shrink:0}
+.pf-av{overflow:hidden}
+.pf-cam{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);background:var(--gold);color:#1a1206;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.pf-cam svg{width:15px;height:15px}
+.pf-photo{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.pf-photo .btn{width:auto;margin:0;padding:8px 14px}
+.pf-msg{min-height:16px;text-align:center;font-size:12.5px;margin-top:6px}
+.nick-cost{font-size:12.5px;color:var(--mut);margin:6px 2px 0;line-height:1.55}
+.nick-cost b.ok{color:var(--gold)}.nick-cost b.no{color:#ff7a9e}
+#cfpop{z-index:40}
+#cfmsg{white-space:pre-line}
+.acct-left>span:last-child{display:inline-flex;align-items:center;gap:0;min-width:0}
+#nickbtn{font-size:18px;line-height:1;display:inline-flex;align-items:center;position:relative;top:1px}
+.acct-left{gap:0;padding-left:0}
+.acct-nick{display:inline-flex;align-items:center;min-width:0}
+html.man #nickbtn{top:.3px}
+.acct-left .rk-adm{display:inline-flex!important;align-items:center;vertical-align:middle!important}
+.acct-left .ico{align-self:center}
+
+/* ===== 앞모습 픽토그램 표시 ===== */
+.figsvg .hand{fill:#bff0ff;stroke:none}
+.figsvg .hand.u{fill:none;stroke:#ffd76a;stroke-width:3;stroke-linecap:round}
+.figsvg .knk{stroke:#0d1530;stroke-width:1.1;stroke-linecap:round}
+.figsvg .wa{fill:none;stroke:#7ce0ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 2.5}
+.figsvg .fl{font-size:8.6px;font-weight:800;fill:var(--gold);text-anchor:middle;letter-spacing:-.2px}
+.figsvg .dia{fill:rgba(124,224,255,.22);stroke:#7ce0ff;stroke-width:1.5}
+html.man .figsvg .hand{fill:#ffd9bf}
+html.man .figsvg .wa,html.man .figsvg .dia{stroke:var(--ice)}
+
+/* ===== 초기화 · 관리자 지급 ===== */
+.btn.danger{background:linear-gradient(180deg,#6a1430,#3c0a1c)!important;border-color:#ff5d8f!important;color:#ffd0dd!important}
+.pf-grant{margin-top:4px}
+.pg-quick{display:flex;gap:6px;margin-bottom:8px}
+.pg-quick .btn{flex:1;width:auto;margin:0;padding:8px 4px;font-size:13px}
+
+/* ===== 구간 배지 ===== */
+.bdg{display:inline-block;flex-shrink:0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.bdg.bdg7{filter:drop-shadow(0 0 4px rgba(255,215,90,.8)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.rkb,.pfb{vertical-align:middle;margin-left:5px}
+.rk-row .nm{display:inline-flex;align-items:center}
+.tab .tabb{margin-left:6px;vertical-align:middle}
+.bdg-hero{display:flex;justify-content:center;margin:6px 0 4px}
+.bdg-hero .bdg.big{animation:bdgIn .9s cubic-bezier(.2,1.4,.4,1) both,bdgGlow 2.4s ease-in-out .9s infinite}
+@keyframes bdgIn{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}50%{filter:drop-shadow(0 0 18px rgba(255,230,150,.85))}}
+.bdg-name{text-align:center;font-size:20px;font-weight:900;margin:4px 0}
+.bdg-row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:4px 0}
+.bdg-slot{display:flex;align-items:center;justify-content:center;padding:4px 0;border-radius:10px;border:1px solid transparent;background:rgba(0,0,0,.25);cursor:default}
+.bdg-slot:not(.own) .bdg{filter:grayscale(1) brightness(.45);opacity:.45}
+.bdg-slot.own:not([disabled]){cursor:pointer}
+.bdg-slot.rep{border-color:var(--gold);box-shadow:0 0 10px rgba(232,198,112,.45);background:rgba(232,198,112,.12)}
+@media (prefers-reduced-motion:reduce){.bdg-hero .bdg.big{animation:none}}
 </style>
 <script>
 // ===== 커스텀 벡터 SVG 아이콘 라이브러리 =====
@@ -2069,7 +2129,7 @@ const manAura=()=>{
   for(const id in S.cleared){if(pc[id])continue;const s=flat[id];if(s)a+=auraOf(s,S.cleared[id]<0)}
   return a;
 };
-const totalAura=()=>(MAN_ACTIVE?manAura():Object.keys(S.cleared).reduce((a,id)=>a+(flat[id]?auraOf(flat[id],S.cleared[id]<0):0),0))+(LOG.bonus[MAN_ACTIVE?'m':'r']||0);
+const totalAura=()=>(MAN_ACTIVE?manAura():Object.keys(S.cleared).reduce((a,id)=>a+(flat[id]?auraOf(flat[id],S.cleared[id]<0):0),0))+(LOG.bonus[MAN_ACTIVE?'m':'r']||0)-(LOG.spent[MAN_ACTIVE?'m':'r']||0)+(GRANTS[MAN_ACTIVE?'m':'r']||0);
 const bundleTag=x=>{const us=[...new Set(x.parts.map(p=>p.u))];return us.length===1?x.parts.map(p=>p.v).join('·')+us[0]:x.parts.map(p=>p.v+p.u).join('·')};
 const fmt=x=>x.parts?bundleTag(x):`${x.v}${x.u}`;
 
@@ -2080,12 +2140,15 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const DAYK=['ex','first','rp','reps','secs','boss','push','pull'];
 const newDay=()=>{const o={d:today(),got:[]};DAYK.forEach(k=>o[k]=0);return o};
 function cleanLog(o){
-  const L={cnt:{r:{},m:{}},extra:{},bonus:{r:0,m:0},day:newDay()};
+  const L={cnt:{r:{},m:{}},extra:{},bonus:{r:0,m:0},spent:{r:0,m:0},reset:{r:0,m:0},nickN:0,bsel:{r:-1,m:-1},day:newDay()};
   if(!o||typeof o!=='object')return L;
   ['r','m'].forEach(k=>{
     const c=o.cnt&&o.cnt[k];if(c&&typeof c==='object')for(const i in c){const v=Math.floor(+c[i]);if(v>0)L.cnt[k][i]=v}
     const b=Math.floor(+(o.bonus&&o.bonus[k]));if(b>0)L.bonus[k]=b;
   });
+  ['r','m'].forEach(k=>{const v=Math.floor(+(o.spent&&o.spent[k]));if(v>0)L.spent[k]=v;const t=Math.floor(+(o.reset&&o.reset[k]));if(t>0)L.reset[k]=t});
+  {const v=Math.floor(+o.nickN);if(v>0)L.nickN=Math.min(40,v)}
+  if(o.bsel&&typeof o.bsel==='object')['r','m'].forEach(k=>{const v=Math.floor(+o.bsel[k]);if(v>=0&&v<8)L.bsel[k]=v});
   if(o.extra&&typeof o.extra==='object')for(const n in o.extra){const e=o.extra[n];if(e&&+e.v>0)L.extra[String(n).slice(0,30)]={u:e.u==='초'?'초':'회',v:Math.floor(+e.v)}}
   if(o.day&&o.day.d===L.day.d){DAYK.forEach(k=>L.day[k]=Math.max(0,Math.floor(+o.day[k]||0)));L.day.got=Array.isArray(o.day.got)?o.day.got.filter(x=>typeof x==='string').slice(0,20):[]}
   return L;
@@ -2109,6 +2172,7 @@ function mergeLog(c){
   c=cleanLog(c);dayFresh();
   ['r','m'].forEach(k=>{for(const i in c.cnt[k])LOG.cnt[k][i]=Math.max(LOG.cnt[k][i]||0,c.cnt[k][i]);LOG.bonus[k]=Math.max(LOG.bonus[k],c.bonus[k])});
   for(const n in c.extra){const a=LOG.extra[n];if(!a||a.v<c.extra[n].v)LOG.extra[n]=c.extra[n]}
+  ['r','m'].forEach(k=>{LOG.spent[k]=Math.max(LOG.spent[k],c.spent[k]);LOG.reset[k]=Math.max(LOG.reset[k],c.reset[k])});LOG.nickN=Math.max(LOG.nickN,c.nickN);['r','m'].forEach(k=>{if(LOG.bsel[k]<0&&c.bsel[k]>=0)LOG.bsel[k]=c.bsel[k]});
   if(c.day.d===LOG.day.d){DAYK.forEach(k=>LOG.day[k]=Math.max(LOG.day[k],c.day[k]));c.day.got.forEach(g=>{if(!LOG.day.got.includes(g))LOG.day.got.push(g)})}
   try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG))}catch(e){}
 }
@@ -2189,12 +2253,12 @@ function render(){
   xp.style.background='';xp.style.boxShadow='';
   document.getElementById('hudsmall').innerHTML=`<span></span><span>${n===total?'운명 완전 정복':`달성률 ${(n/total*100).toFixed(1)}%`}</span>`;
 
-  const tabs=document.getElementById('tabs');tabs.innerHTML='';
+  const tabs=document.getElementById('tabs');tabs.innerHTML='';const earnedB=tierBadges();
   TIERS.forEach((t,i)=>{
     const d=document.createElement('div');
     d.className='tab'+(i===curTier?' on':'')+(!unlocked(i*PER_TIER)?' lock':'');
     if(i===curTier)d.style.background=t.color;
-    d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length], '14px')}<span class="tl"><span class="tn">${t.name}</span> <span class="tr">(${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)})</span></span>`;
+    d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length], '14px')}<span class="tl"><span class="tn">${t.name}</span> <span class="tr">(${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)})</span></span>${earnedB.includes(i)?badgeSvg(i,22,'tabb'):''}`;
     d.onclick=()=>{curTier=i;curPage=0;renderGrid()};
     tabs.appendChild(d);
   });
@@ -2526,7 +2590,11 @@ function renderPanel(){
   else if(bg){bg.classList.add('tapdet');bg.onclick=()=>openExDetail(x.n)}
   const finishStage=pen=>{
     TM.quiet=false;
-    S.cleared[s.id]=pen?-Date.now():Date.now();save();syncCloud();
+    const bBefore=tierBadges();
+    S.cleared[s.id]=pen?-Date.now():Date.now();
+    const bNew=tierBadges().filter(b=>!bBefore.includes(b));
+    if(bNew.length){PENDING_BADGE=bNew[bNew.length-1];LOG.bsel[modeK()]=PENDING_BADGE;saveLog()}
+    save();syncCloud();
     dayFresh();LOG.day.first++;if(s.boss)LOG.day.boss++;saveLog();
     const tierEnd=(s.id+1)%PER_TIER===0;
     const kind=!nx||tierEnd?'tier':s.boss?'boss':'normal';
@@ -2758,15 +2826,16 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="6" placeholder="새 닉네임 (최대 6자)"><button class="btn" id="menickok">변경</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="6" placeholder="새 닉네임 (최대 6자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
     document.getElementById('meclose').onclick=()=>pop.classList.remove('show');
     document.getElementById('menickok').onclick=changeNick;
+    document.getElementById('mereset').onclick=resetStages;
     
   }
   drawFree();
-  document.getElementById('menick').value=nick;
+  document.getElementById('menick').value=nick;drawNickCost();
   drawMeAdm();
   const m=document.getElementById('memsg');m.textContent='';
   pop.classList.add('show');
@@ -2783,6 +2852,12 @@ function drawMeAdm(){
     document.getElementById('mecodeok').onclick=enterAdmin;
   }
 }
+const nickCost=()=>1000*Math.pow(2,Math.min(LOG.nickN,20));
+function drawNickCost(){
+  const e=document.getElementById('menickcost');if(!e)return;
+  const c=nickCost(),have=totalAura();
+  e.innerHTML=`변경 비용 <b class="${have>=c?'ok':'no'}">${c.toLocaleString()} MANA</b> · 보유 ${Math.max(0,have).toLocaleString()} MANA<br><small>바꿀 때마다 비용이 2배가 돼요${LOG.nickN?` · 지금까지 ${LOG.nickN}번 변경`:''}</small>`;
+}
 async function changeNick(){
   const nk=document.getElementById('menick').value.trim().slice(0,6);
   if(!nk){meMsg('닉네임을 입력하세요.');return}
@@ -2790,11 +2865,14 @@ async function changeNick(){
   try{
     const {data:ex}=await sb.from('cq_profiles').select('user_id').eq('nickname',nk).maybeSingle();
     if(ex&&ex.user_id!==user.id){meMsg('이미 사용 중인 닉네임입니다.');return}
+    const cost=nickCost();
+    if(totalAura()<cost){meMsg(`MANA가 부족해요. ${cost.toLocaleString()} MANA가 필요해요.`);return}
+    if(!await rzConfirm(`닉네임을 '${nk}'(으)로 바꿀까요?\n${cost.toLocaleString()} MANA가 사용돼요.`,'닉네임 변경'))return;
     const r=await sb.auth.updateUser({data:{nickname:nk}});
     if(r&&r.error)throw r.error;
-    nick=nk;
+    nick=nk;LOG.spent[modeK()]+=cost;LOG.nickN++;saveLog();
     await syncCloud();
-    drawAcct();meMsg('닉네임을 바꿨습니다.',true);
+    drawAcct();render();drawNickCost();meMsg(`닉네임을 바꿨습니다. (${cost.toLocaleString()} MANA 사용)`,true);
   }catch(e){meMsg('닉네임을 바꾸지 못했습니다. 잠시 후 다시 시도하세요.')}
 }
 async function enterAdmin(){
@@ -2839,7 +2917,7 @@ function drawAcct(){
   const a=document.getElementById('acct');
   if(!sb){a.innerHTML=`<span class="acct-left">${icon(SVG.user, '15px')}<span>이세계 방랑자 (서버 미연결)</span></span>`;return}
   if(user){
-    a.innerHTML=`<span class="acct-left">${icon(SVG.sword, '15px')}<span><b id="nickbtn" style="color:var(--ice);cursor:pointer" title="내 정보">${esc(nick)}</b>${ADMIN?admIcon():''}</span></span><span class="acct-btns">${ADMIN?'<button id="adm">관리자 패널</button>':''}<button id="lo">로그아웃</button></span>`;
+    a.innerHTML=`<span class="acct-left"><span class="acct-nick"><b id="nickbtn" style="color:var(--ice);cursor:pointer" title="내 정보">${esc(nick)}</b>${ADMIN?admIcon():''}</span></span><span class="acct-btns">${ADMIN?'<button id="adm">관리자 패널</button>':''}<button id="lo">로그아웃</button></span>`;
     document.getElementById('nickbtn').onclick=openMe;
     if(ADMIN)document.getElementById('adm').onclick=openAdmin;
     document.getElementById('lo').onclick=async()=>{
@@ -2883,6 +2961,7 @@ async function onLogin(u,adm){
   setAdmin(adm===undefined?stored:!!adm);
   if(ADMIN&&adm===undefined)checkCloudAdmin();
   try{const cx=u.user_metadata&&u.user_metadata.cqx;if(cx)mergeLog(cx)}catch(e){}
+  try{applyRemoteReset()}catch(e){}
   nick=String((u.user_metadata&&u.user_metadata.nickname)||(u.email||'user').split('@')[0]).slice(0,6);
   try{
     const {data:p}=await sb.from('cq_progress').select('cleared').eq('user_id',u.id).maybeSingle();
@@ -2896,6 +2975,7 @@ async function onLogin(u,adm){
     CLOUD_MAN=(pm&&pm.done)||null;
     if(CLOUD_MAN&&MAN_ACTIVE)mergeManCloud(CLOUD_MAN);
   }catch(e){}
+  await loadGrants();
   await syncCloud();pushLog();
   if(TM.quiet){curStage=0;curTier=0;curPage=0}
   drawAcct();render();
@@ -3192,13 +3272,146 @@ function openQuests(){
   pop.classList.add('show');
 }
 
+// ===== 프로필 사진: 정사각형으로 잘라 작은 JPEG로 저장 (cq_profiles.avatar) =====
+const AVATARS={};
+const avOk=v=>typeof v==='string'&&v.length<90000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+const tierOfStage=st=>{st=Number(st)||0;const i=Math.min(TIERS.length-1,Math.floor(Math.max(0,st-1)/PER_TIER));return {name:st===0?'이세계 입문자':TIERS[i].name,color:TIERS[i].color}};
+function avHtml(uid,nickname,stage,cls){
+  const c=tierOfStage(stage).color,a=AVATARS[uid];
+  return `<span class="${cls}" style="--c:${c}">${avOk(a)?`<img src="${a}" alt="">`:esc(Array.from(String(nickname||'?'))[0]||'?')}</span>`;
+}
+function makeAvatar(file){
+  return new Promise((res,rej)=>{
+    if(!file||!/^image\//.test(file.type)){rej(new Error('type'));return}
+    const fr=new FileReader();
+    fr.onerror=()=>rej(new Error('read'));
+    fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('img'));im.onload=()=>{
+      const S=160,cv=document.createElement('canvas');cv.width=cv.height=S;const cx=cv.getContext('2d');
+      const m=Math.min(im.width,im.height);cx.fillStyle='#111';cx.fillRect(0,0,S,S);
+      cx.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
+      let q=.85,u=cv.toDataURL('image/jpeg',q);while(u.length>60000&&q>.4){q-=.1;u=cv.toDataURL('image/jpeg',q)}
+      res(u)};im.src=fr.result};
+    fr.readAsDataURL(file);
+  });
+}
+async function saveAvatar(u){
+  if(!sb||!user)return '로그인이 필요해요.';
+  try{
+    await syncCloud();
+    const r=await withTO(sb.from('cq_profiles').update({avatar:u}).eq('user_id',user.id),8000);
+    if(r&&r.error){const m=(r.error.message||'');return /avatar|column/i.test(m)?'서버에 사진 칸(avatar)이 아직 없어요. SQL을 먼저 실행해 주세요.':'사진을 저장하지 못했어요: '+m}
+    if(u)AVATARS[user.id]=u;else delete AVATARS[user.id];
+    document.querySelectorAll(`.rk-row[data-uid="${user.id}"] .rk-av`).forEach(el=>{el.outerHTML=avHtml(user.id,nick,clearedCount(),'rk-av')});
+    drawAcct();
+    return '';
+  }catch(e){return '서버에 연결하지 못했어요.'}
+}
+
+// ===== 단계 정보 초기화 (다른 기기에도 반영) · 관리자 지급 MANA =====
+let GRANTS={r:0,m:0};
+const getJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d}catch(e){return d}};
+const setJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// 다른 기기에서 초기화했으면 이 기기의 해당 모드 기록도 비운다
+function applyRemoteReset(){
+  const seen=getJ('cqResetSeen',{r:0,m:0});let ch=false;
+  ['r','m'].forEach(k=>{
+    if(!(LOG.reset[k]>(seen[k]||0)))return;
+    LOG.cnt[k]={};ch=true;
+    if(k==='r'){const t=MAN_ACTIVE?RZ_SNAP.S:S;t.cleared={};t.pc={};t.rp={};setJ(KEY,t)}
+    else{if(MAN_ACTIVE){S.cleared={};S.pc={};S.rp={};save()}else{MS={cleared:{}};setJ(KEY_M,MS)}CLOUD_MAN=null}
+    seen[k]=LOG.reset[k];
+  });
+  setJ('cqResetSeen',seen);if(ch)setJ(LOG_KEY,LOG);
+}
+async function resetStages(){
+  const mn=isMan()?'사이버펑크':'리제로',n=clearedCount();
+  if(!await rzConfirm(`${mn} 모드의 단계 정보를 초기화할까요?\n깬 단계 ${n}개와 다시 깨기 기록이 모두 지워져요.`,'단계 정보 초기화 (1/3)'))return;
+  if(!await rzConfirm('정말 지울까요?\n지운 기록은 되돌릴 수 없고, 단계로 얻은 MANA도 함께 사라져요.','단계 정보 초기화 (2/3)'))return;
+  if(!await rzConfirm(`마지막 확인이에요.\n지금 바로 ${mn} 모드의 단계 정보를 모두 지울까요?`,'단계 정보 초기화 (3/3)'))return;
+  const k=modeK();
+  LOG.reset[k]=Date.now();LOG.cnt[k]={};
+  const seen=getJ('cqResetSeen',{r:0,m:0});seen[k]=LOG.reset[k];setJ('cqResetSeen',seen);
+  S.cleared={};S.pc={};S.rp={};if(MAN_ACTIVE)CLOUD_MAN=null;
+  save();saveLog();
+  curStage=0;curTier=0;curPage=0;lastGridTier=-1;TM.key='';TM.quiet=true;
+  render();
+  try{await syncCloud();await pushLog()}catch(e){}
+  meMsg('단계 정보를 초기화했어요.',true);
+}
+async function loadGrants(){
+  if(!sb||!user)return;
+  try{
+    const r=await withTO(sb.from('cq_grants').select('mode,amount').eq('user_id',user.id),6000);
+    if(!r||r.error)return;
+    const g={r:0,m:0};(r.data||[]).forEach(x=>{const a=Math.round(+x.amount)||0;if(x.mode==='m')g.m+=a;else g.r+=a});
+    const seen=getJ('cqGrantSeen',{r:0,m:0}),k=modeK(),d=g[k]-(seen[k]||0);
+    GRANTS=g;setJ('cqGrantSeen',g);
+    if(d)qToast(d>0?`관리자가 ${d.toLocaleString()} MANA를 지급했어요!`:`관리자가 ${(-d).toLocaleString()} MANA를 회수했어요`);
+    render();
+  }catch(e){}
+}
+
+// ===== 구간 배지: 한 구간(탭)의 단계를 모두 깨면 그 구간 배지 획득 =====
+const BDG_COL=['#9aa6c4','#7ce0ff','#e8c670','#6ef0c8','#58a6ff','#c77dff','#ff85a1','#ffe082'];
+const BDG_RIM=[['#ffffff','#c9d3e6','#7d889e'],['#ffffff','#c9d3e6','#7d889e'],['#ffffff','#c9d3e6','#7d889e'],['#fff4c2','#f0c24a','#9a6512'],['#fff4c2','#f0c24a','#9a6512'],['#fff4c2','#f0c24a','#9a6512'],['#ffe1ea','#f29bb4','#9c4c66'],['#ffffff','#ffd75a','#b8720c']];
+const mixC=(h,t,a)=>{const p=x=>parseInt(x,16),c=[1,3,5].map(i=>p(h.substr(i,2))),d=t==='w'?[255,255,255]:[8,6,24];return '#'+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,'0')).join('')};
+(function(){
+  const defs=document.querySelector('#admRim')&&document.querySelector('#admRim').parentNode;if(!defs)return;
+  let h='';
+  BDG_COL.forEach((c,i)=>{
+    h+=`<radialGradient id="bdgF${i}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${mixC(c,'w',.55)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${mixC(c,'k',i===7?.45:.6)}"/></radialGradient>`;
+    const r=BDG_RIM[i];h+=`<linearGradient id="bdgR${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${r[0]}"/><stop offset=".45" stop-color="${r[1]}"/><stop offset="1" stop-color="${r[2]}"/></linearGradient>`;
+    h+=`<linearGradient id="bdgT${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixC(c,'k',.25)}"/><stop offset="1" stop-color="${mixC(c,'k',.65)}"/></linearGradient>`;
+  });
+  defs.insertAdjacentHTML('beforeend',h);
+})();
+const bdgPoly=(n,R,rot,cx=32,cy=30)=>Array.from({length:n},(_,k)=>{const a=rot+k*2*Math.PI/n;return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1)}).join(' ');
+const bdgStar=(n,R1,R2,cx=32,cy=30)=>Array.from({length:n*2},(_,k)=>{const a=-Math.PI/2+k*Math.PI/n,R=k%2?R2:R1;return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1)}).join(' ');
+function bdgShape(i){
+  switch(i){
+    case 0:return '<circle cx="32" cy="30" r="19"/>';
+    case 1:return `<polygon points="${bdgPoly(6,21,-Math.PI/2)}"/>`;
+    case 2:return '<path d="M32 8L51 14V29C51 41 43 49 32 54C21 49 13 41 13 29V14Z"/>';
+    case 3:return `<polygon points="${bdgPoly(8,21,-Math.PI/2+Math.PI/8)}"/>`;
+    case 4:return '<path d="M32 6L55 30L32 54L9 30Z"/>';
+    case 5:return `<polygon points="${bdgStar(6,24,15.5)}"/>`;
+    case 6:return '<circle cx="32" cy="30" r="17"/>';
+    default:return '<circle cx="32" cy="30" r="18"/>';
+  }
+}
+function badgeSvg(i,px,cls){
+  if(!(i>=0&&i<8))return '';
+  const shp=bdgShape(i),sc=(k)=>`transform="translate(32 30) scale(${k}) translate(-32 -30)"`;
+  let back='';
+  if(i>=2)back+=`<path d="M22 44L17 61L24 57L29 62L31 47Z" fill="url(#bdgT${i})"/><path d="M42 44L47 61L40 57L35 62L33 47Z" fill="url(#bdgT${i})"/>`;
+  if(i===6)back+=`<path d="M17 23C11 18 6 15 1 14C3 18 5 21 8 23C5 23.5 3 25 2 27C6 28 9 28.5 12 28.5C10 30.5 9 32.5 9 35C12.5 34 15.5 32.5 18 31Z" fill="url(#bdgR6)"/><path d="M47 23C53 18 58 15 63 14C61 18 59 21 56 23C59 23.5 61 25 62 27C58 28 55 28.5 52 28.5C54 30.5 55 32.5 55 35C51.5 34 48.5 32.5 46 31Z" fill="url(#bdgR6)"/>`;
+  if(i===7)back+=`<polygon points="${bdgStar(16,29,20.5)}" fill="url(#bdgR7)" opacity=".95"/><path d="M21 12L24 3L28.5 8.5L32 1L35.5 8.5L40 3L43 12Z" fill="url(#bdgR7)" stroke="#8a560a" stroke-width=".8" stroke-linejoin="round"/><circle cx="32" cy="7.2" r="1.5" fill="#ff5d8f"/>`;
+  const ico=(SVG.tiers[i]||'').replace('<svg ','<svg x="19" y="17" width="26" height="26" color="#fff" ');
+  return `<svg class="bdg ${cls||''} bdg${i}" viewBox="0 -1 64 65" width="${px}" height="${px}" aria-hidden="true">${back}<g fill="url(#bdgR${i})">${shp}</g><g fill="url(#bdgF${i})" ${sc(.84)}>${shp}</g><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" ${sc(.74)}>${shp}</g>${ico}<ellipse cx="25" cy="19" rx="8" ry="4" fill="#fff" opacity=".22" transform="rotate(-25 25 19)"/></svg>`;
+}
+function tierBadges(fl,st,per,tot){
+  fl=fl||flat;st=st||S;per=per||PER_TIER;tot=tot||total;
+  const out=[];
+  for(let i=0;i<TIERS.length&&i<8;i++){const from=i*per,to=Math.min(tot,from+per);if(to<=from)continue;let all=true;for(let k=from;k<to;k++)if(!st.cleared[k]){all=false;break}if(all)out.push(i)}
+  return out;
+}
+function curBadge(){const e=tierBadges(),sel=LOG.bsel[modeK()];return e.includes(sel)?sel:(e.length?e[e.length-1]:-1)}
+let PENDING_BADGE=-1;
+function showBadgePop(i){
+  const pop=mkPop('bdgpop','배지 획득!');pop.style.zIndex=45;
+  const from=i*PER_TIER+1,to=Math.min(total,(i+1)*PER_TIER);
+  pop.querySelector('.pbody').innerHTML=`<div class="bdg-hero">${badgeSvg(i,150,'big')}</div><div class="bdg-name" style="color:${BDG_COL[i]}">${TIERS[i].name} 배지</div><div class="totsum">${from}~${to} 단계를 모두 돌파했어요<br>대표 배지로 설정됐어요 · 랭킹과 프로필에 보여요</div>`;
+  pop.classList.add('show');try{reZeroSound(true)}catch(e){}
+}
+document.getElementById('pc').addEventListener('click',()=>{if(PENDING_BADGE>=0){const i=PENDING_BADGE;PENDING_BADGE=-1;setTimeout(()=>showBadgePop(i),250)}});
+
 // ===== 랭킹 프로필 =====
 function buildStats(){
   const {tot,firsts}=repTotals(),f={push:0,pull:0,dip:0,leg:0,core:0,hold:0};
   for(const n in tot)f[famTot(n,tot[n].u)]+=tot[n].v;
   let rp=0;['r','m'].forEach(k=>{for(const i in LOG.cnt[k])rp+=LOG.cnt[k][i]});
   const rar=[0,0,0,0,0,0];flat.forEach(s=>{const c=clearTimes(s);if(c)rar[rarOf(c)]++});
-  return Object.assign(f,{firsts,rp,rar});
+  return Object.assign(f,{firsts,rp,rar,badges:tierBadges(),badge:curBadge()});
 }
 const agoTxt=t=>{const d=(Date.now()-new Date(t).getTime())/60000;if(!(d>=0))return '';if(d<2)return '방금';if(d<60)return Math.floor(d)+'분 전';if(d<1440)return Math.floor(d/60)+'시간 전';return Math.floor(d/1440)+'일 전'};
 async function openProfile(x,idx,adm){
@@ -3208,8 +3421,10 @@ async function openProfile(x,idx,adm){
   const tname=st===0?'이세계 입문자':TIERS[ti].name;
   const card=(k,v,hi)=>`<div class="totc${hi?' hi':''}"><div class="tk">${k}</div><div class="tv">${v}</div></div>`;
   const draw=(other,stats,upd,loading)=>{
-    let h=`<div class="pf-head"><div class="pf-av" style="--c:${tc}">${esc(Array.from(String(x.nickname||'?'))[0]||'?')}</div><div class="pf-id">
-      <div class="pf-nm">${esc(x.nickname)}${adm?admIcon():''}${mine?'<span class="pf-me">나</span>':''}</div>
+    const pb=mine?curBadge():(stats&&+stats.badge>=0&&+stats.badge<8?+stats.badge:-1);
+    const owned=mine?tierBadges():(stats&&Array.isArray(stats.badges)?stats.badges.filter(b=>b>=0&&b<8):[]);
+    let h=`<div class="pf-head"><div class="pf-avw">${avHtml(x.user_id,x.nickname,x.stage,'pf-av')}${mine?'<button type="button" class="pf-cam" id="pfcam" aria-label="사진 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>':''}</div><div class="pf-id">
+      <div class="pf-nm">${esc(x.nickname)}${pb>=0?badgeSvg(pb,28,'pfb'):''}${adm?admIcon():''}${mine?'<span class="pf-me">나</span>':''}</div>
       <div class="pf-tier" style="color:${tc}">${tname}</div>
       <div class="pf-rank">랭킹 ${idx+1}위${upd?` · 마지막 수련 ${agoTxt(upd)}`:''}</div></div></div>
       <div class="totgrid">${card('MANA',Number(x.aura).toLocaleString(),1)}${card('깬 시련',`${st.toLocaleString()}<small>/${total}</small>`)}${card('달성률',(Math.min(100,st/total*100)).toFixed(1)+'<small>%</small>')}</div>
@@ -3219,10 +3434,45 @@ async function openProfile(x,idx,adm){
       const chips=RAR_NAME.map((n,i)=>i&&r[i]?`<span class="rt${i}">${n} <small>${r[i]}개</small></span>`:'').join('');
       h+=`<h4>누적 기록</h4><div class="totgrid">${card('푸쉬업 계열',(+stats.push||0).toLocaleString()+'<small>회</small>',1)}${card('풀업 계열',(+stats.pull||0).toLocaleString()+'<small>회</small>',1)}${card('버티기',fmtSec(+stats.hold||0))}</div>
         <div class="totsum">딥스 <b>${(+stats.dip||0).toLocaleString()}</b>회 · 하체 <b>${(+stats.leg||0).toLocaleString()}</b>회 · 코어 <b>${(+stats.core||0).toLocaleString()}</b>회<br>첫 돌파 종목 <b>${(+stats.firsts||0).toLocaleString()}</b>개 · 다시 깨기 <b>${(+stats.rp||0).toLocaleString()}</b>번</div>
+        <h4>배지 <small style="color:var(--mut);font-weight:700">${owned.length}/8${mine&&owned.length>1?' · 눌러서 대표 배지 바꾸기':''}</small></h4><div class="bdg-row">${BDG_COL.map((c,i)=>`<button type="button" class="bdg-slot${owned.includes(i)?' own':''}${i===pb?' rep':''}" data-b="${i}" ${mine&&owned.includes(i)?'':'disabled'} title="${esc(TIERS[i]?TIERS[i].name:'')}">${badgeSvg(i,40)}</button>`).join('')}</div>
         <h4>완료 등급</h4><div class="rarleg">${chips||'<span style="border:0;color:var(--mut);font-weight:700">아직 다시 깬 시련이 없어요</span>'}</div>`;
     }else if(!loading)h+=`<div class="totsum" style="margin-top:8px">자세한 누적 기록은 이 사람이 새 버전에서 시련을 한 번 깨면 보여요</div>`;
+    if(ADMIN&&sb&&user)h+=`<h4>관리자 · MANA 지급</h4><div class="pf-grant"><div class="pg-quick">${[1000,10000,100000].map(a=>`<button type="button" class="btn ghost sm" data-a="${a}">+${a.toLocaleString()}</button>`).join('')}</div><div class="merow"><input class="inp" id="pgamt" type="number" inputmode="numeric" placeholder="직접 입력 (빼려면 -)"><button class="btn" id="pgok">지급</button></div><div class="pf-msg" id="pgmsg"></div></div>`;
+    if(mine)h+=`<div class="pf-photo"><button type="button" class="btn ghost sm" id="pfpick">${avOk(AVATARS[x.user_id])?'사진 바꾸기':'사진 추가'}</button>${avOk(AVATARS[x.user_id])?'<button type="button" class="btn ghost sm" id="pfdel">사진 지우기</button>':''}<input type="file" id="pffile" accept="image/*" hidden></div><div class="pf-msg" id="pfmsg"></div>`;
     body.innerHTML=h;
+    if(mine)body.querySelectorAll('.bdg-slot.own').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();draw(curOther,curStats,curUpd,false);document.querySelectorAll(`.rk-row[data-uid="${user.id}"] .rkb`).forEach(el=>{el.outerHTML=badgeSvg(curBadge(),22,'rkb')})});
+    if(ADMIN&&sb&&user){
+      const gm=(t,ok)=>{const m=document.getElementById('pgmsg');if(m){m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}};
+      const give=async amt=>{
+        amt=Math.round(Number(amt));
+        if(!amt||Math.abs(amt)>100000000){gm('0이 아닌 1억 이하의 숫자를 입력하세요.');return}
+        if(!await rzConfirm(`${x.nickname}님에게 ${Math.abs(amt).toLocaleString()} MANA를 ${amt>0?'지급':'회수'}할까요?`,amt>0?'MANA 지급':'MANA 회수'))return;
+        gm('처리 중…',true);
+        let r;try{r=await withTO(sb.from('cq_grants').insert({user_id:x.user_id,mode:modeK(),amount:amt}),8000)}catch(e){gm('서버에 연결하지 못했어요.');return}
+        if(r&&r.error){const m=String(r.error.message||'')+' '+String(r.error.code||'');gm(/schema cache|does not exist|42P01|PGRST205/i.test(m)?'서버에 cq_grants 표가 없어요. SQL을 먼저 실행해 주세요.':/row-level|42501|permission/i.test(m)?'서버 관리자 권한이 없어요. (cq_admins에 등록돼 있어야 해요)':'지급하지 못했어요: '+m.trim());return}
+        const tb=MAN_ACTIVE?'cq_profiles_man':'cq_profiles';x.aura=Number(x.aura||0)+amt;
+        try{await withTO(sb.from(tb).update({aura:x.aura}).eq('user_id',x.user_id),6000)}catch(e){}
+        document.querySelectorAll(`.rk-row[data-uid="${x.user_id}"] .au`).forEach(el=>{el.textContent=x.aura.toLocaleString()+' MANA'});
+        if(mine){await loadGrants();await syncCloud()}
+        draw(curOther,curStats,curUpd,false);
+        gm(`${Math.abs(amt).toLocaleString()} MANA를 ${amt>0?'지급':'회수'}했어요.`,true);
+      };
+      body.querySelectorAll('.pg-quick button').forEach(b=>b.onclick=()=>give(b.dataset.a));
+      document.getElementById('pgok').onclick=()=>give(document.getElementById('pgamt').value);
+    }
+    if(mine){
+      const fi=document.getElementById('pffile'),msg=(t,ok)=>{const m=document.getElementById('pfmsg');if(m){m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}};
+      const pick=()=>{fi.value='';fi.click()};
+      document.getElementById('pfpick').onclick=pick;document.getElementById('pfcam').onclick=pick;
+      fi.onchange=async()=>{const f=fi.files[0];if(!f)return;msg('사진 올리는 중…',true);
+        let u;try{u=await makeAvatar(f)}catch(e){msg('이 파일은 사진으로 쓸 수 없어요.');return}
+        const er=await saveAvatar(u);if(er){msg(er);return}
+        draw(curOther,curStats,curUpd,false);msg('프로필 사진을 바꿨어요.',true)};
+      const del=document.getElementById('pfdel');
+      if(del)del.onclick=async()=>{const er=await saveAvatar(null);if(er){msg(er);return}draw(curOther,curStats,curUpd,false);msg('사진을 지웠어요.',true)};
+    }
   };
+  let curOther=null,curStats=mine?buildStats():null,curUpd=null;
   draw(null,mine?buildStats():null,null,true);pop.classList.add('show');
   if(!sb){draw(null,mine?buildStats():null,null,false);return}
   try{
@@ -3230,7 +3480,9 @@ async function openProfile(x,idx,adm){
     const [a,b]=await Promise.all([sb.from(tA).select('*').eq('user_id',x.user_id).maybeSingle(),sb.from(tB).select('*').eq('user_id',x.user_id).maybeSingle()]);
     if(pop.dataset.uid!==x.user_id)return;
     const ra=a&&!a.error?a.data:null,rb=b&&!b.error?b.data:null;
-    draw(rb,mine?buildStats():(ra&&ra.stats)||null,ra&&ra.updated_at,false);
+    if(ra&&avOk(ra.avatar))AVATARS[x.user_id]=ra.avatar;
+    curOther=rb;curStats=mine?buildStats():(ra&&ra.stats)||null;curUpd=ra&&ra.updated_at;
+    draw(rb,curStats,curUpd,false);
   }catch(e){if(pop.dataset.uid===x.user_id)draw(null,mine?buildStats():null,null,false)}
 }
 
@@ -3257,11 +3509,11 @@ async function rkOpen(){
     ls.innerHTML=`<div style="color:var(--mut);font-size:13px;line-height:1.6">서버가 연결되지 않았습니다.<br><br>보유 MANA: <b style="color:var(--ice)">${totalAura().toLocaleString()}</b> (${clearedCount()} 시련)</div>`;
     return;
   }
-  me.innerHTML=user?`<span>내 기사명: <b style="color:var(--ice)">${esc(nick)}</b></span>`:`<span>로그인하면 왕선 랭킹에 등록됩니다.</span><button id="rklogin">로그인</button>`;
+  me.innerHTML=user?'':`<span>로그인하면 왕선 랭킹에 등록됩니다.</span><button id="rklogin">로그인</button>`;
   const lb=document.getElementById('rklogin');
   if(lb)lb.onclick=()=>{pop.classList.remove('show');openAuth('in')};
   ls.innerHTML='<div style="color:var(--mut);font-size:13px">마나 측정 중…</div>';
-  await Promise.race([syncCloud(),new Promise(r=>setTimeout(r,2500))]);
+  await Promise.race([loadGrants().then(syncCloud),new Promise(r=>setTimeout(r,3000))]);
   try{
     const data=await Promise.race([
       rkFetch(),
@@ -3275,10 +3527,19 @@ async function rkOpen(){
     if(user){if(ADMIN)adminIds.add(user.id);else adminIds.delete(user.id)}
     const rankIcon = i => i+1;
     const admBadge = id => adminIds.has(id)?'<span class="rk-adm" title="관리자">'+ADM_SVG+'</span>':'';
+    const RB={};try{const ids=top.map(x=>x.user_id).filter(Boolean);if(ids.length){const br=await withTO(sb.from(MAN_ACTIVE?'cq_profiles_man':'cq_profiles').select('user_id,stats').in('user_id',ids),6000);if(br&&!br.error)(br.data||[]).forEach(p=>{const b=p.stats&&+p.stats.badge;if(b>=0&&b<8)RB[p.user_id]=b})}}catch(e){}
+    if(user)RB[user.id]=curBadge();
+    try{const ids=top.map(x=>x.user_id).filter(Boolean);if(ids.length){const ar=await withTO(sb.from('cq_profiles').select('user_id,avatar').in('user_id',ids),6000);if(ar&&!ar.error)(ar.data||[]).forEach(p=>{if(avOk(p.avatar))AVATARS[p.user_id]=p.avatar;else delete AVATARS[p.user_id]})}}catch(e){}
     ls.onclick=e=>{const r=e.target.closest('.rk-row[data-i]');if(!r)return;const x=top[+r.dataset.i];if(x)openProfile(x,+r.dataset.i,adminIds.has(x.user_id))};
-    ls.innerHTML=top.length?top.map((x,i)=>`<div class="rk-row${user&&x.user_id===user.id?' me':''}" data-i="${i}"><span class="rk-num">${rankIcon(i)}</span><span class="nm">${esc(x.nickname)}${admBadge(x.user_id)}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
+    ls.innerHTML=top.length?top.map((x,i)=>`<div class="rk-row${user&&x.user_id===user.id?' me':''}" data-i="${i}" data-uid="${esc(x.user_id)}"><span class="rk-num">${rankIcon(i)}</span>${avHtml(x.user_id,x.nickname,x.stage,'rk-av')}<span class="nm">${esc(x.nickname)}${RB[x.user_id]>=0?badgeSvg(RB[x.user_id],22,'rkb'):''}${admBadge(x.user_id)}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
   }catch(e){
-    ls.innerHTML='<div style="color:#ff7a9e;font-size:13px">랭킹을 불러오지 못했습니다.'+(MAN_ACTIVE?'<br><span style="color:var(--mut);font-size:12px">서버에 cq_profiles_man 표가 없으면 먼저 만들어야 해요.</span>':'')+'</div><button class="btn ghost sm" id="rkretry">다시 시도</button>';
+    const tb=MAN_ACTIVE?'cq_profiles_man':'cq_profiles',raw=String((e&&(e.message||e.details))||e||''),code=String((e&&e.code)||'');
+    let why;
+    if(/TIMEOUT/.test(raw))why='서버 응답이 없어요. 잠시 후 다시 시도해 주세요.';
+    else if(/schema cache|does not exist|42P01|PGRST205|PGRST106/i.test(raw+' '+code))why=`서버에서 ${tb} 표를 찾지 못했어요. 표를 만들었다면 SQL Editor에서 notify pgrst, 'reload schema'; 를 실행해 주세요.`;
+    else if(/permission denied|42501|row-level security/i.test(raw+' '+code))why=`${tb} 표를 읽을 권한이 없어요. grant와 읽기 정책(select)을 확인해 주세요.`;
+    else why='서버 오류가 났어요.';
+    ls.innerHTML='<div style="color:#ff7a9e;font-size:13px;line-height:1.55">랭킹을 불러오지 못했습니다.<br><span style="color:var(--mut);font-size:12px">'+esc(why)+'</span>'+(raw?'<br><span style="color:var(--mut);font-size:11px;opacity:.8">서버 응답: '+esc((code?code+' · ':'')+raw).slice(0,200)+'</span>':'')+'</div><button class="btn ghost sm" id="rkretry">다시 시도</button>';
     document.getElementById('rkretry').onclick=rkOpen;
   }
 }
@@ -3377,7 +3638,9 @@ function figTick(now){
   document.querySelectorAll('svg.figsvg[data-fa]').forEach(sv=>{
     if(!sv.getClientRects().length)return;
     const an=FIG_ANIM[sv.dataset.fa];if(!an)return;live++;
-    const [A,B]=an,dur=(an[2]||1.8)*1000,ph=((now-FIG_T0)%dur)/dur,k=(1-Math.cos(ph*2*Math.PI))/2;
+    const A=an[0],mir=an[3]==='mirror',dur=(an[2]||1.8)*1000*(mir?2:1),ph=((now-FIG_T0)%dur)/dur;
+    if(mir&&!an.C){const m=P=>P&&P.map(p=>Array.isArray(p[0])?m(p):[240-p[0],p[1]]);an.C={h:[240-an[1].h[0],an[1].h[1]],b:m(an[1].b),n:m(an[1].n),f:m(an[1].f)}}
+    const seg=mir&&ph>=.5,loc=mir?(ph*2)%1:ph,k=(1-Math.cos(loc*2*Math.PI))/2,B=seg?an.C:an[1];
     const pick=(P,key)=>key==='b'?P.b:((key[0]==='n'?P.n:P.f)||[])[+key.slice(1)];
     sv.querySelectorAll('[data-k]').forEach(el=>{
       const a=pick(A,el.dataset.k);let b=pick(B,el.dataset.k);if(!a)return;if(!b||b.length!==a.length)b=a;
@@ -3412,25 +3675,49 @@ function figSvg(key,opt){
   return `${open}<g class="fhold">${body}</g>${watch}</svg>`;
 }
 
+
+// ===== 앞에서 본 픽토그램: 손 간격·그립·한 팔 동작이 보이게 (풀업·푸쉬업 변형) =====
+// 팔(위팔 20 + 아래팔 18)·몸통·다리 길이를 고정해 실제 비율로 계산한 자세
+(function(){
+  const arrow=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}M${x1+5} ${y-3}L${x1} ${y}L${x1+5} ${y+3}M${x2-5} ${y-3}L${x2} ${y}L${x2-5} ${y+3}" class="wa"/>`;
+  const label=t=>`<text x="120" y="138.6" class="fl">${t}</text>`;
+  const top=t=>`<text x="120" y="12" class="fl">${t}</text>`;
+  const over=xs=>xs.map(x=>`<rect x="${x-4.5}" y="15.5" width="9" height="8" rx="3.5" class="hand"/><path d="M${x-3} 17.2v5M${x} 17.2v5M${x+3} 17.2v5" class="knk"/>`).join('');
+  const under=xs=>xs.map(x=>`<path d="M${x-5} 17c0 7 10 7 10 0" class="hand u"/>`).join('');
+  const gnd=xs=>xs.map(x=>`<ellipse cx="${x}" cy="127" rx="5" ry="2.4" class="hand"/>`).join('');
+  const bar=(a,b)=>`<line x1="${a}" y1="20" x2="${b}" y2="20" class="bar"/>`;
+  const G={"pullfront":[{"h":[120,43.1],"b":[[120,55.1],[120,88.1]],"n":[[[108,56.1],[132,56.1]],[[108,56.1],[99.7,37.9],[98,20]],[[132,56.1],[140.3,37.9],[142,20]],[[113,122.1],[120,88.1],[127,122.1]]]},{"h":[120,14],"b":[[120,26],[120,59]],"n":[[[108,27],[132,27]],[[108,27],[90.3,36.3],[98,20]],[[132,27],[149.7,36.3],[142,20]],[[113,93],[120,59],[127,93]]]},1.9,0],"widepull":[{"h":[120,31.9],"b":[[120,43.9],[120,76.9]],"n":[[[108,44.9],[132,44.9]],[[108,44.9],[91.1,34.1],[80,20]],[[132,44.9],[148.9,34.1],[160,20]],[[113,110.9],[120,76.9],[127,110.9]]]},{"h":[120,14],"b":[[120,26],[120,59]],"n":[[[108,27],[132,27]],[[108,27],[89.7,35.1],[80,20]],[[132,27],[150.3,35.1],[160,20]],[[113,93],[120,59],[127,93]]]},1.9,0],"chinup":[{"h":[120,44.5],"b":[[120,56.5],[120,89.5]],"n":[[[108,57.5],[132,57.5]],[[108,57.5],[104.9,37.7],[108,20]],[[132,57.5],[135.1,37.7],[132,20]],[[113,123.5],[120,89.5],[127,123.5]]]},{"h":[120,14],"b":[[120,26],[120,59]],"n":[[[108,27],[132,27]],[[108,27],[90.1,18.1],[108,20]],[[132,27],[149.9,18.1],[132,20]],[[113,93],[120,59],[127,93]]]},1.9,0],"archerpull":[{"h":[120,37.4],"b":[[120,49.4],[120,82.4]],"n":[[[108,50.4],[132,50.4]],[[108,50.4],[94.0,36.1],[86,20]],[[132,50.4],[146.0,36.1],[154,20]],[[113,116.4],[120,82.4],[127,116.4]]]},{"h":[136,16],"b":[[136,28],[136,61]],"n":[[[124,29],[148,29]],[[124,29],[104.0,24.3],[86,20]],[[148,29],[167.8,31.5],[154,20]],[[129,95],[136,61],[143,95]]]},1.7,1],"russianpull":[{"h":[122,40.9],"b":[[122,52.9],[122,85.9]],"n":[[[110,53.9],[134,53.9]],[[110,53.9],[98.8,37.4],[94,20]],[[134,53.9],[145.2,37.4],[150,20]],[[115,119.9],[122,85.9],[129,119.9]]]},{"h":[138,16],"b":[[138,28],[138,61]],"n":[[[126,29],[150,29]],[[126,29],[106.4,33.0],[94,20]],[[150,29],[168.0,20.3],[150,20]],[[131,95],[138,61],[145,95]]]},1.7,1],"onepull":[{"h":[120,43.1],"b":[[120,55.1],[120,88.1]],"n":[[[108,56.1],[132,56.1]],[[132,56.1],[129.8,36.2],[122,20]],[[108,56.1],[105,75.1],[106,92.1]],[[113,122.1],[120,88.1],[127,122.1]]]},{"h":[121,14],"b":[[121,26],[121,59]],"n":[[[109,27],[133,27]],[[133,27],[134.5,7.1],[122,20]],[[109,27],[104,45],[107,61]],[[114,93],[121,59],[128,93]]]},2,0],"diamondpush":[{"h":[120,76.0],"b":[[108,89.0],[132,89.0]],"n":[[[108,89.0],[108.1,109.0],[114,126]],[[132,89.0],[131.9,109.0],[126,126]]],"f":[[[120,89.0],[120,111.0]],[[113,125],[120,111.0],[127,125]]]},{"h":[120,98],"b":[[108,111],[132,111]],"n":[[[108,111],[96.0,127.0],[114,126]],[[132,111],[144.0,127.0],[126,126]]],"f":[[[120,111],[120,116]],[[113,125],[120,116],[127,125]]]},1.7,0],"widepush":[{"h":[120,82.6],"b":[[108,95.6],[132,95.6]],"n":[[[108,95.6],[94.0,109.9],[86,126]],[[132,95.6],[146.0,109.9],[154,126]]],"f":[[[120,95.6],[120,116]],[[113,125],[120,116],[127,125]]]},{"h":[120,100],"b":[[108,113],[132,113]],"n":[[[108,113],[88.6,108.2],[86,126]],[[132,113],[151.4,108.2],[154,126]]],"f":[[[120,113],[120,116]],[[113,125],[120,116],[127,125]]]},1.7,0],"archerpush":[{"h":[120,81.3],"b":[[108,94.3],[132,94.3]],"n":[[[108,94.3],[94.8,109.3],[88,126]],[[132,94.3],[145.2,109.3],[152,126]]],"f":[[[120,94.3],[120,116]],[[113,125],[120,116],[127,125]]]},{"h":[134,103],"b":[[122,116],[146,116]],"n":[[[122,116],[102.0,114.7],[88,126]],[[146,116],[166.0,114.6],[152,126]]],"f":[[[134,116],[120,116]],[[113,125],[120,116],[127,125]]]},1.6,1],"onepush":[{"h":[120,76.4],"b":[[108,89.4],[132,89.4]],"n":[[[132,89.4],[130.9,109.4],[124,126]],[[108,89.4],[111,101.4],[120,97.4]]],"f":[[[120,89.4],[120,111.4]],[[100,125],[120,111.4],[140,125]]]},{"h":[120,98],"b":[[108,111],[132,111]],"n":[[[132,111],[141.8,128.4],[124,126]],[[108,111],[111,123],[120,119]]],"f":[[[120,111],[120,116]],[[100,125],[120,116],[140,125]]]},2,0]};
+  const PR={pullfront:()=>bar(40,200)+over([98,142])+arrow(98,142,8)+label('어깨너비 · 오버핸드 (손등이 나를 향하게)'),
+    widepull:()=>bar(40,200)+over([80,160])+arrow(80,160,8)+label('넓게 (어깨너비의 약 1.5배) · 오버핸드'),
+    chinup:()=>bar(60,180)+under([108,132])+arrow(103,137,8)+label('좁게 · 언더핸드 (손바닥이 나를 향하게)'),
+    archerpull:()=>bar(40,200)+over([86,154])+arrow(86,154,8)+label('넓게 · 한 팔로 당기고 반대 팔은 곧게 펴기'),
+    russianpull:()=>bar(50,190)+over([94])+under([150])+arrow(94,150,8)+label('한 손은 오버, 한 손은 언더 · 한쪽으로 기울여 당기기'),
+    onepull:()=>bar(70,170)+over([122])+label('한 손으로 · 반대 손은 몸 옆에'),
+    diamondpush:()=>`<polygon points="120,119 127,125.5 120,132 113,125.5" class="dia"/>`+gnd([112,128])+top('두 손을 모아 다이아몬드 · 가슴 바로 아래'),
+    widepush:()=>gnd([86,154])+arrow(86,154,134)+top('넓게 (어깨너비의 약 1.5배)'),
+    archerpush:()=>gnd([88,152])+top('넓게 · 한 팔만 굽히고 반대 팔은 곧게'),
+    onepush:()=>gnd([124])+top('한 팔로 · 반대 손은 등 뒤, 다리는 넓게')};
+  for(const k in G){const [A,B,d,m]=G[k];FIG_ANIM[k]=[A,B,d,m?'mirror':0];FIGS[k]={head:A.h,body:A.b,near:A.n,far:A.f||[],props:PR[k]()}}
+})();
 // 종목별: [그림키, 옵션, 설명, 핵심 포인트 3개]
 const EXINFO={
 '무릎 푸쉬업':['kneepush',{}, '후후, 처음엔 무릎부터 가자. 가슴·어깨·팔 뒤쪽에 기본기를 심어 주는 쉬운 푸쉬업이야.',['머리부터 무릎까지 일직선, 알았지?', '팔꿈치는 몸에서 45°쯤 벌리고', '가슴이 바닥에 닿을 듯 내려가 봐']],
 '푸쉬업':['pushup',{}, '있잖아, 이게 맨몸 운동의 시작이야. 가슴, 어깨, 삼두를 한꺼번에 불태우는 기본 중의 기본.',['엉덩이가 처지면 반칙이야', '손은 어깨보다 살짝 넓게', '내려갈 때 들이쉬고, 올라올 때 펑 내쉬기']],
-'다이아몬드 푸쉬업':['pushup',{}, '손을 가슴 아래에 모아 다이아몬드를 만드는 푸쉬업이야. 삼두랑 가슴 안쪽이 확 타오를걸?',['엄지와 검지로 마름모 만들기', '팔꿈치는 몸에 딱 붙여서', '손목이 아프면 간격을 조금 넓혀도 돼']],
+'다이아몬드 푸쉬업':['diamondpush',{}, '손을 가슴 아래에 모아 다이아몬드를 만드는 푸쉬업이야. 삼두랑 가슴 안쪽이 확 타오를걸?',['엄지와 검지로 마름모 만들기', '팔꿈치는 몸에 딱 붙여서', '손목이 아프면 간격을 조금 넓혀도 돼']],
 '디클라인 푸쉬업':['declpush',{}, '발을 높이 올려서 밀어 봐. 어깨 앞쪽이랑 윗가슴에 더 짜릿한 부하가 걸려.',['발 높이는 조금씩 올리기', '허리가 꺾이지 않게 배에 힘!', '시선은 손 앞쪽 바닥']],
-'아처 푸쉬업':['pushup',{}, '한쪽 팔은 굽히고, 반대쪽은 옆으로 쭉. 원암 푸쉬업으로 가는 두근두근한 징검다리야.',['편 팔은 균형만 잡아 주기', '굽히는 팔에 체중을 몰아 싣기', '양쪽 똑같이 해야 공평하지?']],
+'아처 푸쉬업':['archerpush',{}, '한쪽 팔은 굽히고, 반대쪽은 옆으로 쭉. 원암 푸쉬업으로 가는 두근두근한 징검다리야.',['편 팔은 균형만 잡아 주기', '굽히는 팔에 체중을 몰아 싣기', '양쪽 똑같이 해야 공평하지?']],
 '벽 핸드스탠드 푸쉬업':['handstand',{wall:1}, '벽에 기대서 거꾸로 선 채로 팔을 굽혔다 펴는 거야. 어깨가 폭발하는 기분을 알게 될걸?',['벽에서 손은 한 뼘 떨어뜨리고', '머리가 바닥에 닿기 직전까지 내려가기', '어깨를 귀 쪽으로 밀어 올리듯이']],
-'원암 푸쉬업':['pushup',{one:1}, '한 팔로 하는 푸쉬업. 발을 넓게 벌리고, 몸이 돌아가지 않게 버텨 봐. 후후, 쉽진 않을걸?',['발은 어깨보다 넓게', '반대 손은 등 뒤나 허리 위에', '골반이 돌아가지 않게 코어 꽉!']],
+'원암 푸쉬업':['onepush',{}, '한 팔로 하는 푸쉬업. 발을 넓게 벌리고, 몸이 돌아가지 않게 버텨 봐. 후후, 쉽진 않을걸?',['발은 어깨보다 넓게', '반대 손은 등 뒤나 허리 위에', '골반이 돌아가지 않게 코어 꽉!']],
 '프리 핸드스탠드 푸쉬업':['handstand',{}, '벽 없이 하는 물구나무 푸쉬업. 균형도, 힘도 전부 필요한 아슬아슬한 동작이야.',['몸을 한 줄로 단단히 고정', '손가락으로 바닥을 눌러 균형 잡기', '넘어질 땐 안전하게 빠지는 연습부터']],
-'네거티브 풀업':['pullup',{}, '올라가는 건 잠깐 반칙해도 좋아. 대신 내려올 땐 아주 천천히, 끝까지 놓지 말고 버텨 줘.',['점프나 발판으로 올라가서 시작', '3~5초 동안 천천히 내려오기', '어깨를 귀에서 멀리 내리기']],
-'풀업':['pullup',{}, '봉에 매달려서 턱을 봉 위로 끌어올리는 거야. 등 운동의 왕이지. 매달린 네 모습, 꽤 멋질걸?',['반동은 쓰지 말고 어깨부터 당기기', '가슴을 봉 쪽으로 내밀듯이', '내려올 때 팔을 끝까지 펴기']],
-'와이드 풀업':['pullup',{}, '어깨보다 훨씬 넓게 잡는 풀업이야. 날개 같은 광배근 바깥쪽이 제일 좋아해.',['손 간격은 어깨너비의 1.5배쯤', '팔꿈치를 아래·옆으로 끌어내리기', '어깨가 아프면 간격을 줄여 줘']],
-'아처풀업':['pullup',{one:1}, '한 팔로 당기고, 다른 팔은 옆으로 뻗어서 균형만 잡아 줘. 한손 풀업으로 가는 길이야.',['당기는 팔에 체중 대부분 싣기', '편 팔은 살짝 거들기만', '양쪽 똑같이']],
-'러시안풀업':['pullup',{one:1}, '손을 위아래로 엇갈려 잡고 몸을 한쪽으로 기울여 당기는 풀업이야. 한손 풀업 준비 운동이지.',['위쪽 손으로 주로 당기기', '턱이 봉 옆을 스치듯 지나가게', '좌우 번갈아서']],
+'네거티브 풀업':['pullfront',{}, '올라가는 건 잠깐 반칙해도 좋아. 대신 내려올 땐 아주 천천히, 끝까지 놓지 말고 버텨 줘.',['점프나 발판으로 올라가서 시작', '3~5초 동안 천천히 내려오기', '어깨를 귀에서 멀리 내리기']],
+'풀업':['pullfront',{}, '봉에 매달려서 턱을 봉 위로 끌어올리는 거야. 등 운동의 왕이지. 매달린 네 모습, 꽤 멋질걸?',['반동은 쓰지 말고 어깨부터 당기기', '가슴을 봉 쪽으로 내밀듯이', '내려올 때 팔을 끝까지 펴기']],
+'와이드 풀업':['widepull',{}, '어깨보다 훨씬 넓게 잡는 풀업이야. 날개 같은 광배근 바깥쪽이 제일 좋아해.',['손 간격은 어깨너비의 1.5배쯤', '팔꿈치를 아래·옆으로 끌어내리기', '어깨가 아프면 간격을 줄여 줘']],
+'아처풀업':['archerpull',{}, '한 팔로 당기고, 다른 팔은 옆으로 뻗어서 균형만 잡아 줘. 한손 풀업으로 가는 길이야.',['당기는 팔에 체중 대부분 싣기', '편 팔은 살짝 거들기만', '양쪽 똑같이']],
+'러시안풀업':['russianpull',{}, '손을 위아래로 엇갈려 잡고 몸을 한쪽으로 기울여 당기는 풀업이야. 한손 풀업 준비 운동이지.',['위쪽 손으로 주로 당기기', '턱이 봉 옆을 스치듯 지나가게', '좌우 번갈아서']],
 '머슬업 네거티브':['muscleup',{}, '봉 위에 올라선 자세에서 천천히 내려오는 연습이야. 서두르면 재미없잖아?',['봉 위 지지 자세에서 시작', '가슴 앞으로 봉을 감싸듯 내려오기', '가장 힘든 전환 구간에서 특히 천천히']],
 '머슬업':['muscleup',{}, '풀업으로 당긴 다음, 몸을 봉 위로 확 올려서 팔을 펴는 폭발적인 동작이야. 성공하면 짜릿할걸?',['당기는 순간 봉을 허리 쪽으로 끌어당기기', '전환 때 손목을 빠르게 돌려 봉 위로', '마지막에 팔을 쭉 펴서 고정']],
-'한손 풀업 네거티브':['pullup',{one:1}, '한 팔로 올라간 자세에서 천천히 내려오는 연습이야. 힘줄에 부담이 크니까 충분히 준비해 줘.',['보조 팔 없이 천천히 내려오기', '어깨가 빠지지 않게 고정', '횟수보다 질이 중요해']],
-'한손 풀업':['pullup',{one:1}, '한 팔만으로 턱을 봉 위로 올리는 거야. 후후, 이걸 해내면 정말 대단한 거야.',['몸이 돌지 않게 코어 긴장', '당기기 전에 어깨부터 내리기', '양쪽 똑같이']],
+'한손 풀업 네거티브':['onepull',{}, '한 팔로 올라간 자세에서 천천히 내려오는 연습이야. 힘줄에 부담이 크니까 충분히 준비해 줘.',['보조 팔 없이 천천히 내려오기', '어깨가 빠지지 않게 고정', '횟수보다 질이 중요해']],
+'한손 풀업':['onepull',{}, '한 팔만으로 턱을 봉 위로 올리는 거야. 후후, 이걸 해내면 정말 대단한 거야.',['몸이 돌지 않게 코어 긴장', '당기기 전에 어깨부터 내리기', '양쪽 똑같이']],
 '한손 머슬업':['muscleup',{one:1}, '한 팔로 하는 머슬업. 맨몸 상체 운동의 정점 중 하나지. 여기까지 온 네가 조금 무서워질 정도야.',['폭발력과 전환 타이밍이 전부', '반대 팔은 몸 가까이 접기', '충분히 워밍업하고, 무리는 금물']],
 '벤치 딥스':['benchdips',{}, '벤치에 손을 짚고 몸을 내렸다 올리는 거야. 삼두를 부담 적게 달궈 주는 기본 딥스.',['어깨가 귀로 올라가지 않게', '팔꿈치는 뒤로 곧게', '엉덩이는 벤치에 바짝']],
 '파라렐 딥스':['dips',{}, '평행봉 위에서 팔을 굽혔다 펴는 거야. 가슴, 삼두, 어깨를 한꺼번에 불태우지.',['몸을 살짝 앞으로 기울이면 가슴이 더 타', '팔꿈치는 몸 가까이', '어깨가 불편하면 깊이를 줄여 줘']],
@@ -3622,8 +3909,8 @@ const AUTOFIG_RULES=[
  [/원레그/,'leverone'],[/스트래들/,'leverstr'],[/텍|터크|tuck/,'levertuck'],[/레버/,'lever'],
  [/머슬업/,'muscleup'],[/로우/,'row'],
  [/파이크|힌두|v푸쉬/,'pike'],
- [/푸쉬/,null,n=>/무릎/.test(n)?['kneepush',{}]:/디클라인/.test(n)?['declpush',{}]:/인클라인|벽푸쉬|벤치푸쉬/.test(n)?['incline',{}]:/원암|한팔|아처/.test(n)?['pushup',{one:1}]:['pushup',{}]],
- [/풀업|친업|턱걸이/,null,n=>/아처|러시안|한팔|원암/.test(n)?['pullup',{one:1}]:['pullup',{}]],
+ [/푸쉬/,null,n=>/무릎/.test(n)?['kneepush',{}]:/디클라인/.test(n)?['declpush',{}]:/인클라인|벽푸쉬|벤치푸쉬/.test(n)?['incline',{}]:/다이아/.test(n)?['diamondpush',{}]:/아처/.test(n)?['archerpush',{}]:/원암|한팔|한손/.test(n)?['onepush',{}]:/와이드|넓/.test(n)?['widepush',{}]:['pushup',{}]],
+ [/풀업|친업|턱걸이/,null,n=>/친업|언더/.test(n)?['chinup',{}]:/아처/.test(n)?['archerpull',{}]:/러시안/.test(n)?['russianpull',{}]:/한팔|원암|한손/.test(n)?['onepull',{}]:/와이드|넓/.test(n)?['widepull',{}]:['pullfront',{}]],
  [/니업|니레이즈/,'kneeraise'],[/토투|토레이즈/,'toebar'],[/레그레이즈/,'legraise'],
  [/행잉|데드행|매달/,'hang'],[/l싯|lsit|엘싯/,'lsit'],
  [/벤치딥|벤치/,'benchdips'],[/l.*딥/,'lsitdips'],[/딥/,'dips'],
