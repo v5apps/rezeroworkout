@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Workout</title>
+<link rel="manifest" href="manifest.json">
 <script>try{var _t=localStorage.getItem("cqTheme");if(!localStorage.getItem("cqDiff"))localStorage.setItem("cqDiff",_t==="man"?"hard":"easy");if(_t==="man")document.documentElement.classList.add("man");else if(_t==="plain"||!_t)document.documentElement.classList.add("plain")}catch(e){}</script>
 <script id="cqfont">(function(){
 var F=[['','모드 기본',''],
@@ -1741,6 +1742,12 @@ html{transition:none!important}
 #skinbox button[data-s=rz] i{background:linear-gradient(160deg,#1a1430,#0b0818);--sk2:linear-gradient(90deg,#7ce0ff,#b67cff);--sk3:#e8c670}
 #skinbox button.on{border-color:var(--ok,#36c98e);box-shadow:0 0 0 2px rgba(54,201,142,.25)}
 #skinbox button.on::after{content:'✓';position:absolute;right:9px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--ok,#36c98e);color:#fff;font-size:11px;line-height:18px;text-align:center}
+#pushbox{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+#pushbox .ps{flex:1;font-size:12.5px;line-height:1.4;color:var(--mut)}
+#pushbox .ps b{display:block;color:var(--tx,inherit);font-size:13px}
+#pushbox button{flex:0 0 auto;min-width:64px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--border);background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+#pushbox button.on{background:var(--ok,#36c98e);border-color:var(--ok,#36c98e);color:#fff}
+#pushbox button:disabled{opacity:.5}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -3697,7 +3704,7 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>배경 스킨</h4><div id="skinbox"></div><h4>글꼴</h4><div class="merow"><select class="inp" id="mefont" style="margin-top:0"></select></div><div id="mefontpv">가나다라 맨몸운동 퀘스트 ABC 0123</div><h4>닉네임 색</h4><div id="ncbox"></div><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임 (최대 12자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4 class="acsec">계정</h4><div class="merow acsec"><span id="meacct" style="flex:1;font-size:13px;color:var(--ice)"></span><button class="btn" id="melo">로그아웃</button></div><div class="merow acsec" id="meadmrow" data-adm="0"><span style="flex:1;font-size:13px;color:var(--mut)">관리자 패널</span><button class="btn" id="meadmopen">열기</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>배경 스킨</h4><div id="skinbox"></div><h4>채팅 알림</h4><div id="pushbox"></div><h4>글꼴</h4><div class="merow"><select class="inp" id="mefont" style="margin-top:0"></select></div><div id="mefontpv">가나다라 맨몸운동 퀘스트 ABC 0123</div><h4>닉네임 색</h4><div id="ncbox"></div><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임 (최대 12자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4 class="acsec">계정</h4><div class="merow acsec"><span id="meacct" style="flex:1;font-size:13px;color:var(--ice)"></span><button class="btn" id="melo">로그아웃</button></div><div class="merow acsec" id="meadmrow" data-adm="0"><span style="flex:1;font-size:13px;color:var(--mut)">관리자 패널</span><button class="btn" id="meadmopen">열기</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
     document.getElementById('meclose').onclick=()=>pop.classList.remove('show');
@@ -6300,6 +6307,70 @@ function fill(){var b=document.getElementById('skinbox');if(!b||!window.cqSkin)r
   var c=window.cqSkin();[].forEach.call(b.children,function(x){x.classList.toggle('on',x.dataset.s===c)})}
 setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.contains('show'))fill()},400);
 addEventListener('cqskin',fill);
+})();
+</script>
+<script id="pushjs">
+(function(){
+var VAPID='BA1TaiIQcYAk2vEduG5NwIZckdLM8xqldG5ALZveg-jgcc28bXLbfsMthH9aqEjfSmEoru9Q1f2RyeE1GHp2VcE',EP=null,busy=false,tok='';
+var ok=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window)&&(window.isSecureContext||location.protocol==='https:');
+function b64(u){var p='='.repeat((4-u.length%4)%4),r=atob((u+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function on(){try{return localStorage.getItem('cqPush')==='1'}catch(e){return false}}
+function setOn(v){try{localStorage.setItem('cqPush',v?'1':'0')}catch(e){}}
+function SB(){try{return sb}catch(e){return null}}
+function U(){try{return user}catch(e){return null}}
+var regP=null;
+function reg(){if(!ok)return Promise.reject(new Error('unsupported'));if(!regP)regP=navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready});return regP}
+if(ok)reg().catch(function(){});
+async function token(){try{var r=await SB().auth.getSession();tok=r&&r.data&&r.data.session?r.data.session.access_token:''}catch(e){}return tok}
+async function save(sub){var j=sub.toJSON();EP=j.endpoint;var r=await SB().rpc('cq_push_save',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)});if(r&&r.error)throw r.error}
+async function enable(){
+  if(!U()||!SB())throw new Error('로그인이 필요해요');
+  var perm=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+  if(perm!=='granted')throw new Error(perm==='denied'?'알림이 꺼져 있어요. 기기 설정에서 이 앱의 알림을 허용해 주세요':'알림을 허용하지 않았어요');
+  var r=await reg();var sub=await r.pushManager.getSubscription();
+  if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+  await save(sub);setOn(true);active(true);
+}
+async function disable(){
+  setOn(false);
+  try{var r=await reg();var sub=await r.pushManager.getSubscription();if(sub){var ep=sub.toJSON().endpoint;try{await SB().rpc('cq_push_remove',{p_endpoint:ep})}catch(e){}await sub.unsubscribe()}}catch(e){}
+  EP=null;
+}
+// 앱을 보고 있는 동안에는 서버가 이 기기로 알림을 보내지 않게 표시
+function active(vis){
+  if(!on()||!EP||!U())return;
+  var secs=vis?40:0;
+  if(vis){try{SB().rpc('cq_push_active',{p_endpoint:EP,p_secs:secs}).then(function(){},function(){})}catch(e){}token();return}
+  try{fetch(SUPABASE_URL+'/rest/v1/rpc/cq_push_active',{method:'POST',keepalive:true,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(tok||SUPABASE_KEY),'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:EP,p_secs:0})})}catch(e){}
+}
+setInterval(function(){if(!document.hidden)active(true)},20000);
+document.addEventListener('visibilitychange',function(){active(!document.hidden)});
+addEventListener('pagehide',function(){active(false)});
+// 로그인 뒤 기기 등록 다시 맞추기 (계정 바뀜·구독 갱신 대비)
+var lastU=null;
+setInterval(async function(){
+  var u=U();if(!ok||!u||!SB()||!on()||Notification.permission!=='granted')return;
+  if(lastU===u.id&&EP)return;lastU=u.id;
+  try{var r=await reg();var sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});await save(sub);active(!document.hidden)}catch(e){lastU=null}
+},3000);
+// 알림을 눌러 들어오면 채팅 열기
+function openChat(){var n=0,k=0;function isOpen(){var p=document.getElementById('chatpop');return p&&p.classList.contains('show')}(function t(){if(U()&&typeof chOpen==='function'){setTimeout(function go(){if(!isOpen()){try{chOpen()}catch(e){}}if(++k<4)setTimeout(go,1300)},700);return}if(++n<60)setTimeout(t,250)})()}
+if(ok)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='open-chat')openChat()});
+try{var q=new URLSearchParams(location.search);if(q.get('chat')==='1'){q.delete('chat');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);openChat()}}catch(e){}
+// 설정 화면
+function standaloneIOS(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);var sa=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));return {ios:ios,sa:sa}}
+function paint(){
+  var b=document.getElementById('pushbox');if(!b)return;
+  if(!b.children.length){b.innerHTML='<div class="ps"></div><button type="button"></button>';b.querySelector('button').onclick=async function(){if(busy)return;busy=true;var bt=this;bt.disabled=true;var msg='';try{if(on()&&Notification.permission==='granted')await disable();else await enable()}catch(e){msg=(e&&e.message)||String(e);if(/cq_push|function|schema/i.test(msg))msg='서버 준비가 안 됐어요 (cq_push 설정 필요)';setOn(false)}busy=false;bt.disabled=false;paint();if(msg&&typeof qToast==='function')qToast(msg)}}
+  var t=b.querySelector('.ps'),bt=b.querySelector('button'),st=standaloneIOS();
+  var h,d,can=true,isOn=false;
+  if(!ok){can=false;h='사용할 수 없음';d=st.ios&&!st.sa?'홈 화면에 추가한 앱에서만 켤 수 있어요':(!window.isSecureContext?'https 주소에서 열어야 해요':'이 브라우저는 푸시 알림을 지원하지 않아요')}
+  else if(Notification.permission==='denied'){can=false;h='알림 차단됨';d='기기 설정 > 알림에서 이 앱을 허용해 주세요'}
+  else if(!U()){can=false;h='꺼짐';d='로그인하면 켤 수 있어요'}
+  else{isOn=on()&&Notification.permission==='granted';h=isOn?'켜짐':'꺼짐';d=isOn?'앱을 닫아도 새 채팅이 오면 알려 드려요':'앱을 닫아도 새 채팅을 받으려면 켜 주세요'}
+  t.innerHTML='<b>'+h+'</b>'+d;bt.textContent=isOn?'끄기':'켜기';bt.classList.toggle('on',isOn);bt.disabled=!can||busy;
+}
+setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.contains('show'))paint()},500);
 })();
 </script>
 </body>
