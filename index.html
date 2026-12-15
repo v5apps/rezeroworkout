@@ -2185,6 +2185,15 @@ html.man .fsback{color:var(--ice);border-color:color-mix(in srgb,var(--ice) 40%,
   #mepop .me-sec{margin-top:16px}
   #mepop .me-col>:first-child,#mepop .me-col>.me-grp:first-child>.me-sec:first-child{margin-top:0}
 }
+/* 알림 권한 안내 창 */
+#npermpop>.lst.npl{width:min(88vw,360px);max-width:360px;text-align:center;padding:22px 20px 18px}
+#npermpop .np-ic{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(160deg,#5aa2ff,#2f6bff);box-shadow:0 8px 22px rgba(47,107,255,.35)}
+#npermpop .np-ic svg{width:28px;height:28px}
+#npermpop .np-t{margin:0 0 8px!important}
+#npermpop .np-d{font-size:13.5px;line-height:1.55;color:var(--mut);margin-bottom:16px}
+#npermpop .np-d b{color:var(--tx)}
+#npermpop .np-b{display:flex;flex-direction:column;gap:8px}
+#npermpop .np-b .btn{width:100%;margin:0}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -3939,6 +3948,8 @@ function renderPanel(){
     const c2=clearTimes(s),r2=rarOf(c2),up=r2>rarOf(c2-1),nr=RAR_AT[r2+1];
     const sub=nr?`다음 등급 「${RAR_NAME[r2+1]}」까지 ${nr-c2}회 남았어요`:'최고 등급 「신화」 · 몇 번이든 다시 깰 수 있어요';
     popup(up?`「${RAR_NAME[r2]}」 등급 달성 · 제 ${s.id+1}의 시련 돌파 ${c2}회째`:`제 ${s.id+1}의 시련 돌파 · ${c2}번째 클리어`,sub,{aura:g,kind:up?(r2>=4?'tier':'boss'):'normal'});
+    // 다시 깬 경우에도 다음 단계로 선택 이동 (다음이 잠겨 있으면 지금 깰 차례인 단계로)
+    if(nx){const tg=unlocked(nx.id)?nx:(flat[frontierId()]||nx);curStage=tg.id;curTier=tg.ti;curPage=Math.floor((tg.id%PER_TIER)/PAGE)}
     syncCloud();render();setTimeout(checkQuests,800);
   };
   document.getElementById('clr').onclick=()=>{
@@ -6906,6 +6917,43 @@ setInterval(async function(){
 function openChat(){var n=0,k=0;function isOpen(){var p=document.getElementById('chatpop');return p&&p.classList.contains('show')}(function t(){if(U()&&typeof chOpen==='function'){setTimeout(function go(){if(!isOpen()){try{chOpen()}catch(e){}}if(++k<4)setTimeout(go,1300)},700);return}if(++n<60)setTimeout(t,250)})()}
 if(ok)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='open-chat')openChat()});
 try{var q=new URLSearchParams(location.search);if(q.get('chat')==='1'){q.delete('chat');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);openChat()}}catch(e){}
+// 앱을 켤 때마다: 알림 권한이 없으면 허용 창 띄우기 (iOS는 버튼을 눌러야만 권한을 물을 수 있어서 앱 안 창으로 안내)
+var askDone=false;
+function askPop(){
+  var p=document.getElementById('npermpop');if(p)return p;
+  p=document.createElement('div');p.className='pop';p.id='npermpop';p.style.zIndex=60;
+  p.innerHTML='<div class="lst npl"><div class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3 class="np-t"></h3><div class="np-d"></div><div class="np-b"><button type="button" class="btn" id="npok"></button><button type="button" class="btn ghost" id="npno">나중에</button></div></div>';
+  document.body.appendChild(p);
+  p.onclick=function(e){if(e.target===p)p.classList.remove('show')};
+  p.querySelector('#npno').onclick=function(){p.classList.remove('show')};
+  return p;
+}
+function askShow(denied){
+  var p=askPop(),ok2=p.querySelector('#npok'),no=p.querySelector('#npno');
+  p.querySelector('.np-t').textContent=denied?'알림이 꺼져 있어요':'알림을 켜 주세요';
+  p.querySelector('.np-d').innerHTML=denied?'출석·퀘스트 알림과 채팅 알림을 받으려면<br><b>기기 설정 › 알림 › Workout</b>에서 알림을 허용해 주세요':'출석·퀘스트 알림과 새 채팅을<br>잠금화면과 배너로 알려 드려요';
+  ok2.textContent=denied?'확인':'알림 허용하기';no.style.display=denied?'none':'';
+  ok2.onclick=function(){
+    if(denied){p.classList.remove('show');return}
+    ok2.disabled=true;
+    // 버튼을 누른 그 순간에 권한을 물어야 iOS에서 허용 창이 뜸
+    enable().then(function(){p.classList.remove('show');if(typeof qToast==='function')qToast('알림을 켰어요')},function(e){p.classList.remove('show');var m=(e&&e.message)||String(e);if(/cq_push|function|schema/i.test(m))m='서버 준비가 안 됐어요 (cq_push 설정 필요)';if(typeof qToast==='function')qToast(m)}).then(function(){ok2.disabled=false;try{paint()}catch(_){}});
+  };
+  p.classList.add('show');
+}
+function askCheck(){
+  if(askDone||!ok||!U()||!SB())return;
+  if(document.querySelector('#authpop.show,#cfpop.show'))return;
+  askDone=true;
+  var perm=Notification.permission,pref=null;try{pref=localStorage.getItem('cqPush')}catch(e){}
+  if(perm==='granted'){
+    // 권한은 있는데 이 기기 등록이 안 된 경우(설정에서 직접 끈 게 아니면) 조용히 등록
+    if(pref!=='0'&&!on())enable().catch(function(){});
+    return;
+  }
+  askShow(perm==='denied');
+}
+setTimeout(function t(){askCheck();if(!askDone)setTimeout(t,1000)},2500);
 // 설정 화면
 function standaloneIOS(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);var sa=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));return {ios:ios,sa:sa}}
 function paint(){
