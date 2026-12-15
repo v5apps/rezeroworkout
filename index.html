@@ -1987,6 +1987,21 @@ html{transition:none!important}
 .bt-av .av-arm-f{transform-origin:45px 40px}.bt-av .av-arm-b{transform-origin:19px 40px}
 .bt-av .av-leg-f{transform-origin:38px 55px}.bt-av .av-leg-b{transform-origin:26px 55px}
 .bt-av .av-fl{transform-origin:32px 68px}.bt-av .av-st{transform-origin:32px 42px}
+/* 구간 선택·단계 창을 뺀 모든 창: 전체 화면 */
+html body .pop:is(#expop,#exdet,#addpop,#adminpop,#rkpop,#mepop,#chatpop,#totpop,#qpop,#btpop,#btdecopop,#btfight,#profpop){padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .pop:is(#expop,#exdet,#addpop,#adminpop,#rkpop,#mepop,#chatpop,#totpop,#qpop,#btpop,#btdecopop,#btfight,#profpop)>.lst{position:relative;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;border-radius:0!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain;
+  padding-top:calc(max(14px,var(--safe-t,0px)) + 8px)!important;padding-bottom:calc(max(14px,var(--safe-b,0px)) + 12px)!important;
+  padding-left:max(18px,var(--safe-l,0px),calc((100% - 720px) / 2))!important;padding-right:max(18px,var(--safe-r,0px),calc((100% - 720px) / 2))!important;
+  border-left:0!important;border-right:0!important;border-top:0!important;border-bottom:0!important;clip-path:none!important;box-shadow:none!important}
+html body .pop:is(#expop,#exdet,#addpop,#adminpop,#rkpop,#mepop,#chatpop,#totpop,#qpop,#btpop,#btdecopop,#btfight,#profpop)>.lst>h3{padding-left:48px;padding-right:48px}
+.fsx{position:absolute;z-index:6;top:calc(max(14px,var(--safe-t,0px)) + 2px);right:max(12px,var(--safe-r,0px),calc((100% - 744px) / 2));width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--panel2);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.fsx svg{width:18px;height:18px}
+.fsx:active{transform:scale(.92)}
+html body #chatpop>.lst{display:flex!important;flex-direction:column}
+html body #chatpop #chlist{flex:1 1 auto;min-height:0;max-height:none!important}
+html body #rkpop #rklist{max-height:none!important}
+html body #chatpop>.lst>h3 .chcnt{right:0}
+.fsx{display:none!important}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -7173,6 +7188,23 @@ window.openBattle=function(){const pop=hubPop();draw();pop.classList.add('show')
 const bb=document.getElementById('btbtn');if(bb)bb.onclick=()=>openBattle();
 // 로그인 뒤 내 전투 정보 한 번 올리기
 let pubOnce=false;setInterval(()=>{if(!pubOnce&&typeof user!=='undefined'&&user&&sb){pubOnce=true;publish()}},3000);
+})();
+</script>
+<script id="fspop">
+// 전체 화면 창에 닫기 버튼(×) 달기 · Esc로 닫기 (바깥 배경이 없어서 눌러 닫을 곳이 없음)
+(function(){
+var IDS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
+var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function close(p){
+  if(p.id==='btfight'){var c=p.querySelector('#bfclose');if(c){c.click();return}var sk=p.querySelector('#bfskip');if(sk&&!sk.hidden){sk.click();return}}
+  var ev=new MouseEvent('click',{bubbles:true});p.dispatchEvent(ev);
+  setTimeout(function(){if(p.classList.contains('show')){var b=p.querySelector('.pclose');if(b)b.click();else p.classList.remove('show')}},60);
+}
+function arm(){IDS.forEach(function(id){var p=document.getElementById(id);if(!p||p.querySelector(':scope>.fsx'))return;
+  var b=document.createElement('button');b.type='button';b.className='fsx';b.setAttribute('aria-label','닫기');b.innerHTML=X;
+  b.onclick=function(e){e.stopPropagation();close(p)};p.appendChild(b)})}
+// 닫기(×) 버튼은 쓰지 않음 — 왼쪽 끝에서 밀기 · Esc로 닫기
+addEventListener('keydown',function(e){if(e.key!=='Escape')return;var ps=[].slice.call(document.querySelectorAll('.pop.show')).filter(function(p){return IDS.indexOf(p.id)>=0});if(ps.length)close(ps[ps.length-1])});
 })();
 </script>
 </body>
