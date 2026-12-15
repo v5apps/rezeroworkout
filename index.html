@@ -2132,6 +2132,40 @@ html #chatpop #chlist{padding-top:30px!important;-webkit-mask-image:linear-gradi
 html.man .rk-av,html.man .pf-av,html.man .chm .cav,html.man .aadm-av,html.man .me-av,html.man .me-av img{border-radius:50%!important}
 @keyframes rkPed{from{transform:scaleY(0);opacity:0}}
 @keyframes rkPup{from{transform:translateY(14px);opacity:0}}
+/* 패드·가로 폰: 전체 화면 창 왼쪽 위 이전 버튼 */
+.fsbk-w{display:none}
+html.dev-ipad .fsbk-w,html.dev-galaxytab .fsbk-w{display:block}
+@media (orientation:landscape) and (max-height:520px){.fsbk-w{display:block}}
+.fsbk-w{position:sticky;top:0;height:0;z-index:30;pointer-events:none}
+.fsback{position:absolute;left:0;top:0;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;box-sizing:border-box;border-radius:50%;padding:0;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;
+  color:var(--tx);background:color-mix(in srgb,var(--tx) 8%,transparent);border:1px solid color-mix(in srgb,var(--tx) 12%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
+.fsback:active{transform:scale(.9);background:color-mix(in srgb,var(--tx) 16%,transparent)}
+.fsback svg{width:22px;height:22px;margin-left:-2px}
+html.man .fsback{color:var(--ice);border-color:color-mix(in srgb,var(--ice) 40%,transparent)}
+/* 강화 버튼: 꾹 누르기(1초 후 자동 연속 강화) */
+.bt-upbtn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;position:relative;overflow:hidden}
+.bt-upbtn.bt-holding::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.55;transform-origin:left;animation:btHold 1s linear both}
+@keyframes btHold{from{transform:scaleX(0)}}
+.bt-up.bt-upflash .bt-upnm small,.bt-up.bt-upflash .bt-upv b{animation:btUpF .35s ease-out}
+@keyframes btUpF{0%{color:var(--ok,#52e6a8);transform:scale(1.08)}}
+.bt-upv b,.bt-upnm small{display:inline-block}
+/* 설정 › 관리 › 전체 알림 */
+#menotif:empty{display:none}
+#menotif .nt-head{padding:12px 14px 4px;font-weight:800;font-size:14px;color:var(--tx);border-top:1px solid color-mix(in srgb,var(--tx) 8%,transparent)}
+#menotif .nt-head small{display:block;font-weight:500;font-size:11.5px;color:var(--mut);margin-top:2px}
+#menotif .nt-item{margin:8px 10px;padding:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--tx) 3.5%,transparent);border:1px solid color-mix(in srgb,var(--tx) 7%,transparent);transition:border-color .2s,background .2s}
+#menotif .nt-item.on{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 6%,transparent)}
+#menotif .nt-top{border:0!important;padding-bottom:4px}
+#menotif .nt-top .lb small{display:block;font-weight:500;font-size:11px;color:var(--mut);margin-top:2px}
+#menotif .nt-msg{margin:0 14px 8px;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--tx);background:color-mix(in srgb,var(--tx) 6%,transparent)}
+#menotif .nt-ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 14px;flex-wrap:wrap}
+#menotif .nt-time{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+#menotif .nt-hm{width:auto;min-width:0;padding:6px 10px;height:36px;font-size:14px;font-weight:700}
+#menotif .nt-item:not(.on) .nt-ctl,#menotif .nt-item:not(.on) .nt-msg{opacity:.55}
+#menotif .nt-mut{font-size:12px;color:var(--mut)}
+#menotif .nt-foot{padding:2px 14px 10px;font-size:11px}
+#menotif .nt-head{padding:12px 0 4px}#menotif .nt-item{margin:8px 0}#menotif .nt-top{padding:10px 12px 4px!important}#menotif .nt-msg,#menotif .nt-ctl{margin-left:12px;margin-right:12px}#menotif .nt-foot{padding:2px 0 10px}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -3293,6 +3327,7 @@ function cleanLog(o){
   if(o.bt&&typeof o.bt==='object')L.bt=(typeof cleanBt==='function')?cleanBt(o.bt):JSON.parse(JSON.stringify(o.bt));
   if(Array.isArray(o.skins))L.skins=[...new Set(o.skins.filter(k=>k==='rz'||k==='man'))];if(o.skinMig)L.skinMig=1;
   if(o.skip&&typeof o.skip==='object'){L.skip={on:!!o.skip.on,t:Math.max(0,Math.floor(+o.skip.t)||0)}}
+  if(o.att&&typeof o.att==='object'&&/^\d{4}-\d\d-\d\d$/.test(o.att.last)){const n=Math.max(1,Math.floor(+o.att.n)||1);L.att={last:o.att.last,n,best:Math.max(n,Math.floor(+o.att.best)||1)}}
   if(o.bsel&&typeof o.bsel==='object')['r','m'].forEach(k=>{const v=Math.floor(+o.bsel[k]);if(v>=0&&v<8)L.bsel[k]=v});
   if(o.extra&&typeof o.extra==='object')for(const n in o.extra){const e=o.extra[n];if(e&&+e.v>0)L.extra[String(n).slice(0,30)]={u:e.u==='초'?'초':'회',v:Math.floor(+e.v)}}
   if(o.day&&o.day.d===L.day.d){DAYK.forEach(k=>L.day[k]=Math.max(0,Math.floor(+o.day[k]||0)));L.day.got=Array.isArray(o.day.got)?o.day.got.filter(x=>typeof x==='string').slice(0,20):[]}
@@ -3317,7 +3352,7 @@ function mergeLog(c){
   c=cleanLog(c);dayFresh();
   ['r','m'].forEach(k=>{for(const i in c.cnt[k])LOG.cnt[k][i]=Math.max(LOG.cnt[k][i]||0,c.cnt[k][i]);LOG.bonus[k]=Math.max(LOG.bonus[k],c.bonus[k])});
   for(const n in c.extra){const a=LOG.extra[n];if(!a||a.v<c.extra[n].v)LOG.extra[n]=c.extra[n]}
-  ['r','m'].forEach(k=>{LOG.spent[k]=Math.max(LOG.spent[k],c.spent[k]);LOG.reset[k]=Math.max(LOG.reset[k],c.reset[k])});LOG.nickN=Math.max(LOG.nickN,c.nickN);LOG.skins=[...new Set([...(LOG.skins||[]),...(c.skins||[])])];if(c.bt)LOG.bt=(typeof mergeBt==='function')?mergeBt(LOG.bt,c.bt):(LOG.bt||c.bt);if(c.skinMig)LOG.skinMig=1;if(c.skip&&c.skip.t>(LOG.skip.t||0))LOG.skip={on:c.skip.on,t:c.skip.t};['r','m'].forEach(k=>{if(LOG.bsel[k]<0&&c.bsel[k]>=0)LOG.bsel[k]=c.bsel[k]});
+  ['r','m'].forEach(k=>{LOG.spent[k]=Math.max(LOG.spent[k],c.spent[k]);LOG.reset[k]=Math.max(LOG.reset[k],c.reset[k])});LOG.nickN=Math.max(LOG.nickN,c.nickN);LOG.skins=[...new Set([...(LOG.skins||[]),...(c.skins||[])])];if(c.bt)LOG.bt=(typeof mergeBt==='function')?mergeBt(LOG.bt,c.bt):(LOG.bt||c.bt);if(c.skinMig)LOG.skinMig=1;if(c.att){const a=LOG.att;if(!a||c.att.last>a.last)LOG.att=c.att;else if(c.att.last===a.last){a.n=Math.max(a.n,c.att.n);a.best=Math.max(a.best||1,c.att.best||1)}}if(c.skip&&c.skip.t>(LOG.skip.t||0))LOG.skip={on:c.skip.on,t:c.skip.t};['r','m'].forEach(k=>{if(LOG.bsel[k]<0&&c.bsel[k]>=0)LOG.bsel[k]=c.bsel[k]});
   if(c.day.d===LOG.day.d){DAYK.forEach(k=>LOG.day[k]=Math.max(LOG.day[k],c.day[k]));c.day.got.forEach(g=>{if(!LOG.day.got.includes(g))LOG.day.got.push(g)})}
   try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG))}catch(e){}
 }
@@ -3709,7 +3744,7 @@ function tmrBind(s,x,on,ci){
   TM.shown=k;
   if(!on){tmrPop().classList.remove('show');return}
   if(TM.key==='')tmrSelect(s,x,ci);
-  if(changed&&!TM.quiet)tmrPop().classList.add('show');
+  if(changed&&!TM.quiet&&!document.querySelector('#authpop.show'))tmrPop().classList.add('show');
   tmrDraw();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(TM.ph==='run'||TM.ph==='over'))tmrWake(true)});
@@ -4108,7 +4143,7 @@ function openMe(){
         '<div class="me-row"><span class="lb">같은 구간 먼저 도전<small>건너뛴 단계는 절반</small></span><button type="button" class="me-sw" id="meskip" aria-label="같은 구간 먼저 도전"></button></div></div>'+
       '<div class="me-sec">관리</div><div class="me-card">'+
         '<div class="me-row" id="meadmrow" data-adm="0"><span class="lb">관리자 패널</span><button class="btn sm" id="meadmopen">열기</button></div>'+
-        '<div id="meadm"></div>'+
+        '<div id="meadm"></div><div id="menotif"></div>'+
         '<div class="me-row"><span class="lb">단계 기록 초기화</span><button class="btn sm danger" id="mereset">초기화</button></div></div></div></div>'+
       '<div id="memsg"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
@@ -4426,7 +4461,7 @@ function drawAcct(){
       if(!await rzConfirm('로그아웃할까요? 이 기기의 기록은 초기화되며 계정에 저장된 기록은 유지됩니다.','로그아웃'))return;
       await dropAdminRow();
       await sb.auth.signOut();user=null;nick='';setAdmin(false);S={cleared:{}};save();clearTimeout(logTm);LOG=cleanLog(null);try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG))}catch(e){}
-      curStage=0;curTier=0;curPage=0;drawAcct();render();requireLogin();
+      curStage=0;curTier=0;curPage=0;TM.quiet=true;TM.key='';try{tmrReset();tmrPop().classList.remove('show')}catch(e){}drawAcct();render();requireLogin();
     };
   }else{
     a.innerHTML=`<span class="acct-left">${icon(SVG.user, '15px')}<span>게스트 (이 기기에 저장)</span></span><button id="li">기사단 로그인</button>`;
@@ -4479,7 +4514,9 @@ async function onLogin(u,adm){
   }catch(e){}
   await loadGrants();
   try{if(typeof ncBoot==='function')await ncBoot()}catch(e){}
-  await syncCloud();pushLog();
+  await syncCloud();
+  try{attMark(true)}catch(e){}
+  pushLog();
   if(TM.quiet){curStage=0;curTier=0;curPage=0}
   drawAcct();render();
 }
@@ -6898,7 +6935,7 @@ function muteUI(body,x){
 <script id="battlejs">
 // ===== 전투 시스템: 1vs1 개인 대결 · 클랜전 =====
 (function(){
-const BT_MAX=40,DAY_REWARD=10,CW_DAY=3,CLAN_COST=20000,CLAN_MAX=20;
+const BT_MAX=100,CLAN_LV_MAX=40,DAY_REWARD=10,CW_DAY=3,CLAN_COST=20000,CLAN_MAX=20;
 const SW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>';
 const ICO={
   atk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/></svg>',
@@ -6913,7 +6950,7 @@ const STAT={
   spd:{n:'공격 속도',v:l=>Math.round((1+0.05*l)*100)/100,f:v=>v.toFixed(2)+'/초'},
   hp:{n:'체력',v:l=>220+30*l,f:v=>String(v)}
 };
-const costOf=l=>Math.round(400*Math.pow(1.18,l)/10)*10;
+const costOf=l=>Math.round(400*Math.pow(1.07,l)/10)*10;
 const clanNeed=l=>3000*(l+1);
 // 꾸미기 아이템 (가격 0 = 기본 제공)
 const ITEMS={
@@ -7149,11 +7186,27 @@ function drawUp(){
   w.innerHTML=['atk','spd','hp'].map(k=>{const L=b[k],mx=L>=BT_MAX,c=costOf(L),can=!mx&&totalAura()>=c;
     return `<div class="bt-up"><div class="bt-upic">${ICO[k]}</div><div class="bt-upinfo"><div class="bt-upnm">${STAT[k].n} <small>Lv ${L}${mx?' (최대)':' → '+(L+1)}</small></div><div class="bt-upv">${STAT[k].f(STAT[k].v(L))}${mx?'':` → <b>${STAT[k].f(STAT[k].v(L+1))}</b>`}</div></div>
     <button type="button" class="btn sm bt-upbtn" data-k="${k}" ${can?'':'disabled'}>${mx?'최대':fmt(c)+'<small>MANA</small>'}</button></div>`}).join('')+
-    `<div class="totsum">강화는 지금 모드(${MAN_ACTIVE?'어려운':'쉬운'} 모드)의 MANA를 써요.</div>`;
-  w.querySelectorAll('.bt-upbtn').forEach(x=>x.onclick=()=>{
-    const k=x.dataset.k,b2=B(),c=costOf(b2[k]);if(b2[k]>=BT_MAX)return;
-    if(!spend(c)){qToast('MANA가 부족해요');return}
-    b2[k]++;commit();drawP();qToast(STAT[k].n+' Lv '+b2[k]+' 달성!');
+    `<div class="totsum">강화는 지금 모드(${MAN_ACTIVE?'어려운':'쉬운'} 모드)의 MANA를 써요.<br>버튼을 1초 이상 꾹 누르면 계속 강화돼요.</div>`;
+  // 한 번 누르면 1레벨, 1초 이상 꾹 누르고 있으면 누르는 동안 1레벨씩 계속 자동 강화
+  const upOnce=k=>{const b2=B(),c=costOf(b2[k]);if(b2[k]>=BT_MAX)return 'max';if(!spend(c))return 'poor';b2[k]++;commit();return 'ok'};
+  const rowSync=(x,k)=>{const b2=B(),L=b2[k],mx=L>=BT_MAX,c=costOf(L),row=x.closest('.bt-up');if(!row)return;
+    row.querySelector('.bt-upnm').innerHTML=`${STAT[k].n} <small>Lv ${L}${mx?' (최대)':' → '+(L+1)}</small>`;
+    row.querySelector('.bt-upv').innerHTML=`${STAT[k].f(STAT[k].v(L))}${mx?'':` → <b>${STAT[k].f(STAT[k].v(L+1))}</b>`}`;
+    x.innerHTML=mx?'최대':fmt(c)+'<small>MANA</small>';
+    row.classList.remove('bt-upflash');void row.offsetWidth;row.classList.add('bt-upflash')};
+  w.querySelectorAll('.bt-upbtn').forEach(x=>{
+    const k=x.dataset.k;let hold=0,rep=0,auto=false,from=0,pid=null;
+    const stop=fin=>{clearTimeout(hold);clearTimeout(rep);hold=rep=0;x.classList.remove('bt-holding');
+      if(auto&&fin!=='keep'){auto=false;const to=B()[k];drawP();if(to>from)qToast(STAT[k].n+' Lv '+from+' → '+to+' 강화!')}};
+    const tick=d=>{const r=upOnce(k);if(r!=='ok'){if(r==='poor')qToast('MANA가 부족해요');stop();return}rowSync(x,k);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}rep=setTimeout(()=>tick(Math.max(80,d*0.92)),d)};
+    x.addEventListener('pointerdown',e=>{if(x.disabled||(e.button&&e.button!==0))return;pid=e.pointerId;try{x.setPointerCapture(pid)}catch(_){}
+      auto=false;from=B()[k];x.classList.add('bt-holding');
+      hold=setTimeout(()=>{auto=true;x._skip=1;tick(200)},1000)});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t=>x.addEventListener(t,()=>stop()));
+    x.addEventListener('contextmenu',e=>e.preventDefault());
+    x.onclick=()=>{if(x._skip){x._skip=0;return}
+      const r=upOnce(k);if(r==='poor'){qToast('MANA가 부족해요');return}if(r!=='ok')return;
+      drawP();qToast(STAT[k].n+' Lv '+B()[k]+' 달성!')};
   });
 }
 async function loadOpp(force){
@@ -7317,7 +7370,7 @@ function drawNoClan(v){
 }
 function drawMyClan(v){
   const c=ST.clan,bf=clanBuff(c),mine=c.owner===user.id;
-  const bar=(k,lvv,pts)=>{const need=clanNeed(lvv),mx=lvv>=BT_MAX;return `<div class="bt-up"><div class="bt-upic">${ICO[k]}</div><div class="bt-upinfo"><div class="bt-upnm">클랜 ${STAT[k].n} <small>Lv ${lvv} · +${Math.round((k==='atk'?0.05:0.03)*lvv*100)}%</small></div><div class="bt-bar"><b style="width:${mx?100:Math.min(100,pts/need*100)}%"></b></div><div class="bt-upv">${mx?'최대 레벨':`${fmt(pts)} / ${fmt(need)}`}</div></div><button type="button" class="btn sm bt-give" data-k="${k}" ${mx?'disabled':''}>기여</button></div>`};
+  const bar=(k,lvv,pts)=>{const need=clanNeed(lvv),mx=lvv>=CLAN_LV_MAX;return `<div class="bt-up"><div class="bt-upic">${ICO[k]}</div><div class="bt-upinfo"><div class="bt-upnm">클랜 ${STAT[k].n} <small>Lv ${lvv} · +${Math.round((k==='atk'?0.05:0.03)*lvv*100)}%</small></div><div class="bt-bar"><b style="width:${mx?100:Math.min(100,pts/need*100)}%"></b></div><div class="bt-upv">${mx?'최대 레벨':`${fmt(pts)} / ${fmt(need)}`}</div></div><button type="button" class="btn sm bt-give" data-k="${k}" ${mx?'disabled':''}>기여</button></div>`};
   v.innerHTML=`<div class="bt-hero"><div class="bt-heroav">${emblem(c,58)}</div><div class="bt-heroinfo"><div class="bt-cname">${esc(c.name)}${mine?'<span class="bt-tag">클랜장</span>':''}</div>
     <div class="bt-sub">${c.members.length}/${CLAN_MAX}명 · ${c.wins}승 ${c.losses}패</div><div class="bt-chips"><span>${ICO.atk}+${Math.round((bf.atk-1)*100)}%</span><span>${ICO.spd}+${Math.round((bf.spd-1)*100)}%</span></div></div></div>
     <div class="bt-seg sm" id="btcsub"><button type="button" data-s="info">클랜 정보</button><button type="button" data-s="war">대전</button></div><div id="btcv"></div>`;
@@ -7427,6 +7480,129 @@ vv.addEventListener('resize',req);vv.addEventListener('scroll',req);
 document.addEventListener('focusin',function(){setTimeout(req,30);setTimeout(req,350)},true);
 document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(req,400)},true);
 })();
+</script>
+<script id="fsbackjs">
+// 패드·가로 폰: 전체 화면 창 왼쪽 위 '이전' 버튼 (화면 왼쪽 위, 제목과 같은 높이)
+(function(){
+  var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
+  var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  var probe=null,B=40;
+  function safeL(){if(!probe){probe=document.createElement('div');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-left:env(safe-area-inset-left,0px)';document.body.appendChild(probe)}return parseFloat(getComputedStyle(probe).paddingLeft)||0}
+  function closeIt(p){
+    try{var a=document.activeElement;if(a&&a.blur&&p.contains(a))a.blur()}catch(e){}
+    p.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+    setTimeout(function(){if(!p.classList.contains('show'))return;var b=p.querySelector('[id$="close"],.pclose,#cfno,button.ghost');if(b)b.click()},90);
+  }
+  function place(p){
+    var l=p.querySelector(':scope>.lst');if(!l)return;
+    var w=l.querySelector(':scope>.fsbk-w');
+    if(!w){w=document.createElement('div');w.className='fsbk-w';w.innerHTML='<button type="button" class="fsback" aria-label="이전">'+SVG+'</button>';l.insertBefore(w,l.firstChild);
+      w.firstChild.addEventListener('click',function(e){e.stopPropagation();closeIt(p)})}
+    if(getComputedStyle(w).display==='none')return;
+    var bt=w.firstChild,cs=getComputedStyle(l);
+    w.style.top=(parseFloat(cs.paddingTop)||0)+'px';
+    // 창에 확대(zoom)가 걸려 있어도 화면에서 40px, 화면 왼쪽 위에 오도록 보정
+    
+    var z=1;for(var e=bt;e&&e.nodeType===1;e=e.parentElement){var zz=parseFloat(getComputedStyle(e).zoom);if(zz>0)z*=zz}
+    var sz=B/z;bt.style.setProperty('width',sz+'px','important');bt.style.setProperty('height',sz+'px','important');bt.firstChild.style.width=bt.firstChild.style.height=(22/z)+'px';
+    var wr=w.getBoundingClientRect(),h=l.querySelector(':scope>h3');
+    var cy=h?(function(r){var hc=getComputedStyle(h),pt=parseFloat(hc.paddingTop)||0,pb=parseFloat(hc.paddingBottom)||0;return r.top+(pt+(r.height/z-pt-pb)/2)*z})(h.getBoundingClientRect()):wr.top+B/2;
+    bt.style.left=((Math.max(16,safeL()+10)-wr.left)/z)+'px';
+    bt.style.top=((cy-B/2-wr.top)/z)+'px';
+  }
+  function kick(p){place(p);requestAnimationFrame(function(){place(p)});setTimeout(function(){place(p)},160);setTimeout(function(){place(p)},420);setTimeout(function(){place(p)},800)}
+  // 창이 나중에 만들어지는 경우도 있어서 문서 전체에서 감시
+  new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){var m=ms[i],t=m.target;
+      if(m.type==='attributes'){if(t.classList&&t.classList.contains('pop')&&FS.indexOf(t.id)>=0&&t.classList.contains('show')&&!t._fsShow){t._fsShow=1;kick(t)}else if(t.classList&&t.classList.contains('pop')&&!t.classList.contains('show'))t._fsShow=0}
+      else{var p=t.closest&&t.closest('.pop.show');if(p&&FS.indexOf(p.id)>=0){var l=p.querySelector(':scope>.lst');if(l&&!l.querySelector(':scope>.fsbk-w'))place(p)}}
+    }
+  }).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+  addEventListener('resize',function(){FS.forEach(function(id){var p=document.getElementById(id);if(p&&p.classList.contains('show'))setTimeout(function(){place(p)},60)})});
+})();
+</script>
+<script id="notifjs">
+// ===== 출석 체크 + 관리자 전체 알림(시간·내용 선택, 사용자별 맞춤 문구) =====
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function attMark(force){
+  if(!user)return;
+  const t=today(),y=(()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)})();
+  const a=LOG.att;
+  if(a&&a.last===t)return;
+  const n=a&&a.last===y?a.n+1:1;
+  LOG.att={last:t,n,best:Math.max(n,(a&&a.best)||1)};
+  saveLog();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{attMark()}catch(e){}});
+setInterval(()=>{if(!document.hidden)try{attMark()}catch(e){}},60000);
+setTimeout(()=>{try{attMark()}catch(e){}},4000);
+
+const NOTIF_KINDS=[
+  {k:'streak',t:'연속 출석 중일 때',d:'1일 이상 연속 출석, 아직 오늘 안 들어온 사람',ex:n=>`오늘도 출석해서 ${n}일 연속 출석 이어가세요 🔥`,def:'19:00'},
+  {k:'miss',t:'출석이 끊겼을 때',d:'어제도 오늘도 안 들어온 사람',ex:()=>'운동 안하실건가요? 🫪',def:'20:00'},
+  {k:'quest',t:'오늘 퀘스트가 남았을 때',d:'오늘의 퀘스트를 다 못 깬 사람',ex:(a,b)=>`${a}/${b} 오늘의 퀘스트만 깨도 충분해요 💪`,def:'21:00'}
+];
+let NOTIF_CFG=null,notifTk=0;
+// 내 기록으로 만든 예시 문구 (실제 알림도 사람마다 이렇게 바뀜)
+function notifPreview(k){
+  const kd=NOTIF_KINDS.find(x=>x.k===k);
+  if(k==='streak'){const a=LOG.att;return kd.ex(a?(a.last===today()?a.n:a.n+1):2)}
+  if(k==='quest'){dayFresh();const qs=todaysQuests();return kd.ex(qs.filter(q=>LOG.day.got.includes(q.id)).length,qs.length)}
+  return kd.ex();
+}
+// 관리자 칸을 다시 그릴 때마다 전체 알림 칸도 함께
+{const _dm=drawMeAdm;drawMeAdm=function(){_dm.apply(this,arguments);try{drawNotif()}catch(e){}}}
+async function drawNotif(){
+  const box=document.getElementById('menotif');if(!box)return;
+  if(!ADMIN||!sb||!user){box.innerHTML='';return}
+  const tk=++notifTk;
+  if(!NOTIF_CFG){
+    box.innerHTML='<div class="me-row"><span class="lb">전체 알림</span><span class="nt-mut">불러오는 중…</span></div>';
+    try{
+      const r=await withTO(sb.from('cq_notify').select('kind,enabled,hhmm,last_sent'),8000);
+      if(tk!==notifTk)return;
+      if(r.error)throw r.error;
+      NOTIF_CFG={};(r.data||[]).forEach(x=>NOTIF_CFG[x.kind]=x);
+    }catch(e){
+      if(tk!==notifTk)return;
+      box.innerHTML='<div class="me-row"><span class="lb">전체 알림</span><span class="nt-mut">서버 설정 필요 (notify-setup.sql)</span></div>';return;
+    }
+  }
+  box.innerHTML='<div class="nt-head">전체 알림 <small>알림 켠 모든 사용자에게, 사람마다 맞춤 문구로 보내요</small></div>'+NOTIF_KINDS.map(kd=>{
+    const c=NOTIF_CFG[kd.k]||{},on=!!c.enabled,hm=(c.hhmm||kd.def);
+    return `<div class="nt-item${on?' on':''}" data-k="${kd.k}">
+      <div class="me-row nt-top"><span class="lb">${kd.t}<small>${kd.d}</small></span><button type="button" class="me-sw nt-sw${on?' on':''}" aria-label="${kd.t} 알림" aria-pressed="${on}"></button></div>
+      <div class="nt-msg">“${esc(notifPreview(kd.k))}”</div>
+      <div class="nt-ctl"><label class="nt-time">보낼 시간 <input type="time" class="inp nt-hm" value="${hm}" step="60"></label><button type="button" class="btn sm ghost nt-test">나에게 미리 받기</button></div>
+    </div>`}).join('')+'<div class="nt-mut nt-foot">한국 시간 기준 · 하루에 한 번 · 앱에서 알림을 켠 기기로 가요</div>';
+  const save=async(k,patch)=>{
+    const cur=Object.assign({kind:k,enabled:false,hhmm:NOTIF_KINDS.find(x=>x.k===k).def},NOTIF_CFG[k]||{},patch);
+    const row={kind:k,enabled:!!cur.enabled,hhmm:cur.hhmm,updated_at:new Date().toISOString()};
+    // 시간을 바꾸면 오늘 다시 보낼 수 있게
+    if(patch.hhmm)row.last_sent=null;
+    const r=await sb.from('cq_notify').upsert(row,{onConflict:'kind'});
+    if(r.error){meMsg('알림 설정 저장 실패: '+r.error.message);return false}
+    NOTIF_CFG[k]=Object.assign(NOTIF_CFG[k]||{},row);return true;
+  };
+  box.querySelectorAll('.nt-item').forEach(it=>{
+    const k=it.dataset.k,sw=it.querySelector('.nt-sw'),hm=it.querySelector('.nt-hm'),ts=it.querySelector('.nt-test');
+    sw.onclick=async()=>{const on=!sw.classList.contains('on');sw.classList.toggle('on',on);it.classList.toggle('on',on);sw.setAttribute('aria-pressed',on);
+      if(await save(k,{enabled:on}))meMsg(on?`${hm.value}에 보내요`:'이 알림을 껐어요',true);else{sw.classList.toggle('on',!on);it.classList.toggle('on',!on)}};
+    hm.onchange=async()=>{if(!/^\d\d:\d\d$/.test(hm.value))return;if(await save(k,{hhmm:hm.value}))meMsg(`보낼 시간을 ${hm.value}로 바꿨어요`,true)};
+    ts.onclick=async()=>{
+      ts.disabled=true;const old=ts.textContent;ts.textContent='보내는 중…';
+      try{
+        const {data:ss}=await sb.auth.getSession();const tok=ss&&ss.session&&ss.session.access_token;
+        const r=await fetch(SUPABASE_URL+'/functions/v1/daily-push',{method:'POST',headers:{'content-type':'application/json',apikey:SUPABASE_KEY,authorization:'Bearer '+tok},body:JSON.stringify({test:k})});
+        const j=await r.json().catch(()=>({}));
+        if(!r.ok)meMsg('미리 받기 실패: '+(j.error||r.status));
+        else if(!j.sent)meMsg(j.error||'이 기기에서 알림을 먼저 켜 주세요 (설정 › 알림)');
+        else meMsg('보냈어요'+(j.match?'':' (지금 조건엔 안 맞아서 예시로 보냄)'),true);
+      }catch(e){meMsg('미리 받기 실패: 서버 함수(daily-push)를 확인해 주세요')}
+      ts.disabled=false;ts.textContent=old;
+    };
+  });
+}
 </script>
 </body>
 </html>
