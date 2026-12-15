@@ -1371,7 +1371,7 @@ html.plain #authpop .lst,html.plain #authpop.admview .lst{box-shadow:0 2px 10px 
 @media not all and (orientation:landscape) and (min-width:640px) and (max-height:520px){html.man .hero h1{font-size:clamp(15px,calc(100cqw / 11.8),26px);letter-spacing:.5px;line-height:1.15}}
 </style>
 <style id="layP">
-#msbtn,#msback{display:none}
+#msback{display:none}
 @media (orientation:portrait){
   html{overflow:hidden!important;overscroll-behavior:none;position:fixed;inset:0;width:100%}
   body{overscroll-behavior:none}
@@ -1433,7 +1433,6 @@ html.plain #authpop .lst,html.plain #authpop.admview .lst{box-shadow:0 2px 10px 
   html .layout-shell .bottom-actions .btn .qbadge{display:none}
   html.man .layout-shell .topbar .hero{clip-path:none}
   html.man .layout-shell .topbar .hero::before,html.man .layout-shell .topbar .hero::after{display:none}
-  #msbtn{display:flex}
   #msback{display:block;position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
   #msback.on{opacity:1;pointer-events:auto}
   html .layout-shell #panel{position:fixed;left:0;right:0;bottom:0;z-index:55;margin:0;max-height:80dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 14px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(110%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.25,1),visibility 0s .32s;box-shadow:0 -12px 40px rgba(0,0,0,.65)}
@@ -1977,6 +1976,71 @@ html body #chatpop>.lst{display:flex!important;flex-direction:column}
 html body #chatpop #chlist{flex:1 1 auto;min-height:0;max-height:none!important}
 html body #rkpop #rklist{max-height:none!important}
 html body #chatpop>.lst>h3 .chcnt{right:0}
+/* 설정(내 정보): 카드·줄 배치, 글자 줄이고 스위치/버튼 위주 */
+#mepop .me-sec{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.02em;margin:16px 4px 6px}
+#mepop .me-card{border:1px solid var(--border);border-radius:14px;background:var(--panel2);padding:2px 12px}
+#mepop .me-row{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 0;border-bottom:1px solid rgba(127,127,160,.16)}
+#mepop .me-card>.me-row:last-child,#mepop .me-card>div:last-child>.me-row{border-bottom:0}
+#mepop .me-row .lb{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--tx)}
+#mepop .me-row .lb small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin-top:1px}
+#mepop .me-row .inp{flex:1;min-width:0;margin:0}
+#mepop .btn.sm{width:auto;margin:0;padding:8px 14px;flex:0 0 auto;font-size:13px;min-width:64px}
+#mepop .me-sel{flex:0 1 auto;width:auto;max-width:58%;margin:0}
+#mepop .me-top{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px}
+#mepop .me-id{flex:1;min-width:0;font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mepop .nick-cost{font-size:11.5px;color:var(--mut);margin:-2px 0 4px;padding-bottom:6px;border-bottom:1px solid rgba(127,127,160,.16)}
+#mepop .nick-cost b.ok{color:var(--ok)}#mepop .nick-cost b.no{color:var(--crimson)}
+#mepop #ncbox{display:none;padding:2px 0 12px}#mepop #ncbox.open{display:block}
+#mepop #memsg{min-height:16px;margin-top:10px;font-size:12.5px;text-align:center}
+#mepop #skinbox{margin:0}
+.me-sw{position:relative;flex:0 0 auto;width:50px;height:30px;border-radius:99px;border:0;background:rgba(127,127,160,.32);cursor:pointer;transition:background .2s;padding:0}
+.me-sw::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+.me-sw.on{background:var(--ok)}.me-sw.on::after{transform:translateX(20px)}
+.me-sw:disabled{opacity:.4;cursor:not-allowed}
+/* 세로 화면: 상단 기기 그라데이션(상태바)과 겹치지 않게 위쪽 요소를 조금 내림 */
+@media (orientation:portrait) and (hover:none) and (pointer:coarse){
+  html .layout-shell{top:calc(var(--safe-t,0px) + var(--sp,8px) + 16px)!important}
+}
+@media (orientation:portrait){
+  html body .pop:is(#expop,#exdet,#addpop,#adminpop,#rkpop,#mepop,#chatpop,#totpop,#qpop,#btpop,#btdecopop,#btfight,#profpop)>.lst{padding-top:calc(max(14px,var(--safe-t,0px)) + 22px)!important}
+}
+#mepop .me-card>.me-row:has(+.nick-cost){border-bottom:0}
+#mepop .me-sel{max-width:min(58%,240px)!important}
+/* 가로 화면: 설정을 두 줄(왼쪽: 내 정보·스킨·닉네임 / 오른쪽: 설정·관리)로 */
+@media (orientation:landscape){
+  html body .pop#mepop>.lst{padding-left:max(18px,var(--safe-l,0px),calc((100% - 980px) / 2))!important;padding-right:max(18px,var(--safe-r,0px),calc((100% - 980px) / 2))!important}
+  #mepop .me-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+  #mepop .me-col>:first-child{margin-top:0}
+}
+@media (orientation:landscape) and (max-height:520px){
+  html body .pop#mepop>.lst>h3{margin-bottom:8px}
+  #mepop .me-sec{margin:10px 4px 5px}
+  #mepop .me-row{min-height:42px;padding:4px 0}
+  #mepop .me-top{padding:8px 10px 8px 14px}
+  #mepop .me-id{font-size:16px}
+}
+#mepop .me-av{position:relative;flex:0 0 auto;width:54px;height:54px;cursor:pointer;display:block}
+#mepop .me-avi{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--c,#7a86a8);color:#fff;font-weight:900;font-size:22px;box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--c,#7a86a8)}
+#mepop .me-avi img{width:100%;height:100%;object-fit:cover;display:block}
+#mepop .me-avcam{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:var(--ice);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--panel2)}
+#mepop .me-avcam svg{width:13px;height:13px}
+#mepop .me-av:active{transform:scale(.95)}
+/* 채팅 전송: 파란 원 + 흰 종이비행기 (모든 스킨 공통) */
+html #chatpop .chsend #chgo.chgo-ic{flex:0 0 auto;width:46px!important;height:46px!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:0!important;
+  background:linear-gradient(145deg,#4f8cff,#2f6bff)!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(47,107,255,.35)!important;clip-path:none!important;transform:none;transition:transform .12s,filter .15s,opacity .15s;font-size:0!important;letter-spacing:0!important;text-shadow:none!important}
+html #chatpop .chsend #chgo.chgo-ic::before,html #chatpop .chsend #chgo.chgo-ic::after{display:none!important}
+html #chatpop .chsend #chgo.chgo-ic svg{width:21px;height:21px;margin:0 2px 0 -2px;display:block}
+html #chatpop .chsend #chgo.chgo-ic:active{transform:scale(.9)}
+html #chatpop .chsend #chgo.chgo-ic:disabled{opacity:.45;filter:grayscale(.3)}
+/* 채팅 입력줄: 입력칸·전송 버튼 같은 높이(1:1 버튼) · 같은 둥글기 · 기기별로 아래 간격 = 옆 간격 */
+html #chatpop .chsend{display:flex;align-items:center;gap:8px}
+html #chatpop .chsend #chin{height:46px!important;min-height:46px;margin:0!important;border-radius:23px!important;padding:0 18px!important;box-sizing:border-box;clip-path:none!important}
+html #chatpop .chsend #chgo.chgo-ic{aspect-ratio:1/1}
+html.pillv body .pop#chatpop>.lst{padding-left:var(--pm,18px)!important;padding-right:var(--pm,18px)!important;padding-bottom:var(--pm,18px)!important}
+html:not(.pillv) body .pop#chatpop>.lst{padding-bottom:max(18px,var(--safe-b,0px))!important}
+/* 기기 화면 모서리와 같은 중심의 둥글기: 화면 둥글기 − 간격 (입력칸·전송 버튼 똑같이) */
+html.pillv #chatpop .chsend #chin,html.pillv #chatpop .chsend #chgo.chgo-ic{border-radius:clamp(8px,calc(var(--scr-r,47px) - var(--pm,18px)),23px)!important}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -2092,10 +2156,6 @@ window.__cqSaved=saved})()}catch(e){}</script>
             <div class="grid" id="grid"></div>
 
       <div class="bottom-actions">
-        <button class="btn" id="msbtn" style="margin-top:0" aria-label="미션">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span>
-          <span class="bl">미션</span>
-        </button>
         <button class="btn" id="rkbtn" style="margin-top:0">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 9H4.8z"/><path d="M5.5 21h13"/><circle cx="12" cy="13.2" r=".9" fill="currentColor" stroke="none"/></svg></span>
           <span class="bl">왕선 후보 랭킹</span><span class="bs">랭킹</span>
@@ -3306,12 +3366,17 @@ addEventListener('resize',()=>fitTier());addEventListener('orientationchange',()
   bar.addEventListener('click',e=>{if(suppress&&!prog){e.stopPropagation();e.preventDefault()}},true);
 })();
 function isPhoneP(){return matchMedia('(orientation:portrait) and (max-width:700px)').matches}
+// 타이머가 필요한 단계: 세로 화면에서는 타이머를 먼저 띄우고, 타이머를 닫으면 단계 창이 올라옴
+let msAfterTmr=false;
+setTimeout(function tmrWatch(){const tp=document.getElementById('tmrpop');if(!tp){setTimeout(tmrWatch,500);return}
+  let was=tp.classList.contains('show');
+  new MutationObserver(()=>{const now=tp.classList.contains('show');if(was&&!now&&msAfterTmr){msAfterTmr=false;if(isPhoneP())setTimeout(msOpen,120)}was=now}).observe(tp,{attributes:true,attributeFilter:['class']});
+},0);
 function msOpen(){const p=document.getElementById('panel'),b=document.getElementById('msback');if(p)p.classList.add('sheet-open');if(b)b.classList.add('on')}
 function msClose(){const p=document.getElementById('panel'),b=document.getElementById('msback');if(p)p.classList.remove('sheet-open');if(b)b.classList.remove('on')}
 (function(){
-  const b=document.getElementById('msback'),btn=document.getElementById('msbtn'),p=document.getElementById('panel');
+  const b=document.getElementById('msback'),p=document.getElementById('panel');
   if(b)b.addEventListener('click',msClose);
-  if(btn)btn.addEventListener('click',()=>{p.classList.contains('sheet-open')?msClose():msOpen()});
   let y0=null,dy=0;
   p.addEventListener('touchstart',e=>{y0=(p.scrollTop<=0)?e.touches[0].clientY:null;dy=0},{passive:true});
   p.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0},{passive:true});
@@ -3410,7 +3475,7 @@ function renderGrid(){
       curStage=s.id;TM.shown='';TM.quiet=false;
       if(dbl){lastNodeTap={id:-1,t:0};render();openStage();return}
       render();
-      if(isPhoneP()){msOpen()}
+      if(isPhoneP()){const tp=tmrPop();if(tp&&tp.classList.contains('show')){msAfterTmr=true}else{msAfterTmr=false;msOpen()}}
       else if(window.innerWidth < 640 || (window.innerHeight > window.innerWidth && window.innerWidth < 900)){
         window.scrollTo({top:0,behavior:'smooth'});
       }
@@ -3938,7 +4003,23 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>배경 스킨</h4><div id="skinbox"></div><h4>채팅 알림</h4><div id="pushbox"></div><h4>글꼴</h4><div class="merow"><select class="inp" id="mefont" style="margin-top:0"></select></div><div id="mefontpv">가나다라 맨몸운동 퀘스트 ABC 0123</div><h4>닉네임 색</h4><div id="ncbox"></div><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임 (최대 12자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4 class="acsec">계정</h4><div class="merow acsec"><span id="meacct" style="flex:1;font-size:13px;color:var(--ice)"></span><button class="btn" id="melo">로그아웃</button></div><div class="merow acsec" id="meadmrow" data-adm="0"><span style="flex:1;font-size:13px;color:var(--mut)">관리자 패널</span><button class="btn" id="meadmopen">열기</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><div class="me-cols"><div class="me-col">'+
+      '<div class="me-card me-top"><label class="me-av" aria-label="프로필 사진 바꾸기"><span id="meavimg"></span><i class="me-avcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><input type="file" id="meavf" accept="image/*" hidden></label><div class="me-id" id="meacct"></div><button class="btn sm ghost" id="melo">로그아웃</button></div>'+
+      '<div class="me-sec">배경 스킨</div><div id="skinbox"></div>'+
+      '<div class="me-sec">닉네임</div><div class="me-card">'+
+        '<div class="me-row"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임"><button class="btn sm" id="menickok">변경</button></div>'+
+        '<div class="nick-cost" id="menickcost"></div>'+
+        '<div class="me-row"><span class="lb">닉네임 색</span><button type="button" class="btn sm ghost" id="ncopen">팔레트</button></div>'+
+        '<div id="ncbox"></div></div></div><div class="me-col">'+
+      '<div class="me-sec">설정</div><div class="me-card">'+
+        '<div class="me-row"><span class="lb">글꼴</span><select class="inp me-sel" id="mefont"></select></div>'+
+        '<div class="me-row" id="pushbox"></div>'+
+        '<div class="me-row"><span class="lb">같은 구간 먼저 도전<small>건너뛴 단계는 절반</small></span><button type="button" class="me-sw" id="meskip" aria-label="같은 구간 먼저 도전"></button></div></div>'+
+      '<div class="me-sec">관리</div><div class="me-card">'+
+        '<div class="me-row" id="meadmrow" data-adm="0"><span class="lb">관리자 패널</span><button class="btn sm" id="meadmopen">열기</button></div>'+
+        '<div id="meadm"></div>'+
+        '<div class="me-row"><span class="lb">단계 기록 초기화</span><button class="btn sm danger" id="mereset">초기화</button></div></div></div></div>'+
+      '<div id="memsg"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
     document.getElementById('meclose').onclick=()=>pop.classList.remove('show');
@@ -3947,21 +4028,27 @@ function openMe(){
       se.value=CQFONT.get();if(se.value!==CQFONT.get())se.value='';
       se.onchange=()=>{CQFONT.set(se.value)}}
     try{ncUI()}catch(e){}
+    document.getElementById('meavf').onchange=async function(){const f=this.files&&this.files[0];this.value='';if(!f)return;
+      if(!user){meMsg('로그인하면 사진을 바꿀 수 있어요.');return}
+      meMsg('사진 올리는 중…',true);let u;try{u=await makeAvatar(f)}catch(e){meMsg('이 파일은 사진으로 쓸 수 없어요.');return}
+      const er=await saveAvatar(u);if(er){meMsg(er);return}drawMeAv();meMsg('프로필 사진을 바꿨어요.',true)};
+    document.getElementById('ncopen').onclick=function(){const bx=document.getElementById('ncbox'),o=bx.classList.toggle('open');this.textContent=o?'접기':'팔레트'};
     document.getElementById('mereset').onclick=resetStages;
     document.getElementById('melo').onclick=()=>{pop.classList.remove('show');const b=document.getElementById('lo');if(b)b.click()};
     document.getElementById('meadmopen').onclick=()=>{pop.classList.remove('show');const b=document.getElementById('adm');if(b)b.click()};
-    document.getElementById('meskip').onclick=()=>{LOG.skip={on:!skipOn(),t:Date.now()};saveLog();drawSkip();render();meMsg(skipOn()?'켜졌어요. 같은 구간의 아무 단계나 먼저 깰 수 있어요.':'꺼졌어요. 순서대로만 깰 수 있어요.',true)};
+    document.getElementById('meskip').onclick=()=>{LOG.skip={on:!skipOn(),t:Date.now()};saveLog();drawSkip();render();meMsg('')};
     
   }
   try{ncUIRefresh()}catch(e){}
-  drawFree();drawSkip();
+  drawFree();drawSkip();drawMeAv();
   document.getElementById('meacct').textContent=nick||'';document.getElementById('meadmrow').dataset.adm=ADMIN?'1':'0';
   document.getElementById('menick').value=nick;drawNickCost();
   drawMeAdm();
   const m=document.getElementById('memsg');m.textContent='';
   pop.classList.add('show');
 }
-function drawSkip(){const b=document.getElementById('meskip');if(!b)return;const on=skipOn();b.textContent=on?'켜짐':'꺼짐';b.classList.toggle('ghost',!on)}
+function drawMeAv(){const e=document.getElementById('meavimg');if(!e)return;e.innerHTML=avHtml(user?user.id:'',nick||'?',clearedCount(),'me-avi')}
+function drawSkip(){const b=document.getElementById('meskip');if(!b)return;const on=skipOn();b.textContent='';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}
 // ===== 실시간 채팅 (Supabase 테이블 cq_chat + realtime) =====
 const CH={msgs:[],unread:0,ch:null,open:false,ids:new Set(),lastSend:0};
 const chSeen=()=>{try{return localStorage.getItem('cqChatSeen')||'1970-01-01T00:00:00Z'}catch(e){return '1970-01-01T00:00:00Z'}};
@@ -4095,7 +4182,7 @@ async function chOpen(){
   let pop=document.getElementById('chatpop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='chatpop';
-    pop.innerHTML='<div class="lst"><h3>실시간 채팅<span class="chcnt" id="chcnt"><b></b><i>0명</i></span></h3><div class="chlist" id="chlist"></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn" id="chgo">전송</button></div></div>';
+    pop.innerHTML='<div class="lst"><h3>실시간 채팅<span class="chcnt" id="chcnt"><b></b><i>0명</i></span></h3><div class="chlist" id="chlist"></div><div class="chsend"><input class="inp" id="chin" maxlength="200" placeholder="메시지 입력" autocomplete="off"><button class="btn chgo-ic" id="chgo" aria-label="전송"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21.3l-4-7.9-7.9-4z" fill="currentColor" fill-opacity=".18"/></svg></button></div></div>';
     document.body.appendChild(pop);prCnt();
     pop.onclick=e=>{if(e.target===pop){pop.classList.remove('show');CH.open=false}};
     const send=async()=>{
@@ -4150,10 +4237,10 @@ function meMsg(t,ok){const m=document.getElementById('memsg');m.style.color=ok?'
 function drawMeAdm(){
   const b=document.getElementById('meadm');
   if(ADMIN){
-    b.innerHTML='<div class="merow"><span style="flex:1;font-size:13px;color:var(--ice)">관리자 모드 켜짐</span><button class="btn" id="meout">나가기</button></div>';
+    b.innerHTML='<div class="me-row"><span class="lb">관리자 모드</span><button class="btn sm" id="meout">나가기</button></div>';
     document.getElementById('meout').onclick=async()=>{await dropAdminRow();setAdmin(false);drawAcct();render();drawMeAdm();meMsg('관리자 모드에서 나왔습니다.',true)};
   }else{
-    b.innerHTML='<div class="merow"><input class="inp" id="mecode" type="password" placeholder="관리자 코드" autocomplete="off"><button class="btn" id="mecodeok">입력</button></div>';
+    b.innerHTML='<div class="me-row"><input class="inp" id="mecode" type="password" placeholder="관리자 코드" autocomplete="off"><button class="btn sm" id="mecodeok">입력</button></div>';
     document.getElementById('mecodeok').onclick=enterAdmin;
   }
 }
@@ -4161,7 +4248,7 @@ const nickCost=()=>1000*Math.pow(2,Math.min(LOG.nickN,20));
 function drawNickCost(){
   const e=document.getElementById('menickcost');if(!e)return;
   const c=nickCost(),have=totalAura();
-  e.innerHTML=`변경 비용 <b class="${have>=c?'ok':'no'}">${c.toLocaleString()} MANA</b> · 보유 ${Math.max(0,have).toLocaleString()} MANA<br><small>바꿀 때마다 비용이 2배가 돼요${LOG.nickN?` · 지금까지 ${LOG.nickN}번 변경`:''}</small>`;
+  e.innerHTML=`비용 <b class="${have>=c?'ok':'no'}">${c.toLocaleString()} MANA</b> · 다음엔 2배`;
 }
 async function changeNick(){
   const nk=document.getElementById('menick').value.trim().slice(0,12);
@@ -6345,7 +6432,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
 </script>
 <script id="edgeback">
 (function(){
-  var EDGE=24,tr=null;
+  var EDGE=56,tr=null;
   function topPop(){
     var best=null,bz=-1e9,n=0;
     document.querySelectorAll('.pop.show').forEach(function(p){var z=parseInt(getComputedStyle(p).zIndex,10);if(isNaN(z))z=0;n++;if(z>=bz){bz=z;best=p}});
@@ -6621,14 +6708,14 @@ try{var q=new URLSearchParams(location.search);if(q.get('chat')==='1'){q.delete(
 function standaloneIOS(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);var sa=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));return {ios:ios,sa:sa}}
 function paint(){
   var b=document.getElementById('pushbox');if(!b)return;
-  if(!b.children.length){b.innerHTML='<div class="ps"></div><button type="button"></button>';b.querySelector('button').onclick=async function(){if(busy)return;busy=true;var bt=this;bt.disabled=true;var msg='';try{if(on()&&Notification.permission==='granted')await disable();else await enable()}catch(e){msg=(e&&e.message)||String(e);if(/cq_push|function|schema/i.test(msg))msg='서버 준비가 안 됐어요 (cq_push 설정 필요)';setOn(false)}busy=false;bt.disabled=false;paint();if(msg&&typeof qToast==='function')qToast(msg)}}
+  if(!b.children.length){b.innerHTML='<span class="lb ps"></span><button type="button" class="me-sw" aria-label="채팅 알림"></button>';b.querySelector('button').onclick=async function(){if(busy)return;busy=true;var bt=this;bt.disabled=true;var msg='';try{if(on()&&Notification.permission==='granted')await disable();else await enable()}catch(e){msg=(e&&e.message)||String(e);if(/cq_push|function|schema/i.test(msg))msg='서버 준비가 안 됐어요 (cq_push 설정 필요)';setOn(false)}busy=false;bt.disabled=false;paint();if(msg&&typeof qToast==='function')qToast(msg)}}
   var t=b.querySelector('.ps'),bt=b.querySelector('button'),st=standaloneIOS();
   var h,d,can=true,isOn=false;
-  if(!ok){can=false;h='사용할 수 없음';d=st.ios&&!st.sa?'홈 화면에 추가한 앱에서만 켤 수 있어요':(!window.isSecureContext?'https 주소에서 열어야 해요':'이 브라우저는 푸시 알림을 지원하지 않아요')}
-  else if(Notification.permission==='denied'){can=false;h='알림 차단됨';d='기기 설정 > 알림에서 이 앱을 허용해 주세요'}
-  else if(!U()){can=false;h='꺼짐';d='로그인하면 켤 수 있어요'}
-  else{isOn=on()&&Notification.permission==='granted';h=isOn?'켜짐':'꺼짐';d=isOn?'앱을 닫아도 새 채팅이 오면 알려 드려요':'앱을 닫아도 새 채팅을 받으려면 켜 주세요'}
-  t.innerHTML='<b>'+h+'</b>'+d;bt.textContent=isOn?'끄기':'켜기';bt.classList.toggle('on',isOn);bt.disabled=!can||busy;
+  if(!ok){can=false;d=st.ios&&!st.sa?'홈 화면 앱에서만':(!window.isSecureContext?'https에서만':'지원 안 함')}
+  else if(Notification.permission==='denied'){can=false;d='기기 설정에서 허용 필요'}
+  else if(!U()){can=false;d='로그인 필요'}
+  else{isOn=on()&&Notification.permission==='granted';d=''}
+  t.innerHTML='채팅 알림'+(d?'<small>'+d+'</small>':'');bt.textContent='';bt.classList.toggle('on',isOn);bt.disabled=!can||busy;
 }
 setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.contains('show'))paint()},500);
 })();
@@ -7176,6 +7263,33 @@ addEventListener('keydown',function(e){if(e.key!=='Escape')return;var ps=[].slic
 <script id="salvhguard">
 (function(){var r=document.documentElement;function fix(){if(r.classList.contains('salvh')&&(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop)){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}}
 addEventListener('scroll',fix,{passive:true});document.addEventListener('focusout',function(){setTimeout(fix,60)},true);addEventListener('resize',fix)})();
+</script>
+<script id="chatkb">
+// 채팅: 기기 키보드가 올라오면 채팅 창을 '보이는 영역'에 맞춰 줄여서 입력칸·전송 버튼이 항상 키보드 바로 위에 오게 함
+(function(){
+var vv=window.visualViewport;if(!vv)return;
+var on=false,raf=0;
+function pop(){return document.getElementById('chatpop')}
+function focusedInChat(){var a=document.activeElement,p=pop();return !!(p&&a&&p.contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))}
+function reset(){var p=pop();if(!p)return;var l=p.querySelector(':scope>.lst');if(!l)return;['height','transform','padding-bottom'].forEach(function(k){l.style.removeProperty(k)});on=false}
+function fit(){
+  raf=0;var p=pop();if(!p||!p.classList.contains('show')){if(on)reset();return}
+  var l=p.querySelector(':scope>.lst');if(!l)return;
+  var full=Math.max(window.innerHeight,document.documentElement.clientHeight);
+  var kbOpen=focusedInChat()&&vv.height<full-60;
+  if(!kbOpen){if(on)reset();return}
+  var list=document.getElementById('chlist'),atEnd=list?list.scrollHeight-list.scrollTop-list.clientHeight<60:false;
+  l.style.setProperty('height',Math.round(vv.height)+'px','important');
+  l.style.setProperty('transform','translateY('+Math.round(vv.offsetTop)+'px)','important');
+  l.style.setProperty('padding-bottom','8px','important');
+  on=true;
+  if(list&&atEnd)list.scrollTop=list.scrollHeight;
+}
+function req(){if(!raf)raf=requestAnimationFrame(fit)}
+vv.addEventListener('resize',req);vv.addEventListener('scroll',req);
+document.addEventListener('focusin',function(){setTimeout(req,30);setTimeout(req,350)},true);
+document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(req,400)},true);
+})();
 </script>
 </body>
 </html>
