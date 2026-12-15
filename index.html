@@ -3994,8 +3994,23 @@ const RZ_QUOTES=[
   '「절망의 루프는 끝났다. 지금 이 순간, 새로운 미래가 열린다!」'
 ];
 
+// 기본(plain) 스킨: 어두운 드론 없이 맑은 차임만
+function plainSound(big){
+  try{
+    const C=new (window.AudioContext||window.webkitAudioContext)(),now=C.currentTime;
+    const notes=big?[523.25,659.25,783.99,1046.5,1318.5]:[659.25,783.99,1046.5];
+    notes.forEach((f,i)=>{
+      const o=C.createOscillator(),g=C.createGain(),t=now+i*0.075;
+      o.type='sine';o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.015);g.gain.exponentialRampToValueAtTime(0.0008,t+0.5);
+      o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+0.52);
+    });
+    setTimeout(()=>{try{C.close()}catch(e){}},1500);
+  }catch(e){}
+}
 function reZeroSound(big){
   if(isMan()){manSound(big);return}
+  if(isPlain()){plainSound(big);return}
   try{
     const C = new (window.AudioContext || window.webkitAudioContext)();
     const now = C.currentTime;
@@ -4043,9 +4058,12 @@ function startRzFx(big){
   const speedScale = Math.max(0.75, Math.min(1.4, maxR / 550));
   const count = big ? 150 : 90;
   const particles = [];
+  // 기본(plain) 스킨: 리제로식 마녀 독기 대신 밝은 색종이 효과
+  const plainFx = isPlain() && !document.documentElement.classList.contains('man');
+  const PLAIN_COL = ['#4f8cff','#7cc4ff','#52d6a0','#ffd166','#ff8fab','#a78bfa'];
 
   for(let i = 0; i < count; i++){
-    const isMiasma = i % 3 === 0;
+    const isMiasma = !plainFx && i % 3 === 0;
     const ang = Math.random() * Math.PI * 2;
     const spd = (isMiasma ? (1.2 + Math.random() * 3.5) : (2.5 + Math.random() * 7.5)) * speedScale;
     particles.push({
@@ -4058,7 +4076,9 @@ function startRzFx(big){
       vrot: (Math.random() - 0.5) * 0.12,
       alpha: 0.95,
       isMiasma,
-      color: document.documentElement.classList.contains('man') ? (isMiasma ? (Math.random() < 0.5 ? '#1a1048' : '#4a0a52') : (Math.random() < 0.6 ? '#00f0ff' : '#ff2bd6')) : isMiasma ? (Math.random() < 0.5 ? '#8a1c68' : '#5b1f82') : (Math.random() < 0.6 ? '#7ce0ff' : '#ffffff')
+      confetti: plainFx,
+      w: 5 + Math.random() * 5, h: 9 + Math.random() * 7,
+      color: plainFx ? PLAIN_COL[(Math.random() * PLAIN_COL.length) | 0] : document.documentElement.classList.contains('man') ? (isMiasma ? (Math.random() < 0.5 ? '#1a1048' : '#4a0a52') : (Math.random() < 0.6 ? '#00f0ff' : '#ff2bd6')) : isMiasma ? (Math.random() < 0.5 ? '#8a1c68' : '#5b1f82') : (Math.random() < 0.6 ? '#7ce0ff' : '#ffffff')
     });
   }
 
@@ -4077,6 +4097,7 @@ function startRzFx(big){
       p.y += p.vy;
       p.vx *= 0.985;
       p.vy *= 0.985;
+      if(p.confetti) p.vy += 0.16;
       p.rot += p.vrot;
       p.alpha -= 0.008;
       if(p.alpha <= 0) continue;
@@ -4087,7 +4108,12 @@ function startRzFx(big){
       ctx.rotate(p.rot);
       ctx.globalAlpha = Math.max(0, p.alpha);
 
-      if(p.isMiasma){
+      if(p.confetti){
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        if(ctx.roundRect) ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 2); else ctx.rect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.fill();
+      } else if(p.isMiasma){
         const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, p.size);
         grad.addColorStop(0, p.color);
         grad.addColorStop(1, 'transparent');
@@ -7611,7 +7637,9 @@ document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(re
   var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
   var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
   var probe=null,B=40;
-  function safeL(){if(!probe){probe=document.createElement('div');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-left:env(safe-area-inset-left,0px)';document.body.appendChild(probe)}return parseFloat(getComputedStyle(probe).paddingLeft)||0}
+  function sp(){if(!probe){probe=document.createElement('div');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-left:env(safe-area-inset-left,0px);padding-top:env(safe-area-inset-top,0px)';document.body.appendChild(probe)}return getComputedStyle(probe)}
+  function safeL(){return parseFloat(sp().paddingLeft)||0}
+  function safeT(){return parseFloat(sp().paddingTop)||0}
   function closeIt(p){
     try{var a=document.activeElement;if(a&&a.blur&&p.contains(a))a.blur()}catch(e){}
     p.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
@@ -7629,6 +7657,8 @@ document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(re
     if(h){var hc=getComputedStyle(h),hpt=parseFloat(hc.paddingTop)||0,hpb=parseFloat(hc.paddingBottom)||0;
       cy=(h.offsetTop+hpt+(h.clientHeight-hpt-hpb)/2)*z}
     var top=Math.round(cy-B/2),left=Math.round(Math.max(16,safeL()+10));
+    // 폰 가로가 아니면(패드 등): 위쪽·옆쪽 간격을 똑같이
+    if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches){var g=Math.round(Math.max(16,safeT()+10,safeL()+10));top=left=g}
     bt.style.top=top+'px';bt.style.left=left+'px';
   }
   function kick(p){place(p);requestAnimationFrame(function(){place(p)});setTimeout(function(){place(p)},400)}
