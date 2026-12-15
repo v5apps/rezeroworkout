@@ -2133,10 +2133,13 @@ html.man .rk-av,html.man .pf-av,html.man .chm .cav,html.man .aadm-av,html.man .m
 @keyframes rkPed{from{transform:scaleY(0);opacity:0}}
 @keyframes rkPup{from{transform:translateY(14px);opacity:0}}
 /* 패드·가로 폰: 전체 화면 창 왼쪽 위 이전 버튼 */
-.fsbk-w{display:none}
-html.dev-ipad .fsbk-w,html.dev-galaxytab .fsbk-w{display:block}
-@media (orientation:landscape) and (max-height:520px){.fsbk-w{display:block}}
-.fsbk-w{position:sticky;top:0;height:0;z-index:30;pointer-events:none}
+.pop>.fsback{display:none}
+html.dev-ipad .pop>.fsback,html.dev-galaxytab .pop>.fsback{display:flex}
+@media (orientation:landscape) and (max-height:520px){.pop>.fsback{display:flex}
+  /* 가로 폰: 제목 아래 여백을 더 둬서 이전 버튼과 내용이 겹치지 않게 */
+  html body .pop:is(#expop,#exdet,#addpop,#adminpop,#rkpop,#mepop,#chatpop,#totpop,#qpop,#btpop,#btdecopop,#btfight,#profpop)>.lst>h3{margin-bottom:16px}
+}
+.pop>.fsback{z-index:40}
 .fsback{position:absolute;left:0;top:0;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;box-sizing:border-box;border-radius:50%;padding:0;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;
   color:var(--tx);background:color-mix(in srgb,var(--tx) 8%,transparent);border:1px solid color-mix(in srgb,var(--tx) 12%,transparent);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
@@ -2169,6 +2172,19 @@ html.man .fsback{color:var(--ice);border-color:color-mix(in srgb,var(--ice) 40%,
 /* 관리자 지급: MANA 카드만 살짝 반짝 */
 .totc.pg-bump{animation:pgBump .6s cubic-bezier(.22,1,.36,1)}
 @keyframes pgBump{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 2px var(--ok)}100%{transform:scale(1)}}
+/* 설정 창: 섹션 간격 넓히기 + 가로 두 줄일 때 양쪽 높이 맞추기 */
+#mepop .me-sec{margin-top:22px}
+#mepop .me-col>:first-child,#mepop .me-col>.me-grp:first-child>.me-sec:first-child{margin-top:0}
+@media (orientation:landscape){
+  #mepop .me-cols{align-items:stretch}
+  #mepop .me-col{display:flex;flex-direction:column;min-width:0}
+  #mepop .me-col>.me-grp:last-child{flex:1 1 auto;display:flex;flex-direction:column}
+  #mepop .me-col>.me-grp:last-child>.me-card:last-child,#mepop .me-col>.me-card:last-child{flex:1 1 auto}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #mepop .me-sec{margin-top:16px}
+  #mepop .me-col>:first-child,#mepop .me-col>.me-grp:first-child>.me-sec:first-child{margin-top:0}
+}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -4132,22 +4148,22 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><div class="me-cols"><div class="me-col">'+
-      '<div class="me-card me-top"><label class="me-av" aria-label="프로필 사진 바꾸기"><span id="meavimg"></span><i class="me-avcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><input type="file" id="meavf" accept="image/*" hidden></label><div class="me-id" id="meacct"></div><button class="btn sm ghost" id="melo">로그아웃</button></div>'+
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><div class="me-cols"><div class="me-col" id="mecol1">'+
+      '<div class="me-sec">계정</div><div class="me-card me-top"><label class="me-av" aria-label="프로필 사진 바꾸기"><span id="meavimg"></span><i class="me-avcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><input type="file" id="meavf" accept="image/*" hidden></label><div class="me-id" id="meacct"></div><button class="btn sm ghost" id="melo">로그아웃</button></div>'+
       '<div class="me-sec">배경 스킨</div><div id="skinbox"></div>'+
       '<div class="me-sec">닉네임</div><div class="me-card">'+
         '<div class="me-row"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임"><button class="btn sm" id="menickok">변경</button></div>'+
         '<div class="nick-cost" id="menickcost"></div>'+
         '<div class="me-row"><span class="lb">닉네임 색</span><button type="button" class="btn sm ghost" id="ncopen">팔레트</button></div>'+
-        '<div id="ncbox"></div></div></div><div class="me-col">'+
-      '<div class="me-sec">설정</div><div class="me-card">'+
+        '<div id="ncbox"></div></div></div><div class="me-col" id="mecol2">'+
+      '<div class="me-grp" id="megset"><div class="me-sec">설정</div><div class="me-card">'+
         '<div class="me-row"><span class="lb">글꼴</span><select class="inp me-sel" id="mefont"></select></div>'+
         '<div class="me-row" id="pushbox"></div>'+
-        '<div class="me-row"><span class="lb">같은 구간 먼저 도전<small>건너뛴 단계는 절반</small></span><button type="button" class="me-sw" id="meskip" aria-label="같은 구간 먼저 도전"></button></div></div>'+
-      '<div class="me-sec">관리</div><div class="me-card">'+
+        '<div class="me-row"><span class="lb">같은 구간 먼저 도전<small>건너뛴 단계는 절반</small></span><button type="button" class="me-sw" id="meskip" aria-label="같은 구간 먼저 도전"></button></div></div></div>'+
+      '<div class="me-grp" id="megadm"><div class="me-sec">관리</div><div class="me-card">'+
         '<div class="me-row" id="meadmrow" data-adm="0"><span class="lb">관리자 패널</span><button class="btn sm" id="meadmopen">열기</button></div>'+
         '<div id="meadm"></div><div id="menotif"></div>'+
-        '<div class="me-row"><span class="lb">단계 기록 초기화</span><button class="btn sm danger" id="mereset">초기화</button></div></div></div></div>'+
+        '<div class="me-row"><span class="lb">단계 기록 초기화</span><button class="btn sm danger" id="mereset">초기화</button></div></div></div></div></div>'+
       '<div id="memsg"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
@@ -6615,6 +6631,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
     else el.style.setProperty('opacity',String(Math.max(0,a)));}
   function paint(){raf=0;var c=tr;if(!c||!c.lock)return;var W=innerWidth,p=Math.min(1,c.dx/W);
     if(c.lst)c.lst.style.transform='translate3d('+c.dx+'px,0,0)';
+    if(c.fb)c.fb.style.transform='translate3d('+c.dx+'px,0,0)';
     setBg(c,1-p);
     if(c.under&&c.tp.fs)c.under.style.transform='translate3d('+(-W*0.28*(1-p))+'px,0,0)';
   }
@@ -6622,7 +6639,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
     if(e.touches.length!==1){tr=null;return}
     var t=e.touches[0];if(t.clientX>EDGE){tr=null;return}
     var tp=topPop();if(!tp){tr=null;return}
-    tr={x:t.clientX,y:t.clientY,tp:tp,dx:0,lock:false,lst:tp.kind==='pop'?tp.el.querySelector(':scope>.lst'):tp.el,under:tp.under,hist:[]};
+    tr={x:t.clientX,y:t.clientY,tp:tp,dx:0,lock:false,lst:tp.kind==='pop'?tp.el.querySelector(':scope>.lst'):tp.el,fb:tp.kind==='pop'?tp.el.querySelector(':scope>.fsback'):null,under:tp.under,hist:[]};
   },{passive:true,capture:true});
   document.addEventListener('touchmove',function(e){
     if(!tr)return;var t=e.touches[0],dx=t.clientX-tr.x,dy=t.clientY-tr.y;
@@ -6632,6 +6649,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
         tr.lock=true;
         if(tr.lst){tr.lst.style.transition='none';tr.lst.style.willChange='transform';if(tr.tp.fs)tr.lst.style.boxShadow='-10px 0 28px rgba(0,0,0,.22)'}
         if(tr.tp.kind==='pop'){tr.tp.el.style.transition='none'}
+        if(tr.fb)tr.fb.style.transition='none';
         if(tr.under&&tr.tp.fs){tr.under.style.transition='none';tr.under.style.willChange='transform'}
       }else return;
     }
@@ -6641,6 +6659,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
   },{passive:false,capture:true});
   function cleanup(c){
     var lst=c.lst,el=c.tp.el,u=c.under;
+    if(c.fb){c.fb.style.transition='';c.fb.style.transform=''}
     if(lst){lst.style.transition='';lst.style.transform='';lst.style.willChange='';lst.style.boxShadow='';lst.style.opacity=''}
     if(c.tp.kind==='pop'){el.style.transition='';el.style.removeProperty('background');el.style.removeProperty('opacity')}
     if(u){u.style.transition='';u.style.transform='';u.style.willChange=''}
@@ -6654,6 +6673,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
     var dist=commit?W-c.dx:c.dx,dur=Math.round(Math.max(170,Math.min(340,dist/Math.max(Math.abs(v),.9))));
     var T='transform '+dur+'ms '+EASE;
     if(c.lst){c.lst.style.transition=T;c.lst.style.transform='translate3d('+(commit?W:0)+'px,0,0)'}
+    if(c.fb){c.fb.style.transition=T;c.fb.style.transform='translate3d('+(commit?W:0)+'px,0,0)'}
     if(c.under&&c.tp.fs){c.under.style.transition=T;c.under.style.transform=commit?'translate3d(0,0,0)':'translate3d('+(-W*.28)+'px,0,0)'}
     if(c.tp.kind==='pop'){var el=c.tp.el;el.style.transition=(c.tp.fs?'background ':'opacity ')+dur+'ms '+EASE;setBg(c,commit?0:1)}
     else if(commit&&c.lst){c.lst.style.transition=T+',opacity '+dur+'ms';c.lst.style.opacity='0'}
@@ -7537,7 +7557,8 @@ document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(re
 })();
 </script>
 <script id="fsbackjs">
-// 패드·가로 폰: 전체 화면 창 왼쪽 위 '이전' 버튼 (화면 왼쪽 위, 제목과 같은 높이)
+// 패드·가로 폰: 전체 화면 창 왼쪽 위 '이전' 버튼
+// 버튼은 창 내용(.lst)이 아니라 창 바깥 틀(.pop)에 붙여서, 창이 열리는 확대·이동 애니메이션과 상관없이 처음부터 제자리에 고정
 (function(){
   var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
   var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -7548,31 +7569,28 @@ document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(re
     p.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
     setTimeout(function(){if(!p.classList.contains('show'))return;var b=p.querySelector('[id$="close"],.pclose,#cfno,button.ghost');if(b)b.click()},90);
   }
+  function zoomOf(el){var z=1;for(var e=el;e&&e.nodeType===1;e=e.parentElement){var zz=parseFloat(getComputedStyle(e).zoom);if(zz>0)z*=zz}return z}
   function place(p){
     var l=p.querySelector(':scope>.lst');if(!l)return;
-    var w=l.querySelector(':scope>.fsbk-w');
-    if(!w){w=document.createElement('div');w.className='fsbk-w';w.innerHTML='<button type="button" class="fsback" aria-label="이전">'+SVG+'</button>';l.insertBefore(w,l.firstChild);
-      w.firstChild.addEventListener('click',function(e){e.stopPropagation();closeIt(p)})}
-    if(getComputedStyle(w).display==='none')return;
-    var bt=w.firstChild,cs=getComputedStyle(l);
-    w.style.top=(parseFloat(cs.paddingTop)||0)+'px';
-    // 창에 확대(zoom)가 걸려 있어도 화면에서 40px, 화면 왼쪽 위에 오도록 보정
-    
-    var z=1;for(var e=bt;e&&e.nodeType===1;e=e.parentElement){var zz=parseFloat(getComputedStyle(e).zoom);if(zz>0)z*=zz}
-    var sz=B/z;bt.style.setProperty('width',sz+'px','important');bt.style.setProperty('height',sz+'px','important');bt.firstChild.style.width=bt.firstChild.style.height=(22/z)+'px';
-    var wr=w.getBoundingClientRect(),h=l.querySelector(':scope>h3');
-    var cy=h?(function(r){var hc=getComputedStyle(h),pt=parseFloat(hc.paddingTop)||0,pb=parseFloat(hc.paddingBottom)||0;return r.top+(pt+(r.height/z-pt-pb)/2)*z})(h.getBoundingClientRect()):wr.top+B/2;
-    bt.style.left=((Math.max(16,safeL()+10)-wr.left)/z)+'px';
-    bt.style.top=((cy-B/2-wr.top)/z)+'px';
+    var bt=p.querySelector(':scope>.fsback');
+    if(!bt){bt=document.createElement('button');bt.type='button';bt.className='fsback';bt.setAttribute('aria-label','이전');bt.innerHTML=SVG;p.appendChild(bt);
+      bt.addEventListener('click',function(e){e.stopPropagation();closeIt(p)})}
+    if(getComputedStyle(bt).display==='none')return;
+    // 레이아웃 값(offsetTop × 확대율)으로만 계산 → 애니메이션 중에도 최종 위치
+    var z=zoomOf(l),h=l.querySelector(':scope>h3'),cy=40;
+    if(h){var hc=getComputedStyle(h),hpt=parseFloat(hc.paddingTop)||0,hpb=parseFloat(hc.paddingBottom)||0;
+      cy=(h.offsetTop+hpt+(h.clientHeight-hpt-hpb)/2)*z}
+    var top=Math.round(cy-B/2),left=Math.round(Math.max(16,safeL()+10));
+    bt.style.top=top+'px';bt.style.left=left+'px';
   }
-  function kick(p){place(p);requestAnimationFrame(function(){place(p)});setTimeout(function(){place(p)},160);setTimeout(function(){place(p)},420);setTimeout(function(){place(p)},800)}
+  function kick(p){place(p);requestAnimationFrame(function(){place(p)});setTimeout(function(){place(p)},400)}
   // 창이 나중에 만들어지는 경우도 있어서 문서 전체에서 감시
   new MutationObserver(function(ms){
     for(var i=0;i<ms.length;i++){var m=ms[i],t=m.target;
-      if(m.type==='attributes'){if(t.classList&&t.classList.contains('pop')&&FS.indexOf(t.id)>=0&&t.classList.contains('show')&&!t._fsShow){t._fsShow=1;kick(t)}else if(t.classList&&t.classList.contains('pop')&&!t.classList.contains('show'))t._fsShow=0}
-      else{var p=t.closest&&t.closest('.pop.show');if(p&&FS.indexOf(p.id)>=0){var l=p.querySelector(':scope>.lst');if(l&&!l.querySelector(':scope>.fsbk-w'))place(p)}}
+      if(t.classList&&t.classList.contains('pop')&&FS.indexOf(t.id)>=0){
+        if(t.classList.contains('show')&&!t._fsShow){t._fsShow=1;kick(t)}else if(!t.classList.contains('show'))t._fsShow=0}
     }
-  }).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+  }).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});
   addEventListener('resize',function(){FS.forEach(function(id){var p=document.getElementById(id);if(p&&p.classList.contains('show'))setTimeout(function(){place(p)},60)})});
 })();
 </script>
@@ -7605,8 +7623,16 @@ function notifPreview(k){
   if(k==='quest'){dayFresh();const qs=todaysQuests();return kd.ex(qs.filter(q=>LOG.day.got.includes(q.id)).length,qs.length)}
   return kd.ex();
 }
-// 관리자 칸을 다시 그릴 때마다 전체 알림 칸도 함께
-{const _dm=drawMeAdm;drawMeAdm=function(){_dm.apply(this,arguments);try{drawNotif()}catch(e){}}}
+// 설정 배치: 관리자 모드면 「설정」 묶음을 닉네임 아래로, 「관리」 묶음을 오른쪽 맨 위로. 일반 사용자는 원래 순서
+function meLayout(){
+  const c1=document.getElementById('mecol1'),c2=document.getElementById('mecol2'),gs=document.getElementById('megset'),ga=document.getElementById('megadm');
+  if(!c1||!c2||!gs||!ga)return;
+  if(ADMIN){if(gs.parentNode!==c1||c1.lastElementChild!==gs)c1.appendChild(gs);if(c2.firstElementChild!==ga)c2.insertBefore(ga,c2.firstChild)}
+  else{if(c2.firstElementChild!==gs)c2.insertBefore(gs,c2.firstChild);if(ga.previousElementSibling!==gs)gs.after(ga)}
+  document.getElementById('mepop').classList.toggle('me-admlay',!!ADMIN);
+}
+// 관리자 칸을 다시 그릴 때마다 전체 알림 칸과 배치도 함께
+{const _dm=drawMeAdm;drawMeAdm=function(){_dm.apply(this,arguments);try{meLayout()}catch(e){}try{drawNotif()}catch(e){}}}
 async function drawNotif(){
   const box=document.getElementById('menotif');if(!box)return;
   if(!ADMIN||!sb||!user){box.innerHTML='';return}
