@@ -2166,6 +2166,9 @@ html.man .fsback{color:var(--ice);border-color:color-mix(in srgb,var(--ice) 40%,
 #menotif .nt-mut{font-size:12px;color:var(--mut)}
 #menotif .nt-foot{padding:2px 14px 10px;font-size:11px}
 #menotif .nt-head{padding:12px 0 4px}#menotif .nt-item{margin:8px 0}#menotif .nt-top{padding:10px 12px 4px!important}#menotif .nt-msg,#menotif .nt-ctl{margin-left:12px;margin-right:12px}#menotif .nt-foot{padding:2px 0 10px}
+/* 관리자 지급: MANA 카드만 살짝 반짝 */
+.totc.pg-bump{animation:pgBump .6s cubic-bezier(.22,1,.36,1)}
+@keyframes pgBump{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 2px var(--ok)}100%{transform:scale(1)}}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -4886,11 +4889,12 @@ async function loadGrants(){
     if(!r||r.error)return;
     const g={r:0,m:0};(r.data||[]).forEach(x=>{const a=Math.round(+x.amount)||0;if(x.mode==='m')g.m+=a;else g.r+=a});
     const sk='cqGrantSeen_'+user.id,st=getJ(sk,null),k=modeK();
-    let d=0;GRANTS=g;
+    let d=0;const same=typeof GRANTS==='object'&&GRANTS&&GRANTS.r===g.r&&GRANTS.m===g.m;GRANTS=g;
     if(!st)setJ(sk,{r:g.r,m:g.m});
     else{d=g[k]-(+st[k]||0);if(d){st[k]=g[k];setJ(sk,st)}}
     if(d)qToast(d>0?`관리자가 ${d.toLocaleString()} MANA를 지급했어요!`:`관리자가 ${(-d).toLocaleString()} MANA를 회수했어요`);
-    render();
+    // 지급 내역이 그대로면 메인 화면을 다시 그리지 않음 (창 열 때 버벅임 방지)
+    if(!same||d)render();
   }catch(e){}
 }
 
@@ -4987,7 +4991,7 @@ async function openProfile(x,idx,adm){
     if(mine)h+=`<div class="pf-photo"><button type="button" class="btn ghost sm" id="pfpick">${avOk(AVATARS[x.user_id])?'사진 바꾸기':'사진 추가'}</button>${avOk(AVATARS[x.user_id])?'<button type="button" class="btn ghost sm" id="pfdel">사진 지우기</button>':''}<input type="file" id="pffile" accept="image/*" hidden></div><div class="pf-msg" id="pfmsg"></div>`;
     body.innerHTML=h;
     try{if(ADMIN&&sb&&user&&!mine)muteUI(body,x)}catch(e){}
-    if(mine)body.querySelectorAll('.bdg-slot.own').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();draw(curOther,curStats,curUpd,false);document.querySelectorAll(`.rk-row[data-uid="${user.id}"] .rkb`).forEach(el=>{el.outerHTML=badgeSvg(curBadge(),22,'rkb')})});
+    if(mine)body.querySelectorAll('.bdg-slot.own').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();body.querySelectorAll('.bdg-slot').forEach(e=>e.classList.toggle('rep',e===b));{const nm=body.querySelector('.pf-nm .pfb');if(nm)nm.outerHTML=badgeSvg(curBadge(),28,'pfb');else{const n=body.querySelector('.pf-nm');if(n)n.insertAdjacentHTML('beforeend',badgeSvg(curBadge(),28,'pfb'))}}document.querySelectorAll('.rk-pi.me .rk-pnm .rkb').forEach(el=>{el.outerHTML=badgeSvg(curBadge(),16,'rkb')});document.querySelectorAll(`.rk-row[data-uid="${user.id}"] .rkb`).forEach(el=>{el.outerHTML=badgeSvg(curBadge(),22,'rkb')})});
     if(ADMIN&&sb&&user){
       const gm=(t,ok)=>{const m=document.getElementById('pgmsg');if(m){m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}};
       const give=async amt=>{
@@ -5000,9 +5004,13 @@ async function openProfile(x,idx,adm){
         const tb=MAN_ACTIVE?'cq_profiles_man':'cq_profiles';x.aura=Number(x.aura||0)+amt;
         try{await withTO(sb.from(tb).update({aura:x.aura}).eq('user_id',x.user_id),6000)}catch(e){}
         document.querySelectorAll(`.rk-row[data-uid="${x.user_id}"] .au`).forEach(el=>{el.textContent=x.aura.toLocaleString()+' MANA'});
-        if(mine){await loadGrants();await syncCloud()}
-        draw(curOther,curStats,curUpd,false);
+        // 창 전체를 다시 그리지 않고 MANA 숫자만 부드럽게 바꿈 (사진·위치가 깜빡이지 않게)
+        try{const tv=body.querySelector('.totc.hi .tv');if(tv){const from=x.aura-amt,to=x.aura,t0=performance.now(),D=600;
+          const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);tv.textContent=Math.round(from+(to-from)*e).toLocaleString();if(k<1)requestAnimationFrame(step)};
+          requestAnimationFrame(step);const c=tv.closest('.totc');c.classList.remove('pg-bump');void c.offsetWidth;c.classList.add('pg-bump')}}catch(e){}
         gm(`${Math.abs(amt).toLocaleString()} MANA를 ${amt>0?'지급':'회수'}했어요.`,true);
+        const ia=document.getElementById('pgamt');if(ia)ia.value='';
+        if(mine){try{await loadGrants();await syncCloud()}catch(e){}}
       };
       body.querySelectorAll('.pg-quick button').forEach(b=>b.onclick=()=>give(b.dataset.a));
       document.getElementById('pgok').onclick=()=>give(document.getElementById('pgamt').value);
@@ -5129,7 +5137,7 @@ setInterval(()=>{
 let grantCh=null,grantTm=0;
 function grantLiveStart(){
   if(!sb||!user||grantCh)return;
-  try{grantCh=sb.channel('grant-live-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'cq_grants'},async()=>{try{await loadGrants();render()}catch(e){}}).subscribe()}catch(e){grantCh=null}
+  try{grantCh=sb.channel('grant-live-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'cq_grants',filter:'user_id=eq.'+user.id},async()=>{try{await loadGrants();render()}catch(e){}}).subscribe()}catch(e){grantCh=null}
 }
 setInterval(async()=>{if(!sb||!user||document.hidden)return;try{const b=totalAura();await loadGrants();if(totalAura()!==b)render()}catch(e){}},15000);
 setInterval(()=>{if(user)grantLiveStart()},4000);
@@ -7010,7 +7018,11 @@ function publish(){clearTimeout(pubTm);pubTm=setTimeout(async()=>{
   }catch(e){}
 },1200)}
 function spend(cost){if(totalAura()<cost)return false;LOG.spent[modeK()]+=cost;return true}
-function commit(){saveLog();publish();try{render()}catch(e){}}
+// 전투 창이 떠 있는 동안에는 뒤의 메인 화면을 다시 그리지 않고, 창을 닫을 때 한 번만 그림 (연속 강화 중 버벅임 방지)
+let BT_DIRTY=false;
+const btOpen=()=>['btpop','btdecopop','btfight'].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains('show')});
+function commit(){saveLog();publish();if(btOpen()){BT_DIRTY=true;return}try{render()}catch(e){}}
+new MutationObserver(()=>{if(BT_DIRTY&&!btOpen()){BT_DIRTY=false;try{render()}catch(e){}}}).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});
 
 // ---- 아바타 그림 ----
 window.btAvatar=function(av,size,flip){
@@ -7167,10 +7179,22 @@ function hubPop(){
   return pop;
 }
 function seg(){document.querySelectorAll('#btseg [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===ST.tab))}
-function draw(){seg();if(ST.tab==='p')drawP();else drawC()}
+function draw(){seg();const v=document.getElementById('btview');if(v&&v.dataset.tab!==ST.tab){v.dataset.tab=ST.tab;v.innerHTML='';delete v.dataset.kind}if(ST.tab==='p')drawP();else drawC()}
 function myFighter(){const b=B(),s=statsOf(b);return Object.assign({name:nick||'나',av:b.av},s)}
+// 이미 그려진 화면이면 전체를 다시 그리지 않고 바뀐 부분만 (깜빡임·애니메이션 재시작 방지)
+const avKey=av=>JSON.stringify(av||{})+'|'+(av&&isX(av.o)&&CIMG[av.o.slice(2)]?1:0);
 function drawP(){
   const v=document.getElementById('btview');if(!v)return;const b=B(),s=statsOf(b);
+  const hero=v.querySelector(':scope>.bt-hero'),sv=v.querySelector('#btsubv');
+  if(hero&&sv){
+    const ak=avKey(b.av),ha=hero.querySelector('.bt-heroav');if(ha.dataset.k!==ak){ha.innerHTML=btAvatar(b.av,74);ha.dataset.k=ak}
+    hero.querySelector('.bt-pts b').textContent=fmt(totalAura());
+    hero.querySelector('.bt-chips').innerHTML=`<span>${ICO.atk}${STAT.atk.f(s.atk)}</span><span>${ICO.spd}${STAT.spd.f(s.spd)}</span><span>${ICO.hp}${STAT.hp.f(s.hp)}</span>`;
+    hero.querySelector('.bt-sub').innerHTML=`전투력 <b>${fmt(power(s))}</b> · ${b.w}승 ${b.l}패`;
+    v.querySelectorAll('#btsub [data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===ST.sub));
+    if(ST.sub==='opp')drawOpp();else drawUp();
+    return;
+  }
   v.innerHTML=`<div class="bt-hero"><div class="bt-heroav">${btAvatar(b.av,74)}</div><div class="bt-heroinfo"><div class="bt-pts"><span>보유 MANA</span><b>${fmt(totalAura())}</b></div>
     <div class="bt-chips"><span>${ICO.atk}${STAT.atk.f(s.atk)}</span><span>${ICO.spd}${STAT.spd.f(s.spd)}</span><span>${ICO.hp}${STAT.hp.f(s.hp)}</span></div>
     <div class="bt-sub">전투력 <b>${fmt(power(s))}</b> · ${b.w}승 ${b.l}패</div>
@@ -7178,11 +7202,20 @@ function drawP(){
     <div class="bt-seg sm" id="btsub"><button type="button" data-s="opp">대전 상대</button><button type="button" data-s="up">능력치 강화</button></div>
     <div id="btsubv"></div>`;
   v.querySelector('#btdeco').onclick=openDeco;
+  {const ha=v.querySelector('.bt-heroav');if(ha)ha.dataset.k=avKey(b.av)}
   v.querySelectorAll('#btsub [data-s]').forEach(x=>{x.classList.toggle('on',x.dataset.s===ST.sub);x.onclick=()=>{ST.sub=x.dataset.s;drawP()}});
   if(ST.sub==='opp')drawOpp();else drawUp();
 }
 function drawUp(){
   const w=document.getElementById('btsubv');if(!w)return;const b=B();
+  if(w.dataset.kind==='up'&&w.querySelectorAll('.bt-upbtn').length===3){
+    w.querySelectorAll('.bt-upbtn').forEach(x=>{const k=x.dataset.k,L=b[k],mx=L>=BT_MAX,c=costOf(L),row=x.closest('.bt-up');
+      row.querySelector('.bt-upnm').innerHTML=`${STAT[k].n} <small>Lv ${L}${mx?' (최대)':' → '+(L+1)}</small>`;
+      row.querySelector('.bt-upv').innerHTML=`${STAT[k].f(STAT[k].v(L))}${mx?'':` → <b>${STAT[k].f(STAT[k].v(L+1))}</b>`}`;
+      if(!x.classList.contains('bt-holding')){x.innerHTML=mx?'최대':fmt(c)+'<small>MANA</small>';x.disabled=!(!mx&&totalAura()>=c)}});
+    return;
+  }
+  w.dataset.kind='up';
   w.innerHTML=['atk','spd','hp'].map(k=>{const L=b[k],mx=L>=BT_MAX,c=costOf(L),can=!mx&&totalAura()>=c;
     return `<div class="bt-up"><div class="bt-upic">${ICO[k]}</div><div class="bt-upinfo"><div class="bt-upnm">${STAT[k].n} <small>Lv ${L}${mx?' (최대)':' → '+(L+1)}</small></div><div class="bt-upv">${STAT[k].f(STAT[k].v(L))}${mx?'':` → <b>${STAT[k].f(STAT[k].v(L+1))}</b>`}</div></div>
     <button type="button" class="btn sm bt-upbtn" data-k="${k}" ${can?'':'disabled'}>${mx?'최대':fmt(c)+'<small>MANA</small>'}</button></div>`}).join('')+
@@ -7221,15 +7254,20 @@ async function loadOpp(force){
 async function drawOpp(force){
   const w=document.getElementById('btsubv');if(!w)return;const b=B();
   const left=Math.max(0,DAY_REWARD-b.day.n);
-  w.innerHTML=`<div class="bt-tool"><span class="bt-note">오늘 보상 대결 <b>${left}</b>/${DAY_REWARD}</span><button type="button" class="bt-ib" id="btref" aria-label="새로고침">${ICO.ref}</button><button type="button" class="btn sm bt-rand" id="btrand">${ICO.dice}랜덤 대결</button></div><div class="bt-list" id="btopp"><div class="bt-empty">불러오는 중…</div></div>`;
+  const keep=w.dataset.kind==='opp'&&w.querySelector('#btopp .bt-row');
+  if(keep){const n=w.querySelector('.bt-note b');if(n)n.textContent=left}
+  else{w.dataset.kind='opp';w.innerHTML=`<div class="bt-tool"><span class="bt-note">오늘 보상 대결 <b>${left}</b>/${DAY_REWARD}</span><button type="button" class="bt-ib" id="btref" aria-label="새로고침">${ICO.ref}</button><button type="button" class="btn sm bt-rand" id="btrand">${ICO.dice}랜덤 대결</button></div><div class="bt-list" id="btopp"><div class="bt-empty">불러오는 중…</div></div>`;
   w.querySelector('#btref').onclick=()=>drawOpp(true);
-  w.querySelector('#btrand').onclick=()=>{if(ST.opp&&ST.opp.length)duel(ST.opp[Math.floor(Math.random()*ST.opp.length)])};
+  w.querySelector('#btrand').onclick=()=>{if(ST.opp&&ST.opp.length)duel(ST.opp[Math.floor(Math.random()*ST.opp.length)])};}
   if(!user){w.querySelector('#btopp').innerHTML='<div class="bt-empty">로그인하면 대결할 수 있어요</div>';return}
   await Promise.all([loadOpp(force),loadCat()]);
   const L=document.getElementById('btopp');if(!L)return;
   if(ST.err){L.innerHTML=`<div class="bt-empty">${ST.err}</div>`;return}
   if(!ST.opp||!ST.opp.length){L.innerHTML='<div class="bt-empty">아직 대결할 상대가 없어요</div>';return}
   const mp=power(statsOf(B()));
+  const osig=mp+'#'+ST.opp.map(o=>o.id+':'+power(o.s)+':'+avKey(o.bt.av)+':'+o.name).join('|');
+  if(L.dataset.sig===osig&&L.querySelector('.bt-row'))return;
+  L.dataset.sig=osig;
   L.innerHTML=ST.opp.map((o,i)=>`<div class="bt-row"><div class="bt-rav">${btAvatar(o.bt.av,36)}</div><div class="bt-rinfo"><div class="bt-rnm">${esc(o.name)}</div><div class="bt-rst">공 ${o.s.atk} · 속 ${o.s.spd.toFixed(2)} · 체 ${o.s.hp}</div></div><div class="bt-rpw ${power(o.s)>mp?'hi':''}">${fmt(power(o.s))}</div><button type="button" class="bt-sw" data-i="${i}" aria-label="${esc(o.name)}와 대결">${SW}</button></div>`).join('');
   L.querySelectorAll('.bt-sw').forEach(x=>x.onclick=()=>duel(ST.opp[+x.dataset.i]));
 }
@@ -7251,12 +7289,25 @@ let decoCat='o';
 function openDeco(){
   const pop=mkPop('btdecopop','아바타 꾸미기');pop.style.zIndex=24;
   const body=pop.querySelector('.pbody');
-  const paint=()=>{
+  const paint=full=>{
     const b=B();
+    const ids=decoCat==='hc'?String(HAIR.length):ITEMS[decoCat].l.map(x=>x[0]+(x[0].startsWith('x:')&&CIMG[x[0].slice(2)]?'i':'')).join(',');
+    const sig=decoCat+'|'+ids+'|'+(typeof ADMIN!=='undefined'&&ADMIN?1:0)+'|'+(isX(b.av.o)&&CIMG[b.av.o.slice(2)]?1:0);
+    if(full!==true&&body.dataset.sig===sig&&body.querySelector('#btitems')){
+      const pv=body.querySelector('.bt-decoprev'),ak=avKey(b.av);if(pv.dataset.k!==ak){pv.innerHTML=btAvatar(b.av,110);pv.dataset.k=ak}
+      body.querySelector('.bt-pts b').textContent=fmt(totalAura());
+      body.querySelectorAll('#btitems .bt-item').forEach(x=>{
+        if(decoCat==='hc'){x.classList.toggle('on',b.av.hc===+x.dataset.i);return}
+        const id=x.dataset.id,it=ITEMS[decoCat].l.find(y=>y[0]===id);if(!it)return;const own=owns(decoCat,id),on=b.av[decoCat]===id;
+        x.classList.toggle('on',on);x.classList.toggle('lock',!own);const sm=x.querySelector('small');if(sm)sm.textContent=on?'장착 중':own?'보유':fmt(it[2])+' MANA'});
+      return;
+    }
+    body.dataset.sig=sig;
     body.innerHTML=`<div class="bt-decoprev">${btAvatar(b.av,110)}</div><div class="bt-pts c"><span>보유 MANA</span><b>${fmt(totalAura())}</b></div>
       <div class="bt-seg sm" id="btdcat">${Object.keys(ITEMS).map(c=>`<button type="button" data-c="${c}">${ITEMS[c].t}</button>`).join('')}<button type="button" data-c="hc">머리색</button></div>
       <div class="bt-items" id="btitems"></div>${decoCat!=='o'&&decoCat!=='a'&&isX(b.av.o)&&CIMG[b.av.o.slice(2)]?'<div class="totsum">그림 스킨을 입은 동안에는 머리·무기·머리색이 보이지 않아요</div>':''}${decoCat==='o'&&typeof ADMIN!=='undefined'&&ADMIN?admUpHtml():''}`;
-    if(decoCat==='o'&&typeof ADMIN!=='undefined'&&ADMIN)admUpWire(body,paint);
+    {const pv=body.querySelector('.bt-decoprev');if(pv)pv.dataset.k=avKey(b.av)}
+    if(decoCat==='o'&&typeof ADMIN!=='undefined'&&ADMIN)admUpWire(body,()=>paint(true));
     body.querySelectorAll('#btdcat [data-c]').forEach(x=>{x.classList.toggle('on',x.dataset.c===decoCat);x.onclick=()=>{decoCat=x.dataset.c;paint()}});
     const it=body.querySelector('#btitems');
     if(decoCat==='hc'){it.innerHTML=HAIR.map((c,i)=>`<button type="button" class="bt-item${b.av.hc===i?' on':''}" data-i="${i}"><i class="bt-sw8" style="background:${c}"></i><span>${i===0?'기본':'색 '+(i+1)}</span><small>무료</small></button>`).join('');
@@ -7276,7 +7327,7 @@ function openDeco(){
   };
   pop.querySelector('.pclose').onclick=()=>{pop.classList.remove('show');if(document.getElementById('btpop').classList.contains('show'))drawP()};
   pop.onclick=e=>{if(e.target===pop){pop.classList.remove('show');drawP()}};
-  paint();pop.classList.add('show');
+  paint(true);pop.classList.add('show');
   loadCat(true).then(()=>{if(pop.classList.contains('show'))paint()});
 }
 // ---- 관리자: 그림 파일로 스킨 올리기 ----
@@ -7338,10 +7389,14 @@ const clanBuff=c=>({atk:1+0.05*(c.atk_lv|0),spd:1+0.03*(c.spd_lv|0)});
 async function drawC(){
   const v=document.getElementById('btview');if(!v)return;
   if(!sb||!user){v.innerHTML='<div class="bt-empty">로그인하면 클랜에 들어갈 수 있어요</div>';return}
-  v.innerHTML='<div class="bt-empty">불러오는 중…</div>';
+  const had=v.dataset.kind==='c'&&v.querySelector('.bt-card,.bt-row,.bt-up');
+  if(!had){v.dataset.kind='c';v.innerHTML='<div class="bt-empty">불러오는 중…</div>'}
   try{await loadClan();await loadClans()}catch(e){v.innerHTML=`<div class="bt-empty">${tblErr(e)}</div>`;return}
   if(ST.tab!=='c')return;
+  const sc=v.closest('.lst'),top=sc?sc.scrollTop:0;
+  v.dataset.kind='c';
   if(!ST.clan)drawNoClan(v);else drawMyClan(v);
+  if(sc&&had)sc.scrollTop=top;
 }
 function clanRow(c,btn){return `<div class="bt-row"><div class="bt-rav">${emblem(c,34)}</div><div class="bt-rinfo"><div class="bt-rnm">${esc(c.name)}</div><div class="bt-rst">${c.n}/${CLAN_MAX}명 · 공 Lv ${c.atk_lv} · 속 Lv ${c.spd_lv} · ${c.wins}승 ${c.losses}패</div></div>${btn}</div>`}
 function drawNoClan(v){
