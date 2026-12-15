@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Workout</title>
-<script>try{var _t=localStorage.getItem("cqTheme");if(_t==="man")document.documentElement.classList.add("man");else if(_t==="plain"||!_t)document.documentElement.classList.add("plain")}catch(e){}</script>
+<script>try{var _t=localStorage.getItem("cqTheme");if(!localStorage.getItem("cqDiff"))localStorage.setItem("cqDiff",_t==="man"?"hard":"easy");if(_t==="man")document.documentElement.classList.add("man");else if(_t==="plain"||!_t)document.documentElement.classList.add("plain")}catch(e){}</script>
 <script id="cqfont">(function(){
 var F=[['','모드 기본',''],
 ['Pretendard Variable','Pretendard (깔끔한 고딕)','https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'],
@@ -1724,6 +1724,23 @@ html .grid::-webkit-scrollbar,html .layout-shell .col-secondary .grid::-webkit-s
 .pop.swiped>.lst,.pop.swiped.closing>.lst,.pop.swiped.show>.lst{animation:none!important}
 #tierpop.swiped,#tierpop.swiped .ti,#tierpop.swiped.show.closing,#tierpop.swiped.show.closing .ti{animation:none!important}
 #chatpop .lst{height:9999px}
+.pop.swiped.closing,.pop.swiped.closing>.lst{animation:none!important;opacity:0!important}
+#tierpop.swiped.show.closing{opacity:0!important}
+html{transition:none!important}
+@media (hover:none) and (pointer:coarse){.pop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.pop.show>.lst{will-change:transform,opacity}}
+#vdiag{display:block!important}
+@media (orientation:portrait){#qtoast,#admtoast,#taptoast{top:calc(max(16px,var(--safe-t)) + 22px)!important}}
+#skinbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}
+#skinbox button{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 6px 8px;border-radius:14px;border:1.5px solid var(--border);background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:border-color .2s,transform .15s}
+#skinbox button:active{transform:scale(.97)}
+#skinbox button i{display:block;height:46px;border-radius:9px;position:relative;overflow:hidden}
+#skinbox button i::after{content:'';position:absolute;left:8px;right:8px;bottom:7px;height:9px;border-radius:5px;background:var(--sk2)}
+#skinbox button i::before{content:'';position:absolute;left:8px;top:7px;width:18px;height:18px;border-radius:6px;background:var(--sk3)}
+#skinbox button[data-s=plain] i{background:linear-gradient(160deg,#f3f5fa,#e3e8f2);--sk2:#3b7bff;--sk3:#cfe3db}
+#skinbox button[data-s=man] i{background:linear-gradient(160deg,#120a24,#06030d);--sk2:linear-gradient(90deg,#00f0ff,#ff2a6d);--sk3:#fcee0a}
+#skinbox button[data-s=rz] i{background:linear-gradient(160deg,#1a1430,#0b0818);--sk2:linear-gradient(90deg,#7ce0ff,#b67cff);--sk3:#e8c670}
+#skinbox button.on{border-color:var(--ok,#36c98e);box-shadow:0 0 0 2px rgba(54,201,142,.25)}
+#skinbox button.on::after{content:'✓';position:absolute;right:9px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--ok,#36c98e);color:#fff;font-size:11px;line-height:18px;text-align:center}
 </style>
 <style id="nosel">
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -3680,7 +3697,7 @@ function openMe(){
   let pop=document.getElementById('mepop');
   if(!pop){
     pop=document.createElement('div');pop.className='pop';pop.id='mepop';
-    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>글꼴</h4><div class="merow"><select class="inp" id="mefont" style="margin-top:0"></select></div><div id="mefontpv">가나다라 맨몸운동 퀘스트 ABC 0123</div><h4>닉네임 색</h4><div id="ncbox"></div><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임 (최대 12자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4 class="acsec">계정</h4><div class="merow acsec"><span id="meacct" style="flex:1;font-size:13px;color:var(--ice)"></span><button class="btn" id="melo">로그아웃</button></div><div class="merow acsec" id="meadmrow" data-adm="0"><span style="flex:1;font-size:13px;color:var(--mut)">관리자 패널</span><button class="btn" id="meadmopen">열기</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
+    pop.innerHTML='<div class="lst"><h3>내 정보</h3><h4>배경 스킨</h4><div id="skinbox"></div><h4>글꼴</h4><div class="merow"><select class="inp" id="mefont" style="margin-top:0"></select></div><div id="mefontpv">가나다라 맨몸운동 퀘스트 ABC 0123</div><h4>닉네임 색</h4><div id="ncbox"></div><h4>닉네임 변경</h4><div class="merow"><input class="inp" id="menick" maxlength="12" placeholder="새 닉네임 (최대 12자)"><button class="btn" id="menickok">변경</button></div><div class="nick-cost" id="menickcost"></div><h4>같은 구간 먼저 도전</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 깰 단계와 같은 구간 안에서는 아무 단계나 먼저 깰 수 있어요. 건너뛴 단계는 MANA를 절반만 받고, 다른 구간은 열리지 않아요.</span><button class="btn" id="meskip" style="min-width:72px"></button></div><h4>단계 정보 초기화</h4><div class="merow"><span style="flex:1;font-size:12.5px;line-height:1.45;color:var(--mut)">지금 모드의 깬 단계와 다시 깨기 기록을 모두 지워요.</span><button class="btn danger" id="mereset">초기화</button></div><h4 class="acsec">계정</h4><div class="merow acsec"><span id="meacct" style="flex:1;font-size:13px;color:var(--ice)"></span><button class="btn" id="melo">로그아웃</button></div><div class="merow acsec" id="meadmrow" data-adm="0"><span style="flex:1;font-size:13px;color:var(--mut)">관리자 패널</span><button class="btn" id="meadmopen">열기</button></div><h4>관리자</h4><div id="meadm"></div><div id="memsg" style="min-height:16px;margin-top:6px;font-size:12.5px"></div><button class="btn ghost" id="meclose" style="margin-top:4px">닫기</button></div>';
     document.body.appendChild(pop);
     pop.onclick=e=>{if(e.target===pop)pop.classList.remove('show')};
     document.getElementById('meclose').onclick=()=>pop.classList.remove('show');
@@ -4371,7 +4388,7 @@ function applyRemoteReset(){
   setJ('cqResetSeen',seen);if(ch)setJ(LOG_KEY,LOG);
 }
 async function resetStages(){
-  const mn=isMan()?'사이버펑크':'리제로',n=clearedCount();
+  const mn=MAN_ACTIVE?'어려운':'쉬운',n=clearedCount();
   if(!await rzConfirm(`${mn} 모드의 단계 정보를 초기화할까요?\n깬 단계 ${n}개와 다시 깨기 기록이 모두 지워져요.`,'단계 정보 초기화 (1/3)'))return;
   if(!await rzConfirm('정말 지울까요?\n지운 기록은 되돌릴 수 없고, 단계로 얻은 MANA도 함께 사라져요.','단계 정보 초기화 (2/3)'))return;
   if(!await rzConfirm(`마지막 확인이에요.\n지금 바로 ${mn} 모드의 단계 정보를 모두 지울까요?`,'단계 정보 초기화 (3/3)'))return;
@@ -5315,7 +5332,7 @@ function admMsg(t,bad){
 const admDone=t=>{admEl('adminpop').classList.remove('show');admEl('stagepop').classList.remove('show');admMsg(t)};
 // 단계 하나만 편집하는 창 (관리자 패널과 분리)
 function openStage(){
-  if(MAN_ACTIVE){admMsg('관리자 기능은 리제로 모드에서만 쓸 수 있어요.',1);return}
+  if(MAN_ACTIVE){admMsg('단계 편집은 쉬운 모드에서만 쓸 수 있어요.',1);return}
   if(!ADMIN)return;
   const s=flat[curStage],def=STAGES[s.id],ov=CFG.ov[s.id];
   fillAdmin();admEl('admsearch').value='';admEl('admres').style.display='none';admEl('admres').innerHTML='';
@@ -5784,11 +5801,17 @@ initAuth();
     try{drawAcct()}catch(e){}
     try{if(document.getElementById('exdet').classList.contains('show')&&window.exdCur)openExDetail(window.exdCur)}catch(e){}
   }
-  const MODES=['rz','plain','man'],MODE_NAME={rz:'Re:제로 모드',plain:'일반 모드',man:'사이버펑크 모드'};
-  const curMode=()=>isMan()?'man':isPlain()?'plain':'rz';
+  const MODES=['easy','hard'],MODE_NAME={easy:'쉬운 모드',hard:'어려운 모드'};
+  const SKIN_NAME={plain:'기본',man:'사이버펑크',rz:'Re:제로'};
+  const curSkin=()=>isMan()?'man':isPlain()?'plain':'rz';
+  const curMode=()=>MAN_ACTIVE?'hard':'easy';
+  function setDiff(d){
+    try{dataMode(d==='hard')}catch(e){}
+    try{localStorage.setItem('cqDiff',d)}catch(e){}
+    drawDots();refresh();
+  }
   function setTheme(mode){
     const man=mode==='man';
-    try{dataMode(man)}catch(e){}
     // 이전 모드에서 바꿔 둔 글자·그림 되돌리기
     mo.disconnect();
     for(const [n,v,o] of done)if(n.isConnected&&n.nodeValue===o)n.nodeValue=v;
@@ -5806,16 +5829,18 @@ initAuth();
   }
   // 바뀌는 과정이 보이지 않게 로딩 화면으로 가린 뒤 전환
   let busy=false;
-  const TL={rz:['Re:제로 모드로 돌아가는 중…','세이브 포인트 불러오는 중 · 마나 충전 중'],plain:['일반 모드로 바꾸는 중…','화면 정리 중 · 기록 그대로'],man:['사이버펑크 모드로 접속 중…','근육 예열 중 · 쇳덩이 세팅 중']};
+  const TL={rz:['Re:제로 스킨으로 바꾸는 중…','세이브 포인트 불러오는 중 · 마나 충전 중'],plain:['기본 스킨으로 바꾸는 중…','화면 정리 중 · 기록 그대로'],man:['사이버펑크 스킨으로 접속 중…','네온 예열 중 · 기록 그대로'],
+    easy:['쉬운 모드로 바꾸는 중…','단계 하나씩 · 기록 그대로'],hard:['어려운 모드로 바꾸는 중…','묶음 단계 불러오는 중 · 기록 그대로']};
   function switchTheme(mode){
-    if(busy||mode===curMode())return;busy=true;
-    const ov=document.getElementById('themeload');
-    ov.classList.toggle('toman',mode==='man');ov.classList.toggle('toplain',mode==='plain');
+    const isSkin=mode==='rz'||mode==='plain'||mode==='man';
+    if(busy||(isSkin?mode===curSkin():mode===curMode()))return;busy=true;
+    const ov=document.getElementById('themeload'),look=isSkin?mode:curSkin();
+    ov.classList.toggle('toman',look==='man');ov.classList.toggle('toplain',look==='plain');
     document.getElementById('tlt').textContent=TL[mode][0];
     document.getElementById('tls').textContent=TL[mode][1];
     ov.classList.remove('run','vis');ov.classList.add('show');
     void ov.offsetWidth;ov.classList.add('vis','run');
-    setTimeout(()=>{setTheme(mode)},220);
+    setTimeout(()=>{if(isSkin){setTheme(mode);try{window.dispatchEvent(new Event('cqskin'))}catch(e){}}else setDiff(mode)},220);
     setTimeout(()=>{ov.classList.remove('vis')},1250);
     setTimeout(()=>{ov.classList.remove('show','run');busy=false},1450);
   }
@@ -5886,8 +5911,11 @@ initAuth();
     tapEl.textContent=t;tapEl.style.display='block';
     tapTm=setTimeout(()=>{tapEl.style.display='none'},1400);
   }
+  window.cqSetSkin=m=>switchTheme(m);window.cqSkin=curSkin;window.cqSkinName=SKIN_NAME;
+  let _d='easy';try{_d=localStorage.getItem('cqDiff')||'easy'}catch(e){}
+  if(_d==='hard'){try{dataMode(true)}catch(e){}}
   drawDots();
-  if(curMode()!=='rz')setTheme(curMode());
+  if(curSkin()!=='rz')setTheme(curSkin());else if(_d==='hard')refresh();
 })();
 </script>
 <script>
@@ -6065,7 +6093,7 @@ document.addEventListener('DOMContentLoaded',sch);chk()})();
 (function(){function put(){var l=document.querySelector('#mepop .lst');if(!l)return false;var d=document.getElementById('vdiag');if(!d){d=document.createElement('div');d.id='vdiag';l.appendChild(d)}
 var t=document.createElement('i');t.style.cssText='position:fixed;left:0;top:0;width:0;height:100dvh;pointer-events:none';document.body.appendChild(t);var dv=t.offsetHeight;t.style.height='100lvh';var lv=t.offsetHeight;t.remove();
 var cs=getComputedStyle(document.documentElement);var vv=window.visualViewport?Math.round(visualViewport.height):'-';
-d.textContent='화면 진단 · inner '+innerWidth+'×'+innerHeight+' · vv '+vv+' · screen '+screen.width+'×'+screen.height+' · dvh '+dv+' · lvh '+lv+' · 아래 보정 '+cs.getPropertyValue('--vfix').trim();return true}
+var x=window.vhealInfo?vhealInfo():{};d.textContent='버전 2026-12-15 r136 · '+[x.l,x.i,x.s,x.v,x.b].join('/');return true}
 setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.contains('show'))put()},1200);
 })();
 </script>
@@ -6112,9 +6140,12 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
     if(lst)lst.style.transition='transform .2s cubic-bezier(.2,.8,.25,1),opacity .2s';
     if(commit){
       var el=c.tp.el;el.classList.add('swiped');
-      if(lst){lst.style.transition='transform .24s cubic-bezier(.3,.7,.4,1),opacity .22s ease-out';lst.style.transform='translateX('+Math.round(innerWidth*.85)+'px)';lst.style.opacity='0'}
-      if(c.tp.kind==='tier'){if(typeof tierClose==='function')tierClose()}else closePop(el);
-      setTimeout(function(){el.classList.remove('swiped');if(lst){lst.style.transition='';lst.style.transform='';lst.style.opacity=''}},380);
+      if(lst){lst.style.transition='transform .24s cubic-bezier(.3,.7,.4,1),opacity .2s ease-out';lst.style.transform='translateX('+Math.round(innerWidth*.85)+'px)';lst.style.opacity='0'}
+      if(c.tp.kind!=='tier'){el.style.transition='opacity .24s ease-out';el.style.opacity='0'}
+      setTimeout(function(){
+        if(c.tp.kind==='tier'){if(typeof tierClose==='function')tierClose()}else closePop(el);
+        setTimeout(function(){el.classList.remove('swiped');el.style.transition='';el.style.opacity='';if(lst){lst.style.transition='';lst.style.transform='';lst.style.opacity=''}},420);
+      },250);
     }else if(lst){
       lst.style.transform='';lst.style.opacity='';
       setTimeout(function(){lst.style.transition=''},230);
@@ -6223,28 +6254,52 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
 </script>
 <script id="vheal">
 (function(){
-var maxH=innerHeight,tries=0,busy=false,tm=0;
+var maxH=innerHeight,tries=0,busy=false,tm=0,last={};
+function ios(){return /iPhone|iPad|iPod/.test(navigator.userAgent||'')}
 function sa(){try{return !!(navigator.standalone||matchMedia('(display-mode:standalone)').matches)}catch(e){return false}}
 function port(){return matchMedia('(orientation:portrait)').matches}
 function typing(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)}
-function target(){return maxH}
-function short(){return innerHeight<target()-4}
-function flip(){
-  if(busy||typing()||!short())return;busy=true;
+function probe(u){var t=document.createElement('i');t.style.cssText='position:fixed;left:0;top:0;width:0;pointer-events:none;height:'+u;document.documentElement.appendChild(t);var h=t.offsetHeight;t.remove();return h}
+function sh(){return port()?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)}
+function short(){
+  var l=probe('100lvh');last={l:l,i:innerHeight,s:sh(),v:window.visualViewport?Math.round(visualViewport.height):0,b:Math.round(document.body.getBoundingClientRect().height)};
+  if(innerHeight<maxH-4)return true;
+  if(sa()&&ios()&&port()&&l<last.s-4)return true;
+  return false}
+window.vhealInfo=function(){short();return last};
+function nudge(){
   var sc=[].slice.call(document.querySelectorAll('.grid,#chlist,.lst,#rklist,.panel')).map(function(e){return [e,e.scrollTop]});
   var b=document.body,d=b.style.display;
   b.style.display='none';void b.offsetHeight;b.style.display=d;void b.offsetHeight;
+  try{window.scrollTo(0,0)}catch(e){}
   sc.forEach(function(x){x[0].scrollTop=x[1]});
   try{dispatchEvent(new Event('resize'))}catch(e){}
-  setTimeout(function(){busy=false;if(short()&&++tries<4)flip();else if(!short())tries=0},450);
 }
-function later(ms){clearTimeout(tm);tm=setTimeout(flip,ms)}
+function flip(force){
+  if(busy||typing())return;
+  if(!force&&!short())return;
+  busy=true;nudge();
+  setTimeout(function(){busy=false;if(short()&&++tries<5)flip();else if(!short())tries=0},450);
+}
+function later(ms,force){clearTimeout(tm);tm=setTimeout(function(){flip(force)},ms)}
+function resume(){tries=0;if(sa()&&ios()){later(250,true);setTimeout(function(){flip()},900);setTimeout(function(){flip()},1800)}else later(300)}
 addEventListener('resize',function(){if(!typing()&&innerHeight>maxH)maxH=innerHeight});
 document.addEventListener('focusout',function(){tries=0;later(380)},true);
-document.addEventListener('visibilitychange',function(){if(!document.hidden){tries=0;later(300)}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)resume()});
+addEventListener('pageshow',function(e){if(e.persisted)resume()});
+addEventListener('focus',function(){if(!typing())later(300)});
 addEventListener('orientationchange',function(){maxH=0;setTimeout(function(){maxH=innerHeight;tries=0;later(200)},500)});
 if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(!typing())later(250)});
 addEventListener('load',function(){later(600)});later(1200);
+})();
+</script>
+<script id="skinui">
+(function(){
+function fill(){var b=document.getElementById('skinbox');if(!b||!window.cqSkin)return;
+  if(!b.children.length){['plain','man','rz'].forEach(function(k){var x=document.createElement('button');x.type='button';x.dataset.s=k;x.innerHTML='<i></i><span>'+(window.cqSkinName[k]||k)+'</span>';x.onclick=function(){if(window.cqSkin()===k)return;var p=document.getElementById('mepop');if(p)p.classList.remove('show');setTimeout(function(){window.cqSetSkin(k)},120)};b.appendChild(x)})}
+  var c=window.cqSkin();[].forEach.call(b.children,function(x){x.classList.toggle('on',x.dataset.s===c)})}
+setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.contains('show'))fill()},400);
+addEventListener('cqskin',fill);
 })();
 </script>
 </body>
