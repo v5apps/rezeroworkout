@@ -3376,6 +3376,27 @@ function saveLog(){
   clearTimeout(logTm);logTm=setTimeout(pushLog,2500);
 }
 async function pushLog(){if(!sb||!user)return;try{await sb.auth.updateUser({data:{cqx:LOG}})}catch(e){}}
+// ===== 계정 전환 안전장치: 이 기기에 남은 진행 기록(쉬운·어려운 모드 모두)을 비운다 =====
+const OWNER_KEY='cqOwner'; // 이 기기의 로컬 기록이 어느 계정 것인지 표시
+function wipeLocalProgress(){
+  clearTimeout(logTm);
+  if(MAN_ACTIVE){
+    // 지금 어려운 모드: S와 MS는 같은 객체여야 한다. 쉬운 모드 기록은 RZ_SNAP.S에 보관 중
+    S=MS={cleared:{}};
+    if(RZ_SNAP)RZ_SNAP.S={cleared:{}};
+  }else{
+    S={cleared:{}};
+    MS=null; // 메모리에 남은 어려운 모드 기록 폐기 (다음 전환 때 비워진 저장값에서 읽음)
+    if(RZ_SNAP)RZ_SNAP.S=S;
+  }
+  CLOUD_MAN=null;
+  LOG=cleanLog(null);
+  try{
+    localStorage.setItem(KEY,'{"cleared":{}}');
+    localStorage.setItem(KEY_M,'{"cleared":{}}');
+    localStorage.setItem(LOG_KEY,JSON.stringify(LOG));
+  }catch(e){}
+}
 function mergeLog(c){
   c=cleanLog(c);dayFresh();
   ['r','m'].forEach(k=>{for(const i in c.cnt[k])LOG.cnt[k][i]=Math.max(LOG.cnt[k][i]||0,c.cnt[k][i]);LOG.bonus[k]=Math.max(LOG.bonus[k],c.bonus[k])});
@@ -4516,7 +4537,7 @@ function drawAcct(){
     document.getElementById('lo').onclick=async()=>{
       if(!await rzConfirm('로그아웃할까요? 이 기기의 기록은 초기화되며 계정에 저장된 기록은 유지됩니다.','로그아웃'))return;
       await dropAdminRow();
-      await sb.auth.signOut();user=null;nick='';setAdmin(false);S={cleared:{}};save();clearTimeout(logTm);LOG=cleanLog(null);try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG))}catch(e){}
+      await sb.auth.signOut();user=null;nick='';setAdmin(false);wipeLocalProgress();try{localStorage.removeItem(OWNER_KEY)}catch(e){}
       curStage=0;curTier=0;curPage=0;TM.quiet=true;TM.key='';try{tmrReset();tmrPop().classList.remove('show')}catch(e){}drawAcct();render();requireLogin();
     };
   }else{
@@ -4549,6 +4570,18 @@ async function syncCloud(){
 
 async function onLogin(u,adm){
   user=u;
+  // 이 기기에 다른 계정의 기록이 남아 있으면 먼저 비운다. (게스트 기록 = 소유자 없음 → 처음 로그인하는 계정으로 이어지는 기존 동작 유지)
+  // 소유자 표시가 없는 기기라도, 이미 서버에 기록(프로필)이 있는 계정이면 서버 기록만 기준으로 삼는다 → 기록 없는 계정은 비어 있는 그대로 시작
+  try{
+    const ow=localStorage.getItem(OWNER_KEY)||'';
+    if(ow&&ow!==u.id)wipeLocalProgress();
+    else if(!ow){
+      let known=false;
+      try{const {data:pr}=await withTO(sb.from('cq_profiles').select('user_id').eq('user_id',u.id).maybeSingle(),5000);known=!!pr}catch(e){}
+      if(known)wipeLocalProgress();
+    }
+    localStorage.setItem(OWNER_KEY,u.id);
+  }catch(e){}
   // 로그인 창에서 넘어온 값이 있으면 그대로, 세션 복원이면 이 기기에 저장된 관리자 상태를 확인
   let stored=false;try{stored=localStorage.getItem(ADMIN_KEY)===ADMIN_HASH}catch(e){}
   setAdmin(adm===undefined?stored:!!adm);
