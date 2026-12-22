@@ -2257,6 +2257,29 @@ f();addEventListener('resize',f);addEventListener('orientationchange',function()
   (mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply));
 })();
 </script>
+<style>
+#titlebar{width:100%;margin:0 0 8px;padding:8px 12px;border-radius:10px;border:1px solid var(--gold-dim);background:transparent;color:inherit;opacity:.75;font:inherit;font-size:13px;cursor:pointer;flex:none}
+#titlebar.got{opacity:1;font-weight:700;color:#e8c670}
+#titlepop{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+#titlepop .tl-box{width:100%;max-width:420px;max-height:85vh;overflow:auto;background:#141826;color:#eef;border:1px solid var(--gold-dim);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#titlepop .tl-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#titlepop small{opacity:.7;margin-left:6px}
+#titlepop .inp{width:55%}
+#titlepop b{opacity:.5}
+#titlepop b.got{opacity:1}
+#titlebar .tg0,#titlepop .tg0{background-image:linear-gradient(90deg,#8fa3c8,#e8f1ff,#8fa3c8)}
+#titlebar .tg1,#titlepop .tg1{background-image:linear-gradient(90deg,#22d3ee,#3b82f6,#22d3ee)}
+#titlebar .tg2,#titlepop .tg2{background-image:linear-gradient(90deg,#34d399,#a3e635,#34d399)}
+#titlebar .tg3,#titlepop .tg3{background-image:linear-gradient(90deg,#fbbf24,#f97316,#fbbf24)}
+#titlebar .tg4,#titlepop .tg4{background-image:linear-gradient(90deg,#f43f5e,#fb923c,#f43f5e)}
+#titlebar .tg5,#titlepop .tg5{background-image:linear-gradient(90deg,#ec4899,#8b5cf6,#ec4899)}
+#titlebar .tg6,#titlepop .tg6{background-image:linear-gradient(90deg,#ef4444,#a855f7,#ef4444)}
+#titlebar .tg7,#titlepop .tg7{background-image:linear-gradient(90deg,#ff5f6d,#ffd86f,#5eead4,#818cf8,#ff5f6d)}
+#titlebar .tgrad,#titlepop .tgrad{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:normal;font-weight:700;animation:tgflow 3s linear infinite}
+@keyframes tgflow{to{background-position:200% 0}}
+#titlebar:not(.got) .tgrad,#titlepop b.tgrad:not(.got){opacity:.6}
+@media (prefers-reduced-motion:reduce){#titlebar .tgrad,#titlepop .tgrad{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><linearGradient id="admRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#f3c64b"/><stop offset=".7" stop-color="#b9781a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><linearGradient id="admCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a8c"/><stop offset=".55" stop-color="#1c1450"/><stop offset="1" stop-color="#0b0824"/></linearGradient><radialGradient id="admStar" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bff0ff"/><stop offset="1" stop-color="#7ce0ff"/></radialGradient></defs></svg>
@@ -3179,7 +3202,7 @@ function famGuessIdx(n){
   if(/플랭크|크런치|레그|니업|싯|L-?sit|할로우|코어|마운틴|토 투/i.test(n))return 3;
   return -1;
 }
-const DEF_CFG=()=>({ov:{},bossEvery:BOSS_EVERY,bossMult:3,bypass:true,custom:[],total:TOTAL,each:{}});
+const DEF_CFG=()=>({ov:{},bossEvery:BOSS_EVERY,bossMult:3,bypass:true,custom:[],total:TOTAL,each:{},titles:{}});
 function cleanCfg(c){
   const out=DEF_CFG();
   if(!c||typeof c!=='object')return out;
@@ -3197,6 +3220,9 @@ function cleanCfg(c){
     }
   }
   if(c.each&&typeof c.each==='object')for(const n in c.each){if(typeof c.each[n]==='boolean')out.each[String(n).slice(0,30)]=c.each[n]}
+  if(c.titles&&typeof c.titles==='object')for(const k of ['plain','man','rz']){
+    if(Array.isArray(c.titles[k]))out.titles[k]=c.titles[k].slice(0,30).map(t=>String(t==null?'':t).trim().slice(0,20));
+  }
   const ov=(c.ov&&typeof c.ov==='object')?c.ov:{};
   for(const k in ov){
     const id=Number(k),o=ov[k];
@@ -3618,8 +3644,46 @@ addEventListener('resize',()=>setTimeout(tierRangeFit,60));
     if(typeof user!=='undefined'&&user)openMe();else if(li)li.click();
   };
 })();
+// ===== 구간별 칭호 =====
+const TITLE_DEF={
+  plain:['입문자','수련생','도전자','숙련자','강자','달인','초인','전설'],
+  man:['길거리 애송이','뒷골목 러너','신참 용병','크롬 사냥꾼','네트워치의 표적','나이트시티 해결사','사이버 사이코','나이트시티의 전설'],
+  rz:['이세계 백수','견습 집사','백경 토벌대','나태 토벌자','성역 해방자','에밀리아의 기사','검귀','검성 초월자']
+};
+const titleSkin=()=>window.cqSkin?window.cqSkin():'rz';
+const titleOf=(i,k=titleSkin())=>(CFG.titles[k]&&CFG.titles[k][i])||TITLE_DEF[k][i]||`제 ${i+1} 구간 정복자`;
+const tierProg=i=>{const a=flat.slice(i*PER_TIER,(i+1)*PER_TIER);return {n:a.filter(x=>S.cleared[x.id]).length,all:a.length}};
+let titleSeen={key:'',done:false};
+function renderTitle(){
+  const g=document.getElementById('grid');let b=document.getElementById('titlebar');
+  if(!b){b=document.createElement('button');b.type='button';b.id='titlebar';b.onclick=openTitles;g.parentNode.insertBefore(b,g)}
+  const p=tierProg(curTier),done=p.all>0&&p.n===p.all,key=titleSkin()+(MAN_ACTIVE?'m':'r')+curTier;
+  b.className=done?'got':'';
+  b.innerHTML=`${done?'획득':'잠긴'} 칭호: <span class="tgrad tg${curTier%8}">${esc(titleOf(curTier))}</span>${done?'':` (${p.n}/${p.all})`}`;
+  if(done&&titleSeen.key===key&&!titleSeen.done)admMsg(`칭호 획득! ${titleOf(curTier)}`);
+  titleSeen={key,done};
+}
+function openTitles(){
+  let o=document.getElementById('titlepop');
+  if(!o){o=document.createElement('div');o.id='titlepop';document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()}}
+  const k=titleSkin();
+  const rows=TIERS.map((t,i)=>{const p=tierProg(i);if(!p.all)return '';
+    return `<div class="tl-row"><span><em class="tgrad tg${i%8}">${esc(t.name)}</em><small>${p.n}/${p.all}</small></span>${ADMIN
+      ?`<input class="inp" maxlength="20" data-i="${i}" value="${esc(titleOf(i,k)).replace(/"/g,'&quot;')}">`
+      :`<b class="tgrad tg${i%8}${p.n===p.all?' got':''}">${esc(titleOf(i,k))}</b>`}</div>`}).join('');
+  o.innerHTML=`<div class="tl-box"><h3>구간 칭호</h3>${ADMIN?'<small>지금 적용 중인 스킨의 이름을 수정해요. 비우면 기본 이름으로 돌아가요.</small>':''}${rows}${ADMIN?'<button type="button" class="btn sm" id="tlsave">저장</button>':''}<button type="button" class="btn sm" id="tlclose">닫기</button></div>`;
+  o.querySelector('#tlclose').onclick=()=>o.remove();
+  const sv=o.querySelector('#tlsave');
+  if(sv)sv.onclick=async()=>{
+    const a=[];o.querySelectorAll('input').forEach(x=>a[+x.dataset.i]=x.value.trim());
+    CFG.titles[k]=Array.from(a,x=>x||'');
+    sv.disabled=true;const r=await saveCfg();o.remove();titleSeen.key='';renderTitle();admMsg('칭호 저장'+scopeTxt(r));
+  };
+}
+let nodeTapTimer=0;
 function renderGrid(){
   drawTierSel();
+  renderTitle();
   document.querySelectorAll('.tab').forEach((el,i)=>{
     el.classList.toggle('on',i===curTier);
     el.style.background=i===curTier?TIERS[i].color:'';
@@ -3647,13 +3711,19 @@ function renderGrid(){
     d.onclick=()=>{
       const now=Date.now(),dbl=ADMIN&&lastNodeTap.id===s.id&&now-lastNodeTap.t<400;
       lastNodeTap={id:s.id,t:now};
-      curStage=s.id;TM.shown='';TM.quiet=false;
-      if(dbl){lastNodeTap={id:-1,t:0};render();openStage();return}
+      clearTimeout(nodeTapTimer);
+      curStage=s.id;TM.shown='';
+      if(dbl){lastNodeTap={id:-1,t:0};TM.quiet=true;render();openStage();return}
+      const after=()=>{
+        if(isPhoneP()){const tp=tmrPop();if(tp&&tp.classList.contains('show')){msAfterTmr=true}else{msAfterTmr=false;msOpen()}}
+        else if(window.innerWidth < 640 || (window.innerHeight > window.innerWidth && window.innerWidth < 900)){
+          window.scrollTo({top:0,behavior:'smooth'});
+        }
+      };
+      TM.quiet=!!ADMIN;
       render();
-      if(isPhoneP()){const tp=tmrPop();if(tp&&tp.classList.contains('show')){msAfterTmr=true}else{msAfterTmr=false;msOpen()}}
-      else if(window.innerWidth < 640 || (window.innerHeight > window.innerWidth && window.innerWidth < 900)){
-        window.scrollTo({top:0,behavior:'smooth'});
-      }
+      if(!ADMIN){after();return}
+      nodeTapTimer=setTimeout(()=>{if(curStage!==s.id)return;TM.quiet=false;TM.shown='';render();after()},400);
     };
     if(swap){d.classList.add('in');d.style.animationDelay=Math.min(k,30)*12+'ms'}
     grid.appendChild(d);
