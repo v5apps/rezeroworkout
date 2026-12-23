@@ -2260,8 +2260,7 @@ f();addEventListener('resize',f);addEventListener('orientationchange',function()
 <style>
 #titlebar{width:100%;margin:0 0 8px;padding:8px 12px;border-radius:10px;border:1px solid var(--gold-dim);background:transparent;color:inherit;opacity:.75;font:inherit;font-size:13px;cursor:pointer;flex:none}
 #titlebar.got{opacity:1;font-weight:700;color:#e8c670}
-#titlepop{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
-#titlepop .tl-box{width:100%;max-width:420px;max-height:85vh;overflow:auto;background:#141826;color:#eef;border:1px solid var(--gold-dim);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#titlepop .pbody{display:flex;flex-direction:column;gap:10px}
 #titlepop .tl-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #titlepop small{opacity:.7;margin-left:6px}
 #titlepop .inp{width:55%}
@@ -2279,6 +2278,24 @@ f();addEventListener('resize',f);addEventListener('orientationchange',function()
 @keyframes tgflow{to{background-position:200% 0}}
 #titlebar:not(.got) .tgrad,#titlepop b.tgrad:not(.got){opacity:.6}
 @media (prefers-reduced-motion:reduce){#titlebar .tgrad,#titlepop .tgrad{animation:none}}
+.ttl{display:inline-block;background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;font-style:normal;font-weight:900;white-space:nowrap;animation:tgflow 3s linear infinite}
+.ttl.tg0{background-image:linear-gradient(90deg,#8fa3c8,#e8f1ff,#8fa3c8)}
+.ttl.tg1{background-image:linear-gradient(90deg,#22d3ee,#3b82f6,#22d3ee)}
+.ttl.tg2{background-image:linear-gradient(90deg,#34d399,#a3e635,#34d399)}
+.ttl.tg3{background-image:linear-gradient(90deg,#fbbf24,#f97316,#fbbf24)}
+.ttl.tg4{background-image:linear-gradient(90deg,#f43f5e,#fb923c,#f43f5e)}
+.ttl.tg5{background-image:linear-gradient(90deg,#ec4899,#8b5cf6,#ec4899)}
+.ttl.tg6{background-image:linear-gradient(90deg,#ef4444,#a855f7,#ef4444)}
+.ttl.tg7{background-image:linear-gradient(90deg,#ff5f6d,#ffd86f,#5eead4,#818cf8,#ff5f6d)}
+.chm .cn .ttl{font-size:10.5px;margin-left:5px}
+html #rkpop .rk-row .nm{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.rk-nl{display:flex;align-items:center;max-width:100%}.rk-nl>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rkt{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ttl-hero{text-align:center;font-size:28px;margin:14px 0 10px}
+.ttl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0}
+.ttl-slot{padding:5px 10px;border-radius:99px;border:1px solid transparent;background:rgba(0,0,0,.25);font-size:13px}
+.ttl-slot:not([disabled]){cursor:pointer}.ttl-slot.rep{border-color:var(--gold);box-shadow:0 0 10px rgba(232,198,112,.45)}
+@media (prefers-reduced-motion:reduce){.ttl{animation:none}}
 </style>
 </head>
 <body>
@@ -2857,22 +2874,8 @@ html.man .figsvg .wa,html.man .figsvg .dia{stroke:var(--ice)}
 .pg-quick .btn{flex:1;width:auto;margin:0;padding:8px 4px;font-size:13px}
 
 /* ===== 구간 배지 ===== */
-.bdg{display:inline-block;flex-shrink:0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
-.bdg.bdg7{filter:drop-shadow(0 0 4px rgba(255,215,90,.8)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.rkb,.pfb{vertical-align:middle;margin-left:5px}
 .rk-row .nm{display:inline-flex;align-items:center}
 .tab .tabb{margin-left:6px;vertical-align:middle}
-.bdg-hero{display:flex;justify-content:center;margin:6px 0 4px}
-.bdg-hero .bdg.big{animation:bdgIn .9s cubic-bezier(.2,1.4,.4,1) both,bdgGlow 2.4s ease-in-out .9s infinite}
-@keyframes bdgIn{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
-@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}50%{filter:drop-shadow(0 0 18px rgba(255,230,150,.85))}}
-.bdg-name{text-align:center;font-size:20px;font-weight:900;margin:4px 0}
-.bdg-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:4px 0}
-.bdg-slot{display:flex;align-items:center;justify-content:center;padding:2px;border-radius:9px;border:1px solid transparent;background:rgba(0,0,0,.25);cursor:default}
-.bdg-slot:not(.own) .bdg{filter:grayscale(1) brightness(.45);opacity:.45}
-.bdg-slot.own:not([disabled]){cursor:pointer}
-.bdg-slot.rep{border-color:var(--gold);box-shadow:0 0 10px rgba(232,198,112,.45);background:rgba(232,198,112,.12)}
-@media (prefers-reduced-motion:reduce){.bdg-hero .bdg.big{animation:none}}
 
 /* ===== 랭킹 창 크게 (배치 그대로 1.3배) ===== */
 #rkpop .lst{zoom:1.3;max-width:450px;width:calc(100% / 1.3);max-height:calc(86dvh / 1.3)}
@@ -3006,6 +3009,24 @@ html.plain .qrow,html.plain .totc,html.plain .aadm-item{background:var(--panel2)
   html.plain .mode-dots i{background:rgba(30,50,90,.22)}
   html.plain .mode-dots i.on{background:var(--gold)}
 }
+@media (prefers-color-scheme: light){
+html.plain .ttl.tg0,html.plain #titlebar .tg0,html.plain #titlepop .tg0{background-image:linear-gradient(90deg,#4b5a7a,#8796b5,#4b5a7a)}
+html.plain .ttl.tg1,html.plain #titlebar .tg1,html.plain #titlepop .tg1{background-image:linear-gradient(90deg,#0e7490,#1d4ed8,#0e7490)}
+html.plain .ttl.tg2,html.plain #titlebar .tg2,html.plain #titlepop .tg2{background-image:linear-gradient(90deg,#047857,#4d7c0f,#047857)}
+html.plain .ttl.tg3,html.plain #titlebar .tg3,html.plain #titlepop .tg3{background-image:linear-gradient(90deg,#b45309,#c2410c,#b45309)}
+html.plain .ttl.tg4,html.plain #titlebar .tg4,html.plain #titlepop .tg4{background-image:linear-gradient(90deg,#be123c,#c2410c,#be123c)}
+html.plain .ttl.tg5,html.plain #titlebar .tg5,html.plain #titlepop .tg5{background-image:linear-gradient(90deg,#be185d,#6d28d9,#be185d)}
+html.plain .ttl.tg6,html.plain #titlebar .tg6,html.plain #titlepop .tg6{background-image:linear-gradient(90deg,#b91c1c,#7e22ce,#b91c1c)}
+html.plain .ttl.tg7,html.plain #titlebar .tg7,html.plain #titlepop .tg7{background-image:linear-gradient(90deg,#dc2626,#b45309,#0f766e,#4338ca,#dc2626)}
+html.plain .ttl-slot{background:#eef2f8;border-color:#d9e0ec}
+html.plain .ttl-slot.rep{border-color:var(--gold)}
+html.plain #titlebar.got{color:#8a5a00}
+html.plain .crest-ring .cr-track{stroke:rgba(30,50,90,.15)}
+}
+.crest-wrap .crest-ring circle{transform:rotate(-90deg);transform-origin:50% 50%}
+.crest-wrap.holding .cr-track{opacity:1}
+.crest-wrap.holding .cr-prog{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s linear}
+html.plain .crest-ring .cg1{stop-color:#5b9bff}html.plain .crest-ring .cg2{stop-color:#2f6bff}html.plain .crest-ring .cg3{stop-color:#8b7bff}
 </style>
 <script>
 // ===== 커스텀 벡터 SVG 아이콘 라이브러리 =====
@@ -3508,12 +3529,12 @@ function render(){
   xp.style.background='';xp.style.boxShadow='';
   document.getElementById('hudsmall').innerHTML=`<span></span><span>${n===total?'운명 완전 정복':`달성률 ${(n/total*100).toFixed(1)}%`}</span>`;
 
-  const tabs=document.getElementById('tabs');tabs.innerHTML='';const earnedB=tierBadges();
+  const tabs=document.getElementById('tabs');tabs.innerHTML='';
   TIERS.forEach((t,i)=>{
     const d=document.createElement('div');
     d.className='tab'+(i===curTier?' on':'')+(!unlocked(i*PER_TIER)?' lock':'');
     if(i===curTier)d.style.background=t.color;
-    d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length], '14px')}<span class="tl"><span class="tn">${t.name}</span> <span class="tr">(${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)})</span></span>${earnedB.includes(i)?badgeSvg(i,22,'tabb'):''}`;
+    d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length], '14px')}<span class="tl"><span class="tn">${t.name}</span> <span class="tr">(${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)})</span></span>`;
     d.onclick=()=>{curTier=i;curPage=0;renderGrid()};
     tabs.appendChild(d);
   });
@@ -3601,8 +3622,8 @@ function drawTierSel(){
     b.innerHTML=`${icon(SVG.tiers[curTier%SVG.tiers.length],'15px')}<span>${t.name}</span><span class="trg" style="opacity:.75;font-size:10.5px;font-weight:700">${curTier*PER_TIER+1}~${Math.min((curTier+1)*PER_TIER,total)}</span><span class="arw" style="opacity:.7">▾</span>`;
     fitTier();
     const pop=document.getElementById('tierpop');if(!pop)return;
-    const eb=tierBadges();
-    const sig=[curTier,total,TIERS.map((t,i)=>unlocked(i*PER_TIER)?1:0).join(''),JSON.stringify(eb)].join('|');
+    
+    const sig=[curTier,total,TIERS.map((t,i)=>unlocked(i*PER_TIER)?1:0).join(''),JSON.stringify(tierBadges())].join('|');
     if(pop.dataset.sig===sig&&pop.children.length)return;
     if(pop.classList.contains('closing')){pop.dataset.pend='1';return}
     pop.dataset.sig=sig;
@@ -3612,7 +3633,7 @@ function drawTierSel(){
       const d=document.createElement('div');
       d.className='ti'+(i===curTier?' on':'')+(!unlocked(i*PER_TIER)?' lock':'');
       if(i===curTier)d.style.background=tt.color;
-      d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length],'14px')}<span>${tt.name}</span><small>${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)}</small>${eb.includes(i)?badgeSvg(i,18,'tabb'):''}`;
+      d.innerHTML=`${icon(SVG.tiers[i%SVG.tiers.length],'14px')}<span>${tt.name}</span><small>${i*PER_TIER+1}~${Math.min((i+1)*PER_TIER,total)}</small>`;
       d.onclick=e=>{e.stopPropagation();if(pop.classList.contains('closing'))return;curTier=i;curPage=0;pop.querySelectorAll('.ti').forEach((x,j)=>{x.classList.toggle('on',j===i);x.style.background=j===i?TIERS[j].color:''});tierClose();requestAnimationFrame(()=>requestAnimationFrame(()=>renderGrid()))};
       pop.appendChild(d);
     });
@@ -3664,20 +3685,19 @@ function renderTitle(){
   titleSeen={key,done};
 }
 function openTitles(){
-  let o=document.getElementById('titlepop');
-  if(!o){o=document.createElement('div');o.id='titlepop';document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()}}
+  const o=mkPop('titlepop','구간 칭호'),body=o.querySelector('.pbody');
   const k=titleSkin();
   const rows=TIERS.map((t,i)=>{const p=tierProg(i);if(!p.all)return '';
     return `<div class="tl-row"><span><em class="tgrad tg${i%8}">${esc(t.name)}</em><small>${p.n}/${p.all}</small></span>${ADMIN
       ?`<input class="inp" maxlength="20" data-i="${i}" value="${esc(titleOf(i,k)).replace(/"/g,'&quot;')}">`
       :`<b class="tgrad tg${i%8}${p.n===p.all?' got':''}">${esc(titleOf(i,k))}</b>`}</div>`}).join('');
-  o.innerHTML=`<div class="tl-box"><h3>구간 칭호</h3>${ADMIN?'<small>지금 적용 중인 스킨의 이름을 수정해요. 비우면 기본 이름으로 돌아가요.</small>':''}${rows}${ADMIN?'<button type="button" class="btn sm" id="tlsave">저장</button>':''}<button type="button" class="btn sm" id="tlclose">닫기</button></div>`;
-  o.querySelector('#tlclose').onclick=()=>o.remove();
+  body.innerHTML=`${ADMIN?'<small>지금 적용 중인 스킨의 이름을 수정해요. 비우면 기본 이름으로 돌아가요.</small>':''}${rows}${ADMIN?'<button type="button" class="btn sm" id="tlsave">저장</button>':''}`;
+  o.classList.add('show');
   const sv=o.querySelector('#tlsave');
   if(sv)sv.onclick=async()=>{
     const a=[];o.querySelectorAll('input').forEach(x=>a[+x.dataset.i]=x.value.trim());
     CFG.titles[k]=Array.from(a,x=>x||'');
-    sv.disabled=true;const r=await saveCfg();o.remove();titleSeen.key='';renderTitle();admMsg('칭호 저장'+scopeTxt(r));
+    sv.disabled=true;const r=await saveCfg();o.classList.remove('show');titleSeen.key='';renderTitle();admMsg('칭호 저장'+scopeTxt(r));
   };
 }
 let nodeTapTimer=0;
@@ -4427,6 +4447,18 @@ async function chAv(){
       document.querySelectorAll('#chlist .chm .cn[data-uid]').forEach(n=>{const u=n.dataset.uid,w=n.parentElement.querySelector('.cav');if(w&&AVATARS[u]&&!w.querySelector('img'))w.innerHTML='<img src="'+AVATARS[u]+'" alt="">'})}
   }catch(e){}
   CHAV.busy=false}
+const CHT={map:{},tried:new Set(),man:null};
+async function chTt(){
+  if(!sb)return;
+  if(CHT.man!==!!MAN_ACTIVE){CHT.man=!!MAN_ACTIVE;CHT.map={};CHT.tried.clear()}
+  const need=[...new Set(CH.msgs.map(m=>m.user_id).filter(u=>u&&(!user||u!==user.id)&&!CHT.tried.has(u)))].slice(0,50);
+  if(!need.length)return;need.forEach(u=>CHT.tried.add(u));
+  try{const r=await withTO(sb.from(MAN_ACTIVE?'cq_profiles_man':'cq_profiles').select('user_id,stats').in('user_id',need),6000);
+    if(!r||r.error)throw 0;
+    (r.data||[]).forEach(p=>{const b=p.stats?p.stats.badge:-1;if(b>=0&&b<8)CHT.map[p.user_id]=+b;else delete CHT.map[p.user_id]});
+    document.querySelectorAll('#chlist .cht[data-uid]').forEach(n=>{n.innerHTML=ttlHtml(CHT.map[n.dataset.uid])});
+  }catch(e){need.forEach(u=>CHT.tried.delete(u))}
+}
 function chHold(l){
   const t0=performance.now();let stopped=false;const stop=()=>{stopped=true};
   l.addEventListener('touchstart',stop,{once:true,passive:true});l.addEventListener('wheel',stop,{once:true,passive:true});
@@ -4437,11 +4469,11 @@ function chPaint(stick){
   const atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<60;
   if(!CH.msgs.length){l.innerHTML='<div class="chempty">아직 대화가 없어요.<br>첫 메시지를 보내 보세요!</div>';prTy(true);return}
   const _seen=CH._seen||(CH._seen=new Set()),_first=_seen.size===0;
-  l.innerHTML=CH.msgs.map(m=>`<div class="chm${!_first&&!_seen.has(m.id)?' chm-new':''}${user&&m.user_id===user.id?' me':''}${CH_MODE[m.mode]?' m-'+m.mode:''}">${user&&m.user_id===user.id?'':'<span class="cavw" data-uid="'+esc(m.user_id||'')+'">'+avHtml(m.user_id,m.nickname,0,'cav')+'<b class="pdot'+(PR.sy&&PR.on.has(m.user_id)?' show on':'')+'" data-uid="'+esc(m.user_id||'')+'"></b></span>'}<span class="cn" data-uid="${esc(m.user_id||'')}">${esc(m.nickname||'?')}${CH_MODE[m.mode]?`<i class="${m.mode}">${CH_MODE[m.mode]}</i>`:''}</span><div class="cb${chBad(m.body)?' cens':''}">${chBad(m.body)?'자동 검열':esc(m.body)}</div><span class="ct">${chTime(m.created_at)}</span></div>`).join('');
+  l.innerHTML=CH.msgs.map(m=>`<div class="chm${!_first&&!_seen.has(m.id)?' chm-new':''}${user&&m.user_id===user.id?' me':''}${CH_MODE[m.mode]?' m-'+m.mode:''}">${user&&m.user_id===user.id?'':'<span class="cavw" data-uid="'+esc(m.user_id||'')+'">'+avHtml(m.user_id,m.nickname,0,'cav')+'<b class="pdot'+(PR.sy&&PR.on.has(m.user_id)?' show on':'')+'" data-uid="'+esc(m.user_id||'')+'"></b></span>'}<span class="cn" data-uid="${esc(m.user_id||'')}">${esc(m.nickname||'?')}<span class="cht" data-uid="${esc(m.user_id||'')}">${ttlHtml(CHT.map[m.user_id])}</span></span><div class="cb${chBad(m.body)?' cens':''}">${chBad(m.body)?'자동 검열':esc(m.body)}</div><span class="ct">${chTime(m.created_at)}</span></div>`).join('');
   prTy(true);
   if(stick||atEnd){l.scrollTop=l.scrollHeight;chHold(l)}
   CH.msgs.forEach(m=>_seen.add(m.id));
-  chAv();
+  chAv();chTt();
   l.onclick=async e=>{const n=e.target.closest('.cavw[data-uid]');if(!n||!n.dataset.uid)return;const uid=n.dataset.uid;
     try{let d=await rkFetch();const i=d.findIndex(x=>x.user_id===uid);
       if(i<0){qToast('프로필을 찾을 수 없어요');return}
@@ -4495,7 +4527,7 @@ async function chOpen(){
     document.getElementById('chin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}};
   }
   const cached=!!(CH.msgs&&CH.msgs.length);
-  CH.open=true;if(cached){try{chPaint(true)}catch(e){}}pop.classList.add('show');try{CH.muteT=0;chMuted(false)}catch(e){}
+  CH.open=true;CHT.tried.clear();if(cached){try{chPaint(true)}catch(e){}}pop.classList.add('show');try{CH.muteT=0;chMuted(false)}catch(e){}
   const tk=CH.tk=(CH.tk||0)+1,tOpen=performance.now(),chAfter=()=>new Promise(r=>setTimeout(r,Math.max(0,380-(performance.now()-tOpen))));
   try{
     const r=await sb.from('cq_chat').select('*').order('created_at',{ascending:false}).limit(10);
@@ -5055,46 +5087,7 @@ async function loadGrants(){
 }
 
 // ===== 구간 배지: 한 구간(탭)의 단계를 모두 깨면 그 구간 배지 획득 =====
-const BDG_COL=['#9aa6c4','#7ce0ff','#e8c670','#6ef0c8','#58a6ff','#c77dff','#ff85a1','#ffe082'];
-const BDG_RIM=[['#ffffff','#c9d3e6','#7d889e'],['#ffffff','#c9d3e6','#7d889e'],['#ffffff','#c9d3e6','#7d889e'],['#fff4c2','#f0c24a','#9a6512'],['#fff4c2','#f0c24a','#9a6512'],['#fff4c2','#f0c24a','#9a6512'],['#ffe1ea','#f29bb4','#9c4c66'],['#ffffff','#ffd75a','#b8720c']];
-const mixC=(h,t,a)=>{const p=x=>parseInt(x,16),c=[1,3,5].map(i=>p(h.substr(i,2))),d=t==='w'?[255,255,255]:[8,6,24];return '#'+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,'0')).join('')};
-(function(){
-  const defs=document.querySelector('#admRim')&&document.querySelector('#admRim').parentNode;if(!defs)return;
-  let h='';
-  BDG_COL.forEach((c,i)=>{
-    h+=`<radialGradient id="bdgF${i}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${mixC(c,'w',.55)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${mixC(c,'k',i===7?.45:.6)}"/></radialGradient>`;
-    const r=BDG_RIM[i];h+=`<linearGradient id="bdgR${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${r[0]}"/><stop offset=".45" stop-color="${r[1]}"/><stop offset="1" stop-color="${r[2]}"/></linearGradient>`;
-    h+=`<linearGradient id="bdgT${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixC(c,'k',.25)}"/><stop offset="1" stop-color="${mixC(c,'k',.65)}"/></linearGradient>`;
-  });
-  defs.insertAdjacentHTML('beforeend',h);
-})();
-const bdgPoly=(n,R,rot,cx=32,cy=30)=>Array.from({length:n},(_,k)=>{const a=rot+k*2*Math.PI/n;return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1)}).join(' ');
-const bdgStar=(n,R1,R2,cx=32,cy=30)=>Array.from({length:n*2},(_,k)=>{const a=-Math.PI/2+k*Math.PI/n,R=k%2?R2:R1;return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1)}).join(' ');
-function bdgShape(i){
-  switch(i){
-    case 0:return '<circle cx="32" cy="30" r="19"/>';
-    case 1:return `<polygon points="${bdgPoly(6,21,-Math.PI/2)}"/>`;
-    case 2:return '<path d="M32 8L51 14V29C51 41 43 49 32 54C21 49 13 41 13 29V14Z"/>';
-    case 3:return `<polygon points="${bdgPoly(8,21,-Math.PI/2+Math.PI/8)}"/>`;
-    case 4:return '<path d="M32 6L55 30L32 54L9 30Z"/>';
-    case 5:return `<polygon points="${bdgStar(6,24,15.5)}"/>`;
-    case 6:return '<circle cx="32" cy="30" r="17"/>';
-    default:return '<circle cx="32" cy="30" r="18"/>';
-  }
-}
-function badgeSvg(i,px,cls){
-  if(!(i>=0&&i<8))return '';
-  const shp=bdgShape(i),sc=(k)=>`transform="translate(32 30) scale(${k}) translate(-32 -30)"`;
-  let back='';
-  if(i>=2)back+=`<path d="M22 44L17 61L24 57L29 62L31 47Z" fill="url(#bdgT${i})"/><path d="M42 44L47 61L40 57L35 62L33 47Z" fill="url(#bdgT${i})"/>`;
-  if(i===6)back+=`<path d="M17 23C11 18 6 15 1 14C3 18 5 21 8 23C5 23.5 3 25 2 27C6 28 9 28.5 12 28.5C10 30.5 9 32.5 9 35C12.5 34 15.5 32.5 18 31Z" fill="url(#bdgR6)"/><path d="M47 23C53 18 58 15 63 14C61 18 59 21 56 23C59 23.5 61 25 62 27C58 28 55 28.5 52 28.5C54 30.5 55 32.5 55 35C51.5 34 48.5 32.5 46 31Z" fill="url(#bdgR6)"/>`;
-  if(i===7)back+=`<polygon points="${bdgStar(16,29,20.5)}" fill="url(#bdgR7)" opacity=".95"/><path d="M21 12L24 3L28.5 8.5L32 1L35.5 8.5L40 3L43 12Z" fill="url(#bdgR7)" stroke="#8a560a" stroke-width=".8" stroke-linejoin="round"/><circle cx="32" cy="7.2" r="1.5" fill="#ff5d8f"/>`;
-  const ico=(SVG.tiers[i]||'').replace('<svg ','<svg x="19" y="17" width="26" height="26" color="#fff" ');
-  // 작은 표시(랭킹·프로필)는 배지마다 실제 그림 폭에 맞춰 여백을 2px로 통일
-  const PADX=[13,13.8,13,12.6,9,11,1,3],tight=/rkb|pfb/.test(cls||'');
-  const mg=tight?(2-PADX[i]*px/64).toFixed(1):0,st=tight?` style="margin-left:${mg}px;margin-right:${mg}px"`:'';
-  return `<svg class="bdg ${cls||''} bdg${i}"${st} viewBox="0 -1 64 65" width="${px}" height="${px}" aria-hidden="true">${back}<g fill="url(#bdgR${i})">${shp}</g><g fill="url(#bdgF${i})" ${sc(.84)}>${shp}</g><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" ${sc(.74)}>${shp}</g>${ico}<ellipse cx="25" cy="19" rx="8" ry="4" fill="#fff" opacity=".22" transform="rotate(-25 25 19)"/></svg>`;
-}
+const ttlHtml=(i,cls='')=>i>=0&&i<8?`<span class="ttl tg${i} ${cls}">${esc(titleOf(i))}</span>`:'';
 function tierBadges(fl,st,per,tot){
   fl=fl||flat;st=st||S;per=per||PER_TIER;tot=tot||total;
   const out=[];
@@ -5103,14 +5096,40 @@ function tierBadges(fl,st,per,tot){
 }
 function curBadge(){const e=tierBadges(),sel=LOG.bsel[modeK()];return e.includes(sel)?sel:(e.length?e[e.length-1]:-1)}
 let PENDING_BADGE=-1;
-function showBadgePop(i){
-  const pop=mkPop('bdgpop','배지 획득!');pop.style.zIndex=45;
+function showTitlePop(i){
+  const pop=mkPop('bdgpop','칭호 획득!');pop.style.zIndex=45;
   const from=i*PER_TIER+1,to=Math.min(total,(i+1)*PER_TIER);
-  pop.querySelector('.pbody').innerHTML=`<div class="bdg-hero">${badgeSvg(i,150,'big')}</div><div class="bdg-name" style="color:${BDG_COL[i]}">${TIERS[i].name} 배지</div><div class="totsum">${from}~${to} 단계를 모두 돌파했어요<br>대표 배지로 설정됐어요 · 랭킹과 프로필에 보여요</div>`;
+  pop.querySelector('.pbody').innerHTML=`<div class="ttl-hero">${ttlHtml(i)}</div><div class="totsum">${from}~${to} 단계를 모두 돌파했어요<br>대표 칭호로 설정됐어요 · 채팅, 랭킹, 프로필에 보여요</div>`;
   pop.classList.add('show');try{reZeroSound(true)}catch(e){}
 }
-document.getElementById('pc').addEventListener('click',()=>{if(PENDING_BADGE>=0){const i=PENDING_BADGE;PENDING_BADGE=-1;setTimeout(()=>showBadgePop(i),250)}});
+document.getElementById('pc').addEventListener('click',()=>{if(PENDING_BADGE>=0){const i=PENDING_BADGE;PENDING_BADGE=-1;setTimeout(()=>showTitlePop(i),250)}});
 
+// ===== 좌측 상단 아이콘 길게 누르기 → 내 프로필 상세 =====
+(function(){
+  const img=document.querySelector('.hero .crest');if(!img)return;
+  const w=document.createElement('span');w.className='crest-wrap';w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label','길게 눌러 내 프로필 보기');
+  img.parentNode.insertBefore(w,img);w.appendChild(img);img.draggable=false;
+  w.insertAdjacentHTML('beforeend','<svg class="crest-ring" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1"><stop class="cg1" offset="0"/><stop class="cg2" offset=".5"/><stop class="cg3" offset="1"/></linearGradient></defs><circle class="cr-track" cx="26" cy="26" r="24" stroke-width="3"/><circle class="cr-prog" cx="26" cy="26" r="24" stroke-width="3" pathLength="100"/></svg>');
+  let tm=0,x=0,y=0,busy=false;
+  const stop=()=>{clearTimeout(tm);tm=0;w.classList.remove('holding')};
+  async function go(){
+    if(busy)return;
+    if(!user){const li=document.getElementById('li');if(li)li.click();else qToast('로그인하면 프로필을 볼 수 있어요');return}
+    busy=true;
+    try{
+      const d=await rkFetch();let i=d.findIndex(v=>v.user_id===user.id);
+      if(i<0){qToast('아직 랭킹 기록이 없어요');return}
+      d[i].aura=Math.max(d[i].aura,totalAura());d[i].stage=Math.max(d[i].stage,clearedCount());
+      const me=d[i];d.sort((a,b)=>b.aura-a.aura);
+      openProfile(me,d.indexOf(me),ADMIN);
+    }catch(e){qToast('프로필을 불러오지 못했어요')}
+    finally{busy=false}
+  }
+  w.addEventListener('pointerdown',e=>{if(e.button>0)return;stop();x=e.clientX;y=e.clientY;w.classList.add('holding');tm=setTimeout(()=>{stop();try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}go()},600)});
+  w.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-x,e.clientY-y)>12)stop()});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>w.addEventListener(t,stop));
+  w.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+})();
 // ===== 랭킹 프로필 =====
 function buildStats(){
   const {tot,firsts}=repTotals(),f={push:0,pull:0,dip:0,leg:0,core:0,hold:0};
@@ -5124,14 +5143,14 @@ async function openProfile(x,idx,adm){
   const pop=mkPop('profpop','프로필');pop.style.zIndex=22;pop.dataset.uid=x.user_id;
   const body=pop.querySelector('.pbody'),mine=!!(user&&x.user_id===user.id);
   const st=Number(x.stage)||0,ti=Math.min(TIERS.length-1,Math.floor(Math.max(0,st-1)/PER_TIER)),tc=TIERS[ti].color;
-  const tname=st===0?'이세계 입문자':TIERS[ti].name;
+  
   const card=(k,v,hi)=>`<div class="totc${hi?' hi':''}"><div class="tk">${k}</div><div class="tv">${v}</div></div>`;
   const draw=(other,stats,upd,loading)=>{
     const pb=mine?curBadge():(stats&&+stats.badge>=0&&+stats.badge<8?+stats.badge:-1);
     const owned=mine?tierBadges():(stats&&Array.isArray(stats.badges)?stats.badges.filter(b=>b>=0&&b<8):[]);
     let h=`<div class="pf-head"><div class="pf-avw">${avHtml(x.user_id,x.nickname,x.stage,'pf-av')}${mine?'<button type="button" class="pf-cam" id="pfcam" aria-label="사진 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>':''}</div><div class="pf-id">
-      <div class="pf-nm">${esc(x.nickname)}${pb>=0?badgeSvg(pb,28,'pfb'):''}${adm?admIcon():''}${mine?'<span class="pf-me">나</span>':''}</div>
-      <div class="pf-tier" style="color:${tc}">${tname}</div>
+      <div class="pf-nm">${esc(x.nickname)}${adm?admIcon():''}${mine?'<span class="pf-me">나</span>':''}</div>
+      <div class="pf-tier" style="color:${tc}">${pb>=0?ttlHtml(pb):(loading&&!mine?'…':'칭호 없음')}</div>
       <div class="pf-rank">랭킹 ${idx+1}위${upd?` · 마지막 수련 ${agoTxt(upd)}`:''}</div></div></div>
       <div class="totgrid">${card('MANA',Number(x.aura).toLocaleString(),1)}${card('깬 시련',`${st.toLocaleString()}<small>/${total}</small>`)}${card('달성률',(Math.min(100,st/total*100)).toFixed(1)+'<small>%</small>')}</div>
       <div class="pf-other">다른 모드 · ${other?`${Number(other.aura||0).toLocaleString()}점 · ${Number(other.stage||0).toLocaleString()}단계`:(loading?'불러오는 중…':'기록 없음')}</div>`;
@@ -5140,14 +5159,14 @@ async function openProfile(x,idx,adm){
       const chips=RAR_NAME.map((n,i)=>i&&r[i]?`<span class="rt${i}">${n} <small>${r[i]}개</small></span>`:'').join('');
       h+=`<h4>누적 기록</h4><div class="totgrid">${card('푸쉬업 계열',(+stats.push||0).toLocaleString()+'<small>회</small>',1)}${card('풀업 계열',(+stats.pull||0).toLocaleString()+'<small>회</small>',1)}${card('버티기',fmtSec(+stats.hold||0))}</div>
         <div class="totsum">딥스 <b>${(+stats.dip||0).toLocaleString()}</b>회 · 하체 <b>${(+stats.leg||0).toLocaleString()}</b>회 · 코어 <b>${(+stats.core||0).toLocaleString()}</b>회<br>첫 돌파 종목 <b>${(+stats.firsts||0).toLocaleString()}</b>개 · 다시 깨기 <b>${(+stats.rp||0).toLocaleString()}</b>번</div>
-        ${owned.length?`<h4>배지 <small style="color:var(--mut);font-weight:700">${owned.length}/8${mine&&owned.length>1?' · 눌러서 대표 배지 바꾸기':''}</small></h4><div class="bdg-row">${owned.map(i=>`<button type="button" class="bdg-slot own${i===pb?' rep':''}" data-b="${i}" ${mine?'':'disabled'} title="${esc(TIERS[i]?TIERS[i].name:'')}">${badgeSvg(i,40)}</button>`).join('')}</div>`:(mine?'<h4>배지</h4><div class="totsum" style="margin:2px 0 4px">한 구간의 단계를 모두 깨면 배지를 받아요</div>':'')}
+        ${owned.length?`<h4>칭호 <small style="color:var(--mut);font-weight:700">${owned.length}/8${mine&&owned.length>1?' · 눌러서 대표 칭호 바꾸기':''}</small></h4><div class="ttl-row">${owned.map(i=>`<button type="button" class="ttl-slot${i===pb?' rep':''}" data-b="${i}" ${mine?'':'disabled'}>${ttlHtml(i)}</button>`).join('')}</div>`:(mine?'<h4>칭호</h4><div class="totsum" style="margin:2px 0 4px">한 구간의 단계를 모두 깨면 칭호를 받아요</div>':'')}
         <h4>완료 등급</h4><div class="rarleg">${chips||'<span style="border:0;color:var(--mut);font-weight:700">아직 다시 깬 시련이 없어요</span>'}</div>`;
     }else if(!loading)h+=`<div class="totsum" style="margin-top:8px">자세한 누적 기록은 이 사람이 새 버전에서 시련을 한 번 깨면 보여요</div>`;
     if(ADMIN&&sb&&user)h+=`<h4>관리자 · MANA 지급</h4><div class="pf-grant"><div class="pg-quick">${[1000,10000,100000].map(a=>`<button type="button" class="btn ghost sm" data-a="${a}">+${a.toLocaleString()}</button>`).join('')}</div><div class="merow"><input class="inp" id="pgamt" type="number" inputmode="numeric" placeholder="직접 입력 (빼려면 -)"><button class="btn" id="pgok">지급</button></div><div class="pf-msg" id="pgmsg"></div></div>`;
     if(mine)h+=`<div class="pf-photo"><button type="button" class="btn ghost sm" id="pfpick">${avOk(AVATARS[x.user_id])?'사진 바꾸기':'사진 추가'}</button>${avOk(AVATARS[x.user_id])?'<button type="button" class="btn ghost sm" id="pfdel">사진 지우기</button>':''}<input type="file" id="pffile" accept="image/*" hidden></div><div class="pf-msg" id="pfmsg"></div>`;
     body.innerHTML=h;
     try{if(ADMIN&&sb&&user&&!mine)muteUI(body,x)}catch(e){}
-    if(mine)body.querySelectorAll('.bdg-slot.own').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();body.querySelectorAll('.bdg-slot').forEach(e=>e.classList.toggle('rep',e===b));{const nm=body.querySelector('.pf-nm .pfb');if(nm)nm.outerHTML=badgeSvg(curBadge(),28,'pfb');else{const n=body.querySelector('.pf-nm');if(n)n.insertAdjacentHTML('beforeend',badgeSvg(curBadge(),28,'pfb'))}}document.querySelectorAll('.rk-pi.me .rk-pnm .rkb').forEach(el=>{el.outerHTML=badgeSvg(curBadge(),16,'rkb')});document.querySelectorAll(`.rk-row[data-uid="${user.id}"] .rkb`).forEach(el=>{el.outerHTML=badgeSvg(curBadge(),22,'rkb')})});
+    if(mine)body.querySelectorAll('.ttl-slot').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();body.querySelectorAll('.ttl-slot').forEach(e=>e.classList.toggle('rep',e===b));const i=curBadge(),t=body.querySelector('.pf-tier');if(t)t.innerHTML=ttlHtml(i);document.querySelectorAll(`.rk-pi.me .rkt,.rk-row[data-uid="${user.id}"] .rkt`).forEach(el=>{el.outerHTML=ttlHtml(i,'rkt')})});
     if(ADMIN&&sb&&user){
       const gm=(t,ok)=>{const m=document.getElementById('pgmsg');if(m){m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}};
       const give=async amt=>{
@@ -5243,8 +5262,8 @@ async function rkPaint(data,first){
   const admBadge = id => adminIds.has(id)?'<span class="rk-adm" title="관리자">'+ADM_SVG+'</span>':'';
   const oldPos=first?{}:RKC.pos,oldAu=first?{}:RKC.au;
   const CROWN='<svg class="rk-crown" viewBox="0 0 30 24"><path d="M3 7l6.5 6L15 3l5.5 10L27 7l-2.4 13H5.4z" fill="currentColor"/><rect x="5" y="20" width="20" height="3" rx="1.5" fill="currentColor"/><circle cx="15" cy="13" r="1.6" fill="#fff8"/></svg>';
-  const pod=top.length?`<div class="rk-pod${first?' in':''}">`+[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i];return `<div class="rk-pi p${i+1}${user&&x.user_id===user.id?' me':''}" data-i="${i}"><div class="rk-pav">${i===0?CROWN:''}${avHtml(x.user_id,x.nickname,x.stage,'rk-av rk-big')}</div><div class="rk-pnm"><span>${esc(x.nickname)}</span>${RB[x.user_id]>=0?badgeSvg(RB[x.user_id],16,'rkb'):''}${admBadge(x.user_id)}</div><div class="rk-pau">${Number(x.aura).toLocaleString()} MANA</div><div class="rk-pst">시련 ${x.stage}</div><div class="rk-ped"><b>${i+1}</b></div></div>`}).join('')+'</div>':'';
-  ls.innerHTML=top.length?pod+top.map((x,i)=>`<div class="rk-row${i<3?' t3':''}${user&&x.user_id===user.id?' me':''}" data-i="${i}" data-uid="${esc(x.user_id)}"><span class="rk-num">${rankIcon(i)}</span>${avHtml(x.user_id,x.nickname,x.stage,'rk-av')}<span class="nm">${esc(x.nickname)}${RB[x.user_id]>=0?badgeSvg(RB[x.user_id],22,'rkb'):''}${admBadge(x.user_id)}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
+  const pod=top.length?`<div class="rk-pod${first?' in':''}">`+[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i];return `<div class="rk-pi p${i+1}${user&&x.user_id===user.id?' me':''}" data-i="${i}"><div class="rk-pav">${i===0?CROWN:''}${avHtml(x.user_id,x.nickname,x.stage,'rk-av rk-big')}</div><div class="rk-pnm"><span>${esc(x.nickname)}</span>${admBadge(x.user_id)}</div>${ttlHtml(RB[x.user_id],'rkt')}<div class="rk-pau">${Number(x.aura).toLocaleString()} MANA</div><div class="rk-pst">시련 ${x.stage}</div><div class="rk-ped"><b>${i+1}</b></div></div>`}).join('')+'</div>':'';
+  ls.innerHTML=top.length?pod+top.map((x,i)=>`<div class="rk-row${i<3?' t3':''}${user&&x.user_id===user.id?' me':''}" data-i="${i}" data-uid="${esc(x.user_id)}"><span class="rk-num">${rankIcon(i)}</span>${avHtml(x.user_id,x.nickname,x.stage,'rk-av')}<span class="nm"><span class="rk-nl"><span>${esc(x.nickname)}</span>${admBadge(x.user_id)}</span>${ttlHtml(RB[x.user_id],'rkt')}</span><span class="au">${Number(x.aura).toLocaleString()} MANA</span><span class="st">시련 ${x.stage}</span></div>`).join(''):'<div style="color:var(--mut);font-size:13px">아직 등록된 기사가 없습니다.</div>';
   // 순위가 바뀐 줄은 부드럽게 이동, 마나가 오른 줄은 반짝
   const np={},na={};
   ls.querySelectorAll('.rk-row').forEach(r=>{
@@ -6747,7 +6766,7 @@ setInterval(function(){var p=document.getElementById('mepop');if(p&&p.classList.
 // 왼쪽 끝에서 밀어 창 닫기: 손가락을 따라 창이 밀리고, 뒤에 이전 화면이 살짝 왼쪽에서 따라 들어오며 보임 (iOS식)
 (function(){
   var EDGE=56,tr=null,raf=0,EASE='cubic-bezier(.25,.9,.3,1)';
-  var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
+  var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop','titlepop'];
   function shown(){return [].slice.call(document.querySelectorAll('.pop.show')).map(function(p){var z=parseInt(getComputedStyle(p).zIndex,10);return {p:p,z:isNaN(z)?0:z}}).sort(function(a,b){return a.z-b.z})}
   function topPop(){
     var list=shown();
@@ -7693,7 +7712,7 @@ let pubOnce=false;setInterval(()=>{if(!pubOnce&&typeof user!=='undefined'&&user&
 <script id="fspop">
 // 전체 화면 창: Esc로 닫기 (휴대폰은 왼쪽 끝에서 밀어 닫기)
 (function(){
-var IDS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
+var IDS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop','titlepop'];
 function close(p){
   if(p.id==='btfight'){var c=p.querySelector('#bfclose');if(c){c.click();return}var sk=p.querySelector('#bfskip');if(sk&&!sk.hidden){sk.click();return}}
   var ev=new MouseEvent('click',{bubbles:true});p.dispatchEvent(ev);
@@ -7737,7 +7756,7 @@ document.addEventListener('focusout',function(){setTimeout(req,60);setTimeout(re
 // 패드·가로 폰: 전체 화면 창 왼쪽 위 '이전' 버튼
 // 버튼은 창 내용(.lst)이 아니라 창 바깥 틀(.pop)에 붙여서, 창이 열리는 확대·이동 애니메이션과 상관없이 처음부터 제자리에 고정
 (function(){
-  var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop'];
+  var FS=['expop','exdet','addpop','adminpop','rkpop','mepop','chatpop','totpop','qpop','btpop','btdecopop','btfight','profpop','titlepop'];
   var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
   var probe=null,B=40;
   function sp(){if(!probe){probe=document.createElement('div');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-left:env(safe-area-inset-left,0px);padding-top:env(safe-area-inset-top,0px)';document.body.appendChild(probe)}return getComputedStyle(probe)}
