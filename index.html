@@ -2974,6 +2974,38 @@ html.plain .qrow,html.plain .totc,html.plain .aadm-item{background:var(--panel2)
 .pf-nm{gap:2px}
 .pf-nm .pfb{margin-left:-2px;margin-right:-5px}
 .pf-nm .rk-adm{margin-left:0!important}
+/* ===== 프로필 재배치 ===== */
+#profpop .pf-head{margin:0 0 6px}
+#profpop .pf-av{width:76px;height:76px;font-size:34px}
+#profpop button.pf-tier{display:block;background:none;border:0;padding:4px 0;font-family:inherit;cursor:pointer;text-align:left}
+.pf-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:3;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:4px;white-space:nowrap}
+.pf-menu[hidden]{display:none}
+.pf-menu button{background:none;border:0;color:var(--tx);font:inherit;font-size:13.5px;font-weight:700;text-align:left;padding:10px 14px;cursor:pointer}
+.pf-big,.pf-two>div,.pf-box{background:var(--panel2);border:1px solid var(--border);border-radius:14px;min-width:0}
+.pf-big{border-color:var(--gold);text-align:center;padding:14px;margin-top:4px}
+.pf-big span,.pf-two span{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.pf-big b{display:block;font-size:32px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.25}
+.pf-big.pg-bump{animation:pgBump .6s cubic-bezier(.22,1,.36,1)}
+.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.pf-two>div{text-align:center;padding:12px 6px}
+.pf-two b{display:block;font-size:20px;font-weight:900;color:var(--ice);font-variant-numeric:tabular-nums}
+.pf-two small{font-size:.55em;color:var(--mut);margin-left:2px}
+.pf-box{padding:12px;margin:8px 0}
+#profpop .pf-box h4{margin:0 0 8px}
+.pf-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:10px}
+.pf-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:inherit;font-weight:800;padding:8px;cursor:pointer}
+.pf-tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.pf-hint{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
+.pf-hint b{color:var(--tx)}
+.pf-stat{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13.5px}
+.pf-stat span{color:var(--mut)}
+.pf-stat b{color:var(--tx);font-variant-numeric:tabular-nums}
+.pf-admin{margin:14px 0 4px}
+#profpop .lst>h3{display:none!important}
+.pg-sign{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.pg-sign button{background:none;border:1px solid var(--border);border-radius:10px;color:var(--mut);font:inherit;font-weight:800;padding:9px;cursor:pointer}
+.pg-sign button.on{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.pf-admin summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:700;padding:6px 0}
 </style>
 <style id="layL">
 /* 일반 모드: 기기가 라이트 모드면 밝은 색으로 */
@@ -3391,7 +3423,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const DAYK=['ex','first','rp','reps','secs','boss','push','pull'];
 const newDay=()=>{const o={d:today(),got:[]};DAYK.forEach(k=>o[k]=0);return o};
 function cleanLog(o){
-  const L={cnt:{r:{},m:{}},extra:{},bonus:{r:0,m:0},spent:{r:0,m:0},reset:{r:0,m:0},nickN:0,bsel:{r:-1,m:-1},skip:{on:false,t:0},skins:[],skinMig:0,day:newDay()};
+  const L={cnt:{r:{},m:{}},extra:{},bonus:{r:0,m:0},spent:{r:0,m:0},reset:{r:0,m:0},nickN:0,bsel:{r:-1,m:-1},skip:{on:false,t:0},skins:[],skinMig:0,day:newDay(),ttl:[]};
   if(!o||typeof o!=='object')return L;
   ['r','m'].forEach(k=>{
     const c=o.cnt&&o.cnt[k];if(c&&typeof c==='object')for(const i in c){const v=Math.floor(+c[i]);if(v>0)L.cnt[k][i]=v}
@@ -3403,7 +3435,8 @@ function cleanLog(o){
   if(Array.isArray(o.skins))L.skins=[...new Set(o.skins.filter(k=>k==='rz'||k==='man'))];if(o.skinMig)L.skinMig=1;
   if(o.skip&&typeof o.skip==='object'){L.skip={on:!!o.skip.on,t:Math.max(0,Math.floor(+o.skip.t)||0)}}
   if(o.att&&typeof o.att==='object'&&/^\d{4}-\d\d-\d\d$/.test(o.att.last)){const n=Math.max(1,Math.floor(+o.att.n)||1);L.att={last:o.att.last,n,best:Math.max(n,Math.floor(+o.att.best)||1)}}
-  if(o.bsel&&typeof o.bsel==='object')['r','m'].forEach(k=>{const v=Math.floor(+o.bsel[k]);if(v>=0&&v<8)L.bsel[k]=v});
+  if(o.bsel&&typeof o.bsel==='object')['r','m'].forEach(k=>{const v=Math.floor(+o.bsel[k]);if(v>=0&&v<14)L.bsel[k]=v});
+  if(Array.isArray(o.ttl))L.ttl=[...new Set(o.ttl.map(Number).filter(v=>Number.isInteger(v)&&v>=8&&v<14))];
   if(o.extra&&typeof o.extra==='object')for(const n in o.extra){const e=o.extra[n];if(e&&+e.v>0)L.extra[String(n).slice(0,30)]={u:e.u==='초'?'초':'회',v:Math.floor(+e.v)}}
   if(o.day&&o.day.d===L.day.d){DAYK.forEach(k=>L.day[k]=Math.max(0,Math.floor(+o.day[k]||0)));L.day.got=Array.isArray(o.day.got)?o.day.got.filter(x=>typeof x==='string').slice(0,20):[]}
   return L;
@@ -3445,7 +3478,7 @@ function wipeLocalProgress(){
   }catch(e){}
 }
 function mergeLog(c){
-  c=cleanLog(c);dayFresh();
+  c=cleanLog(c);dayFresh();LOG.ttl=[...new Set([...(LOG.ttl||[]),...c.ttl])];
   ['r','m'].forEach(k=>{for(const i in c.cnt[k])LOG.cnt[k][i]=Math.max(LOG.cnt[k][i]||0,c.cnt[k][i]);LOG.bonus[k]=Math.max(LOG.bonus[k],c.bonus[k])});
   for(const n in c.extra){const a=LOG.extra[n];if(!a||a.v<c.extra[n].v)LOG.extra[n]=c.extra[n]}
   ['r','m'].forEach(k=>{LOG.spent[k]=Math.max(LOG.spent[k],c.spent[k]);LOG.reset[k]=Math.max(LOG.reset[k],c.reset[k])});LOG.nickN=Math.max(LOG.nickN,c.nickN);LOG.skins=[...new Set([...(LOG.skins||[]),...(c.skins||[])])];if(c.bt)LOG.bt=(typeof mergeBt==='function')?mergeBt(LOG.bt,c.bt):(LOG.bt||c.bt);if(c.skinMig)LOG.skinMig=1;if(c.att){const a=LOG.att;if(!a||c.att.last>a.last)LOG.att=c.att;else if(c.att.last===a.last){a.n=Math.max(a.n,c.att.n);a.best=Math.max(a.best||1,c.att.best||1)}}if(c.skip&&c.skip.t>(LOG.skip.t||0))LOG.skip={on:c.skip.on,t:c.skip.t};['r','m'].forEach(k=>{if(LOG.bsel[k]<0&&c.bsel[k]>=0)LOG.bsel[k]=c.bsel[k]});
@@ -4455,7 +4488,7 @@ async function chTt(){
   if(!need.length)return;need.forEach(u=>CHT.tried.add(u));
   try{const r=await withTO(sb.from(MAN_ACTIVE?'cq_profiles_man':'cq_profiles').select('user_id,stats').in('user_id',need),6000);
     if(!r||r.error)throw 0;
-    (r.data||[]).forEach(p=>{const b=p.stats?p.stats.badge:-1;if(b>=0&&b<8)CHT.map[p.user_id]=+b;else delete CHT.map[p.user_id]});
+    (r.data||[]).forEach(p=>{const b=p.stats?p.stats.badge:-1;if(b>=0&&b<14)CHT.map[p.user_id]=+b;else delete CHT.map[p.user_id]});
     document.querySelectorAll('#chlist .cht[data-uid]').forEach(n=>{n.innerHTML=ttlHtml(CHT.map[n.dataset.uid])});
   }catch(e){need.forEach(u=>CHT.tried.delete(u))}
 }
@@ -4560,9 +4593,12 @@ function drawFree(){const b=document.getElementById('mefree');if(b)b.textContent
 function meMsg(t,ok){const m=document.getElementById('memsg');m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}
 function drawMeAdm(){
   const b=document.getElementById('meadm');
+  const ar=document.getElementById('meadmrow');if(ar)ar.dataset.adm=ADMIN?'1':'0';
   if(ADMIN){
     b.innerHTML='<div class="me-row"><span class="lb">관리자 모드</span><button class="btn sm" id="meout">나가기</button></div>';
-    document.getElementById('meout').onclick=async()=>{await dropAdminRow();setAdmin(false);drawAcct();render();drawMeAdm();meMsg('관리자 모드에서 나왔습니다.',true)};
+    document.getElementById('meout').onclick=async()=>{const ok=await dropAdminRow();setAdmin(false);
+      if(user){if(ok)RKC.adm.delete(user.id);RKC.sig='';document.querySelectorAll(`.rk-row[data-uid="${user.id}"] .rk-adm,.rk-pi.me .rk-adm`).forEach(e=>e.remove())}
+      drawAcct();render();drawMeAdm();meMsg(ok?'관리자 모드에서 나왔습니다.':'이 기기에서는 나왔지만 서버의 관리자 등록이 지워지지 않았어요.',ok)};
   }else{
     b.innerHTML='<div class="me-row"><input class="inp" id="mecode" type="password" placeholder="관리자 코드" autocomplete="off"><button class="btn sm" id="mecodeok">입력</button></div>';
     document.getElementById('mecodeok').onclick=enterAdmin;
@@ -4626,8 +4662,10 @@ function rzConfirm(msg,title){
   });
 }
 async function dropAdminRow(){
-  try{if(sb&&user)await sb.from('cq_admins').delete().eq('user_id',user.id)}catch(e){}
+  let left=false;
+  try{if(sb&&user){await sb.from('cq_admins').delete().eq('user_id',user.id);const r=await sb.from('cq_admins').select('user_id').eq('user_id',user.id).maybeSingle();left=!!(r&&r.data)}}catch(e){left=true}
   try{if(sb&&user)await sb.from('cq_profiles').update({login_id:null}).eq('user_id',user.id)}catch(e){}
+  return !left;
 }
 function drawAcct(){
   const a=document.getElementById('acct');
@@ -5087,14 +5125,21 @@ async function loadGrants(){
 }
 
 // ===== 구간 배지: 한 구간(탭)의 단계를 모두 깨면 그 구간 배지 획득 =====
-const ttlHtml=(i,cls='')=>i>=0&&i<8?`<span class="ttl tg${i} ${cls}">${esc(titleOf(i))}</span>`:'';
+// XP(MANA) 전용 칭호: 번호 8~13
+const XT=[['새벽의 개척자',5000,'#60a5fa,#fde68a','#1d4ed8,#b45309'],['근육통 수집가',10000,'#fda4af,#c084fc','#be123c,#7e22ce'],['중력 거부자',30000,'#a5f3fc,#818cf8,#f0abfc','#0e7490,#4338ca,#a21caf'],['강철 심장',50000,'#64748b,#f8fafc,#ef4444','#334155,#64748b,#b91c1c'],['한계 파괴자',100000,'#facc15,#fb7185,#7c3aed','#a16207,#be123c,#6d28d9'],['살아있는 전설',300000,'#fff7cc,#d4a017,#fff7cc,#b45309','#92400e,#d4a017,#92400e,#78350f']];
+{const st=document.createElement('style');st.textContent=XT.map((t,i)=>{const g=c=>`linear-gradient(90deg,${c},${c.split(',')[0]})`;return `.ttl.tg${i+8}{background-image:${g(t[2])}}html.plain .ttl.tg${i+8}{background-image:${g(t[3])}}`}).join('');document.head.appendChild(st)}
+const ttlName=i=>i<8?titleOf(i):XT[i-8][0];
+function myTitles(){return [...tierBadges(),...(LOG.ttl||[])]}
+const ttlHtml=(i,cls='')=>i>=0&&i<14?`<span class="ttl tg${i} ${cls}">${esc(ttlName(i))}</span>`:'';
+const ttlShop=()=>{const left=XT.map((t,i)=>i).filter(i=>!(LOG.ttl||[]).includes(i+8));
+  return `<div class="pf-hint">쓸 수 있는 MANA <b id="pfshopmana">${totalAura().toLocaleString()}</b></div>`+(left.length?`<div class="ttl-row">${left.map(i=>`<button type="button" class="ttl-slot ttl-buy" data-b="${i+8}">${ttlHtml(i+8)} <small style="color:var(--mut)">${XT[i][1].toLocaleString()}</small></button>`).join('')}</div>`:'<div class="totsum">모든 칭호를 모았어요</div>')+'<div class="pf-msg" id="ttlmsg"></div>'};
 function tierBadges(fl,st,per,tot){
   fl=fl||flat;st=st||S;per=per||PER_TIER;tot=tot||total;
   const out=[];
   for(let i=0;i<TIERS.length&&i<8;i++){const from=i*per,to=Math.min(tot,from+per);if(to<=from)continue;let all=true;for(let k=from;k<to;k++)if(!st.cleared[k]){all=false;break}if(all)out.push(i)}
   return out;
 }
-function curBadge(){const e=tierBadges(),sel=LOG.bsel[modeK()];return e.includes(sel)?sel:(e.length?e[e.length-1]:-1)}
+function curBadge(){const e=myTitles(),sel=LOG.bsel[modeK()];return e.includes(sel)?sel:(e.length?e[e.length-1]:-1)}
 let PENDING_BADGE=-1;
 function showTitlePop(i){
   const pop=mkPop('bdgpop','칭호 획득!');pop.style.zIndex=45;
@@ -5136,42 +5181,61 @@ function buildStats(){
   for(const n in tot)f[famTot(n,tot[n].u)]+=tot[n].v;
   let rp=0;['r','m'].forEach(k=>{for(const i in LOG.cnt[k])rp+=LOG.cnt[k][i]});
   const rar=[0,0,0,0,0,0];flat.forEach(s=>{const c=clearTimes(s);if(c)rar[rarOf(c)]++});
-  return Object.assign(f,{firsts,rp,rar,badges:tierBadges(),badge:curBadge(),nc:(typeof ncMine==='function'?ncMine():''),bt:(typeof btPub==='function'?btPub():undefined)});
+  return Object.assign(f,{firsts,rp,rar,badges:myTitles(),badge:curBadge(),nc:(typeof ncMine==='function'?ncMine():''),bt:(typeof btPub==='function'?btPub():undefined)});
 }
 const agoTxt=t=>{const d=(Date.now()-new Date(t).getTime())/60000;if(!(d>=0))return '';if(d<2)return '방금';if(d<60)return Math.floor(d)+'분 전';if(d<1440)return Math.floor(d/60)+'시간 전';return Math.floor(d/1440)+'일 전'};
 async function openProfile(x,idx,adm){
   const pop=mkPop('profpop','프로필');pop.style.zIndex=22;pop.dataset.uid=x.user_id;
   const body=pop.querySelector('.pbody'),mine=!!(user&&x.user_id===user.id);
+  if(mine)adm=ADMIN;
   const st=Number(x.stage)||0,ti=Math.min(TIERS.length-1,Math.floor(Math.max(0,st-1)/PER_TIER)),tc=TIERS[ti].color;
   
   const card=(k,v,hi)=>`<div class="totc${hi?' hi':''}"><div class="tk">${k}</div><div class="tv">${v}</div></div>`;
+  let tab='own',menu=false,admOpen=false,sign=1;
   const draw=(other,stats,upd,loading)=>{
-    const pb=mine?curBadge():(stats&&+stats.badge>=0&&+stats.badge<8?+stats.badge:-1);
-    const owned=mine?tierBadges():(stats&&Array.isArray(stats.badges)?stats.badges.filter(b=>b>=0&&b<8):[]);
-    let h=`<div class="pf-head"><div class="pf-avw">${avHtml(x.user_id,x.nickname,x.stage,'pf-av')}${mine?'<button type="button" class="pf-cam" id="pfcam" aria-label="사진 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>':''}</div><div class="pf-id">
+    const pb=mine?curBadge():(stats&&+stats.badge>=0&&+stats.badge<14?+stats.badge:-1);
+    const owned=mine?myTitles():(stats&&Array.isArray(stats.badges)?stats.badges.filter(b=>b>=0&&b<14):[]);
+    const hasPic=avOk(AVATARS[x.user_id]);
+    const row=(k,v)=>`<div class="pf-stat"><span>${k}</span><b>${v}</b></div>`;
+    const num=v=>(+v||0).toLocaleString();
+    const slots=owned.map(i=>`<button type="button" class="ttl-slot${i===pb?' rep':''}" data-b="${i}" ${mine?'':'disabled'}>${ttlHtml(i)}</button>`).join('');
+    const ownHtml=owned.length?`<div class="ttl-row">${slots}</div>${mine&&owned.length>1?'<div class="pf-hint">눌러서 대표 칭호 바꾸기</div>':''}`:`<div class="totsum">${mine?'한 구간의 단계를 모두 깨면 칭호를 받아요':(loading?'불러오는 중…':'아직 칭호가 없어요')}</div>`;
+    let h=`<div class="pf-head"><div class="pf-avw">${avHtml(x.user_id,x.nickname,x.stage,'pf-av')}${mine?`<button type="button" class="pf-cam" id="pfcam" aria-label="사진 메뉴" aria-expanded="${menu}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><div class="pf-menu" id="pfmenu" ${menu?'':'hidden'}><button type="button" id="pfpick">${hasPic?'사진 바꾸기':'사진 추가'}</button>${hasPic?'<button type="button" id="pfdel">사진 지우기</button>':''}</div><input type="file" id="pffile" accept="image/*" hidden>`:''}</div><div class="pf-id">
       <div class="pf-nm">${esc(x.nickname)}${adm?admIcon():''}${mine?'<span class="pf-me">나</span>':''}</div>
-      <div class="pf-tier" style="color:${tc}">${pb>=0?ttlHtml(pb):(loading&&!mine?'…':'칭호 없음')}</div>
-      <div class="pf-rank">랭킹 ${idx+1}위${upd?` · 마지막 수련 ${agoTxt(upd)}`:''}</div></div></div>
-      <div class="totgrid">${card('MANA',Number(x.aura).toLocaleString(),1)}${card('깬 시련',`${st.toLocaleString()}<small>/${total}</small>`)}${card('달성률',(Math.min(100,st/total*100)).toFixed(1)+'<small>%</small>')}</div>
-      <div class="pf-other">다른 모드 · ${other?`${Number(other.aura||0).toLocaleString()}점 · ${Number(other.stage||0).toLocaleString()}단계`:(loading?'불러오는 중…':'기록 없음')}</div>`;
+      <button type="button" class="pf-tier" id="pfgo" style="color:${tc}">${pb>=0?ttlHtml(pb):(loading&&!mine?'…':'칭호 없음')} ›</button>
+      <div class="pf-rank">랭킹 ${idx+1}위${upd?`, ${agoTxt(upd)} 수련`:''}</div></div></div>
+      ${mine?'<div class="pf-msg" id="pfmsg"></div>':''}
+      <div class="pf-big"><span>보유 MANA</span><b>${Number(x.aura).toLocaleString()}</b></div>
+      <div class="pf-two"><div><span>깬 시련</span><b>${st.toLocaleString()}<small>/${total}</small></b></div><div><span>달성률</span><b>${(Math.min(100,st/total*100)).toFixed(1)}<small>%</small></b></div></div>`;
+    h+=`<section class="pf-box" id="pftitles">${mine?`<div class="pf-tabs" role="tablist"><button type="button" role="tab" data-tab="own" class="${tab==='own'?'on':''}">보유 ${owned.length}</button><button type="button" role="tab" data-tab="shop" class="${tab==='shop'?'on':''}">상점</button></div><div data-pane="own" ${tab==='own'?'':'hidden'}>${ownHtml}</div><div data-pane="shop" ${tab==='shop'?'':'hidden'}>${ttlShop()}</div>`:`<h4>칭호 <small>${owned.length}/14</small></h4>${ownHtml}`}</section>`;
     if(stats){
       const r=Array.isArray(stats.rar)?stats.rar:[];
       const chips=RAR_NAME.map((n,i)=>i&&r[i]?`<span class="rt${i}">${n} <small>${r[i]}개</small></span>`:'').join('');
-      h+=`<h4>누적 기록</h4><div class="totgrid">${card('푸쉬업 계열',(+stats.push||0).toLocaleString()+'<small>회</small>',1)}${card('풀업 계열',(+stats.pull||0).toLocaleString()+'<small>회</small>',1)}${card('버티기',fmtSec(+stats.hold||0))}</div>
-        <div class="totsum">딥스 <b>${(+stats.dip||0).toLocaleString()}</b>회 · 하체 <b>${(+stats.leg||0).toLocaleString()}</b>회 · 코어 <b>${(+stats.core||0).toLocaleString()}</b>회<br>첫 돌파 종목 <b>${(+stats.firsts||0).toLocaleString()}</b>개 · 다시 깨기 <b>${(+stats.rp||0).toLocaleString()}</b>번</div>
-        ${owned.length?`<h4>칭호 <small style="color:var(--mut);font-weight:700">${owned.length}/8${mine&&owned.length>1?' · 눌러서 대표 칭호 바꾸기':''}</small></h4><div class="ttl-row">${owned.map(i=>`<button type="button" class="ttl-slot${i===pb?' rep':''}" data-b="${i}" ${mine?'':'disabled'}>${ttlHtml(i)}</button>`).join('')}</div>`:(mine?'<h4>칭호</h4><div class="totsum" style="margin:2px 0 4px">한 구간의 단계를 모두 깨면 칭호를 받아요</div>':'')}
-        <h4>완료 등급</h4><div class="rarleg">${chips||'<span style="border:0;color:var(--mut);font-weight:700">아직 다시 깬 시련이 없어요</span>'}</div>`;
+      h+=`<section class="pf-box"><h4>누적 기록</h4>${row('푸쉬업 계열',num(stats.push)+'회')}${row('풀업 계열',num(stats.pull)+'회')}${row('버티기',fmtSec(+stats.hold||0))}${row('딥스',num(stats.dip)+'회')}${row('하체',num(stats.leg)+'회')}${row('코어',num(stats.core)+'회')}${row('첫 돌파 종목',num(stats.firsts)+'개')}${row('다시 깨기',num(stats.rp)+'번')}</section>
+        <section class="pf-box"><h4>완료 등급</h4><div class="rarleg">${chips||'<span style="border:0;color:var(--mut);font-weight:700">아직 다시 깬 시련이 없어요</span>'}</div></section>`;
     }else if(!loading)h+=`<div class="totsum" style="margin-top:8px">자세한 누적 기록은 이 사람이 새 버전에서 시련을 한 번 깨면 보여요</div>`;
-    if(ADMIN&&sb&&user)h+=`<h4>관리자 · MANA 지급</h4><div class="pf-grant"><div class="pg-quick">${[1000,10000,100000].map(a=>`<button type="button" class="btn ghost sm" data-a="${a}">+${a.toLocaleString()}</button>`).join('')}</div><div class="merow"><input class="inp" id="pgamt" type="number" inputmode="numeric" placeholder="직접 입력 (빼려면 -)"><button class="btn" id="pgok">지급</button></div><div class="pf-msg" id="pgmsg"></div></div>`;
-    if(mine)h+=`<div class="pf-photo"><button type="button" class="btn ghost sm" id="pfpick">${avOk(AVATARS[x.user_id])?'사진 바꾸기':'사진 추가'}</button>${avOk(AVATARS[x.user_id])?'<button type="button" class="btn ghost sm" id="pfdel">사진 지우기</button>':''}<input type="file" id="pffile" accept="image/*" hidden></div><div class="pf-msg" id="pfmsg"></div>`;
+    h+=`<div class="pf-other">다른 모드: ${other?`${Number(other.aura||0).toLocaleString()}점, ${Number(other.stage||0).toLocaleString()}단계`:(loading?'불러오는 중…':'기록 없음')}</div>`;
+    if(ADMIN&&sb&&user)h+=`<details class="pf-admin" ${admOpen?'open':''}><summary>관리자 도구</summary><div class="pf-box" id="pfadm"><h4>관리자 · MANA 지급</h4><div class="pf-grant"><div class="pg-sign" role="group" aria-label="부호"><button type="button" data-sign="1">+ 지급</button><button type="button" data-sign="-1">− 회수</button></div><div class="pg-quick">${[1000,10000,100000].map(a=>`<button type="button" class="btn ghost sm" data-a="${a}"></button>`).join('')}</div><div class="merow"><input class="inp" id="pgamt" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="off" placeholder="숫자만 입력"><button class="btn" id="pgok">지급</button></div><div class="pf-msg" id="pgmsg"></div></div></div></details>`;
     body.innerHTML=h;
-    try{if(ADMIN&&sb&&user&&!mine)muteUI(body,x)}catch(e){}
-    if(mine)body.querySelectorAll('.ttl-slot').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();body.querySelectorAll('.ttl-slot').forEach(e=>e.classList.toggle('rep',e===b));const i=curBadge(),t=body.querySelector('.pf-tier');if(t)t.innerHTML=ttlHtml(i);document.querySelectorAll(`.rk-pi.me .rkt,.rk-row[data-uid="${user.id}"] .rkt`).forEach(el=>{el.outerHTML=ttlHtml(i,'rkt')})});
+    body.querySelectorAll('.ttl-buy').forEach(b=>b.onclick=async()=>{
+      const id=+b.dataset.b,cost=XT[id-8][1],m=body.querySelector('#ttlmsg');
+      if(totalAura()<cost){m.style.color='#ff7a9e';m.textContent=`${(cost-totalAura()).toLocaleString()} MANA가 더 필요해요`;return}
+      document.getElementById('cfpop').style.zIndex=60;
+      if(!await rzConfirm(`「${XT[id-8][0]}」 칭호를 ${cost.toLocaleString()} MANA에 살까요?`,'칭호 구매'))return;
+      if((LOG.ttl||[]).includes(id)||totalAura()<cost)return;
+      LOG.spent[modeK()]+=cost;LOG.ttl.push(id);LOG.bsel[modeK()]=id;saveLog();syncCloud();x.aura=totalAura();tab='own';render();draw(curOther,curStats,curUpd,false)});
+    body.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;body.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('on',e===b));body.querySelectorAll('[data-pane]').forEach(e=>e.hidden=e.dataset.pane!==tab)});
+    body.querySelector('#pfgo').onclick=()=>{const o=body.querySelector('[data-tab="own"]');if(o)o.click();body.querySelector('#pftitles').scrollIntoView({behavior:'smooth',block:'nearest'})};
+    const setMenu=v=>{menu=v;const m=body.querySelector('#pfmenu'),c=body.querySelector('#pfcam');if(m)m.hidden=!v;if(c)c.setAttribute('aria-expanded',v)};
+    body.onclick=e=>{if(menu&&!e.target.closest('.pf-avw'))setMenu(false)};
+    const adBox=body.querySelector('.pf-admin');if(adBox)adBox.ontoggle=()=>{admOpen=adBox.open};
+    try{if(ADMIN&&sb&&user&&!mine)muteUI(body.querySelector('#pfadm'),x)}catch(e){}
+    if(mine)body.querySelectorAll('.ttl-slot:not(.ttl-buy)').forEach(b=>b.onclick=()=>{LOG.bsel[modeK()]=+b.dataset.b;saveLog();syncCloud();body.querySelectorAll('.ttl-slot:not(.ttl-buy)').forEach(e=>e.classList.toggle('rep',e===b));const i=curBadge(),t=body.querySelector('.pf-tier');if(t)t.innerHTML=ttlHtml(i)+' ›';document.querySelectorAll(`.rk-pi.me .rkt,.rk-row[data-uid="${user.id}"] .rkt`).forEach(el=>{el.outerHTML=ttlHtml(i,'rkt')})});
     if(ADMIN&&sb&&user){
       const gm=(t,ok)=>{const m=document.getElementById('pgmsg');if(m){m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}};
       const give=async amt=>{
-        amt=Math.round(Number(amt));
-        if(!amt||Math.abs(amt)>100000000){gm('0이 아닌 1억 이하의 숫자를 입력하세요.');return}
+        amt=sign*Math.round(Number(amt));
+        if(!amt||Math.abs(amt)>100000000){gm('1부터 1억까지의 숫자를 입력하세요.');return}
         if(!await rzConfirm(`${x.nickname}님에게 ${Math.abs(amt).toLocaleString()} MANA를 ${amt>0?'지급':'회수'}할까요?`,amt>0?'MANA 지급':'MANA 회수'))return;
         gm('처리 중…',true);
         let r;try{r=await withTO(sb.from('cq_grants').insert({user_id:x.user_id,mode:modeK(),amount:amt}),8000)}catch(e){gm('서버에 연결하지 못했어요.');return}
@@ -5180,26 +5244,33 @@ async function openProfile(x,idx,adm){
         try{await withTO(sb.from(tb).update({aura:x.aura}).eq('user_id',x.user_id),6000)}catch(e){}
         document.querySelectorAll(`.rk-row[data-uid="${x.user_id}"] .au`).forEach(el=>{el.textContent=x.aura.toLocaleString()+' MANA'});
         // 창 전체를 다시 그리지 않고 MANA 숫자만 부드럽게 바꿈 (사진·위치가 깜빡이지 않게)
-        try{const tv=body.querySelector('.totc.hi .tv');if(tv){const from=x.aura-amt,to=x.aura,t0=performance.now(),D=600;
+        try{const tv=body.querySelector('.pf-big b');if(tv){const from=x.aura-amt,to=x.aura,t0=performance.now(),D=600;
           const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);tv.textContent=Math.round(from+(to-from)*e).toLocaleString();if(k<1)requestAnimationFrame(step)};
-          requestAnimationFrame(step);const c=tv.closest('.totc');c.classList.remove('pg-bump');void c.offsetWidth;c.classList.add('pg-bump')}}catch(e){}
+          requestAnimationFrame(step);const c=tv.closest('.pf-big');c.classList.remove('pg-bump');void c.offsetWidth;c.classList.add('pg-bump')}}catch(e){}
         gm(`${Math.abs(amt).toLocaleString()} MANA를 ${amt>0?'지급':'회수'}했어요.`,true);
         const ia=document.getElementById('pgamt');if(ia)ia.value='';
-        if(mine){try{await loadGrants();await syncCloud()}catch(e){}}
+        if(mine){try{await loadGrants();await syncCloud()}catch(e){}const sm=document.getElementById('pfshopmana');if(sm)sm.textContent=totalAura().toLocaleString()}
       };
+      const paintSign=()=>{
+        body.querySelectorAll('[data-sign]').forEach(b=>{const on=+b.dataset.sign===sign;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+        body.querySelectorAll('.pg-quick button').forEach(b=>b.textContent=(sign>0?'+':'−')+Number(b.dataset.a).toLocaleString());
+        document.getElementById('pgok').textContent=sign>0?'지급':'회수'};
+      body.querySelectorAll('[data-sign]').forEach(b=>b.onclick=()=>{sign=+b.dataset.sign;paintSign()});
+      const amtIn=document.getElementById('pgamt');amtIn.oninput=()=>{amtIn.value=amtIn.value.replace(/\D/g,'')};
+      paintSign();
       body.querySelectorAll('.pg-quick button').forEach(b=>b.onclick=()=>give(b.dataset.a));
       document.getElementById('pgok').onclick=()=>give(document.getElementById('pgamt').value);
     }
     if(mine){
       const fi=document.getElementById('pffile'),msg=(t,ok)=>{const m=document.getElementById('pfmsg');if(m){m.style.color=ok?'var(--ok)':'#ff7a9e';m.textContent=t}};
       const pick=()=>{fi.value='';fi.click()};
-      document.getElementById('pfpick').onclick=pick;document.getElementById('pfcam').onclick=pick;
+      document.getElementById('pfpick').onclick=()=>{setMenu(false);pick()};document.getElementById('pfcam').onclick=()=>setMenu(!menu);
       fi.onchange=async()=>{const f=fi.files[0];if(!f)return;msg('사진 올리는 중…',true);
         let u;try{u=await makeAvatar(f)}catch(e){msg('이 파일은 사진으로 쓸 수 없어요.');return}
         const er=await saveAvatar(u);if(er){msg(er);return}
         draw(curOther,curStats,curUpd,false);msg('프로필 사진을 바꿨어요.',true)};
       const del=document.getElementById('pfdel');
-      if(del)del.onclick=async()=>{const er=await saveAvatar(null);if(er){msg(er);return}draw(curOther,curStats,curUpd,false);msg('사진을 지웠어요.',true)};
+      if(del)del.onclick=async()=>{setMenu(false);const er=await saveAvatar(null);if(er){msg(er);return}draw(curOther,curStats,curUpd,false);msg('사진을 지웠어요.',true)};
     }
   };
   let curOther=null,curStats=mine?buildStats():null,curUpd=null;
@@ -5251,7 +5322,7 @@ async function rkPaint(data,first){
   if(first){RKC.adm=new Set();RKC.RB={};RKC.seen=new Set()}
   if(first){try{const ar=await sb.from('cq_admins').select('user_id');if(!ar.error)(ar.data||[]).forEach(a=>RKC.adm.add(a.user_id))}catch(e){}}
   if(need.length){
-    try{const br=await withTO(sb.from(MAN_ACTIVE?'cq_profiles_man':'cq_profiles').select('user_id,stats').in('user_id',need),6000);if(br&&!br.error)(br.data||[]).forEach(p=>{const b=p.stats&&+p.stats.badge;if(b>=0&&b<8)RKC.RB[p.user_id]=b;if(p.stats&&typeof ncOk==='function'&&ncOk(p.stats.nc))NICKC[p.user_id]=p.stats.nc;else if(p.stats&&typeof NICKC!=='undefined'&&!(user&&p.user_id===user.id))delete NICKC[p.user_id]})}catch(e){}
+    try{const br=await withTO(sb.from(MAN_ACTIVE?'cq_profiles_man':'cq_profiles').select('user_id,stats').in('user_id',need),6000);if(br&&!br.error)(br.data||[]).forEach(p=>{const b=p.stats&&+p.stats.badge;if(b>=0&&b<14)RKC.RB[p.user_id]=b;if(p.stats&&typeof ncOk==='function'&&ncOk(p.stats.nc))NICKC[p.user_id]=p.stats.nc;else if(p.stats&&typeof NICKC!=='undefined'&&!(user&&p.user_id===user.id))delete NICKC[p.user_id]})}catch(e){}
     try{const ar=await withTO(sb.from('cq_profiles').select('user_id,avatar').in('user_id',need),6000);if(ar&&!ar.error)(ar.data||[]).forEach(p=>{if(avOk(p.avatar))AVATARS[p.user_id]=p.avatar;else delete AVATARS[p.user_id]})}catch(e){}
     need.forEach(id=>RKC.seen.add(id));
   }
@@ -6714,7 +6785,7 @@ document.addEventListener('dragstart',function(e){e.preventDefault()});
 })();
 </script>
 <script id="fontfit">(function(){
-var SEL='.btn,.node,.node .nm,.node .gl,.tab,.tab .tn,#tierbtn,.hero h1,.hero-txt>*,.rk-row .nm,.pf-nm,.pf-tier,.hud .rank,.hud .mana-badge,.chm .cn,.lst h3,.lst h4,.totc .tv,.totc .tk,.goal,.big,.inp,select,.qbadge,#tierpop .ti,.rk-row .au';
+var SEL='.btn,.node,.node .nm,.node .gl,.tab,.tab .tn,#tierbtn,.hero h1,.hero-txt>*,.rk-row .nm,.pf-nm,.pf-tier,.hud .rank,.hud .mana-badge,.chm .cn,.lst h3,.lst h4,.totc .tv,.totc .tk,.pf-big b,.pf-two b,.goal,.big,.inp,select,.qbadge,#tierpop .ti,.rk-row .au';
 var tm=0,busy=0;
 function reset(){document.querySelectorAll('[data-fit]').forEach(function(e){e.style.removeProperty('font-size');e.removeAttribute('data-fit')})}
 function over(e){return e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2}
